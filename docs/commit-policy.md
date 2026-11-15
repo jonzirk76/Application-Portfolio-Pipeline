@@ -29,6 +29,7 @@ Use these stable scopes rather than inventing synonyms:
 | `ans-api` | Enclosure import, drawing package, and audit endpoints |
 | `ans-web` | Enclosure review workspace and browser verification |
 | `ans-demo` | Reproducible enclosure reports and walkthrough capture |
+| `workbench` | Physical project records, progress, BOM, spatial models and validation in `pilots/project-workbench/` |
 
 The pilot root is `pilots/fluidstack-change-auditor/`; the ANS extension currently
 shares that runtime through adjacent `enclosure/`, API, and web modules. For another pilot, establish

@@ -1,0 +1,827 @@
+{
+  "schema_version": 1,
+  "id": "garage-wall-repair",
+  "title": "Garage wall repair and valve access",
+  "revision": 6,
+  "units": "in",
+  "intent": "Patch the majority of the damaged drywall, retain an access rough opening, and initially cover it with removable screwed-on drywall. Keep the project record and spatial model useful for a later access assembly or an alternate arrangement.",
+  "measurements": {
+    "patch_width": {
+      "value": 9,
+      "status": "proposed",
+      "source": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in. Candidate cutback width only; supported cut edges not finalized."
+    },
+    "patch_height": {
+      "value": 35,
+      "status": "proposed",
+      "source": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in. Provisional study height taken from the current hole; final straightened height not confirmed."
+    },
+    "drywall_thickness": {
+      "value": 0.625,
+      "status": "measured",
+      "source": "Owner field measurement, 2026-11-15: existing drywall thickness is 5/8 in (0.625 in). Board type and number of layers not supplied."
+    },
+    "opening_x": {
+      "value": null,
+      "status": "unknown",
+      "source": ""
+    },
+    "opening_y": {
+      "value": null,
+      "status": "unknown",
+      "source": ""
+    },
+    "opening_width": {
+      "value": null,
+      "status": "unknown",
+      "source": ""
+    },
+    "opening_height": {
+      "value": null,
+      "status": "unknown",
+      "source": ""
+    },
+    "cover_overlap": {
+      "value": null,
+      "status": "unknown",
+      "source": ""
+    }
+  },
+  "tasks": [
+    {
+      "id": "pipes",
+      "title": "Replace damaged plumbing",
+      "phase": "now",
+      "status": "done",
+      "depends_on": [],
+      "issue_ids": [],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": "Owner reports pipe replacement, 2026-11-15; installation not independently inspected."
+    },
+    {
+      "id": "survey",
+      "title": "Measure cutback, wall layers, backing, valve and obstructions",
+      "phase": "now",
+      "status": "in_progress",
+      "depends_on": [],
+      "issue_ids": [],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in. Remaining survey narrowed to immediate patch/access essentials; actual minutes not reported. Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud. Reference clarifications and practical handle operation remain open; actual minutes not reported. Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center. Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left."
+    },
+    {
+      "id": "inventory",
+      "title": "Inventory offcuts, sheets, hardware and outstanding orders",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [],
+      "issue_ids": [],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "preclose",
+      "title": "Record repair/leak check and cavity condition",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "pipes"
+      ],
+      "issue_ids": [
+        "condition"
+      ],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "wall",
+      "title": "Determine wall assembly requirements and compatible materials",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "survey"
+      ],
+      "issue_ids": [
+        "wall-assembly"
+      ],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "layout",
+      "title": "Choose supported patch edges and preserve useful rough access",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "survey",
+        "wall"
+      ],
+      "issue_ids": [
+        "access-layout",
+        "hidden-services"
+      ],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "materials",
+      "title": "Confirm takeoff, cut layout and supplies",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "layout",
+        "inventory"
+      ],
+      "issue_ids": [],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "patch",
+      "title": "Install fixed drywall while preserving the rough opening",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "preclose",
+        "materials"
+      ],
+      "issue_ids": [
+        "condition",
+        "wall-assembly",
+        "hidden-services",
+        "access-layout"
+      ],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "cover",
+      "title": "Fit removable screwed-on drywall cover",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "patch"
+      ],
+      "issue_ids": [
+        "temporary-cover"
+      ],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "trial",
+      "title": "Record valve operation and cover-removal trial",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "cover"
+      ],
+      "issue_ids": [],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "finish",
+      "title": "Finish fixed patch as appropriate to confirmed wall assembly",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "trial"
+      ],
+      "issue_ids": [],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "access-design",
+      "title": "Develop future access assembly and test service access",
+      "phase": "later",
+      "status": "todo",
+      "depends_on": [
+        "trial"
+      ],
+      "issue_ids": [
+        "future-access"
+      ],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    }
+  ],
+  "issues": [
+    {
+      "id": "condition",
+      "title": "Plumbing repair verification and cavity dryness/condition unrecorded",
+      "status": "open",
+      "blocks": [
+        "preclose",
+        "patch"
+      ],
+      "evidence": "Owner reports repair; photo does not establish a leak check or cavity condition.",
+      "resolution": ""
+    },
+    {
+      "id": "wall-assembly",
+      "title": "Wall adjacency, layer count, board type and assembly requirements unresolved",
+      "status": "open",
+      "blocks": [
+        "wall",
+        "patch"
+      ],
+      "evidence": "Existing drywall thickness reported 5/8 in. Right stud is against a block wall; cavity depth from drywall face is 4 3/16 in. This does not identify board type, layer count, complete wall composition or adjacent-space use.",
+      "resolution": ""
+    },
+    {
+      "id": "hidden-services",
+      "title": "Top/left backing details and fastener zones unresolved",
+      "status": "open",
+      "blocks": [
+        "layout",
+        "patch"
+      ],
+      "evidence": "Owner reports right stud against block wall and existing bottom horizontal support, with no top support or stud at the left cut edge. Left stud is 6 in farther left. Top and left backing strips are needed; dimensions, attachment locations, service clearance and retained-cover support remain unresolved. The pipe widest-point measurement is retained without requesting a typical-pipe measurement.",
+      "resolution": ""
+    },
+    {
+      "id": "access-layout",
+      "title": "Rough opening must preserve operation, approach and later service options",
+      "status": "open",
+      "blocks": [
+        "layout",
+        "patch"
+      ],
+      "evidence": "Full repair hole about 8.5 x 35 in, straightened width proposed 9 in. Valve handle pivot/stem center is 16 in below its current top (derived approximately 19 in above current bottom); pipe center is 3 in from right stud side. Slop sink gap 2.25 in; cavity limit 4 3/16 in behind finished drywall face. Right pipe frontmost point projects 4.5 in from stud plane, or 3.875 in from finished face. Measurements do not define handle sweep, free approach clearance, obstacle bounding boxes or a final retained opening. Owner confirms the earlier widest right-pipe measurement is the relevant nearest obstruction at valve height; no replacement measurement is requested. Handle/grip motion and final retained opening remain to establish.",
+      "resolution": ""
+    },
+    {
+      "id": "temporary-cover",
+      "title": "Temporary screwed drywall cover detail and compatibility unresolved",
+      "status": "open",
+      "blocks": [
+        "cover"
+      ],
+      "evidence": "Owner intent recorded. Overlap, edge supports, screw retention, driver approach and removal space need verification.",
+      "resolution": ""
+    },
+    {
+      "id": "future-access",
+      "title": "Future assembly utility may require an alternate arrangement",
+      "status": "open",
+      "blocks": [
+        "access-design"
+      ],
+      "evidence": "Record operation/service/removal envelopes and obstacles; compare alternate layouts before committing to future assembly.",
+      "resolution": ""
+    }
+  ],
+  "bom": [
+    {
+      "id": "fixed-board",
+      "title": "Fixed drywall net area",
+      "phase": "now",
+      "unit": "ft2",
+      "basis": "fixed_area",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "Cutback rectangle minus rough opening. Net area, no waste or purchase-sheet conversion. Existing drywall thickness reported as 5/8 in; replacement specification, board type and number of layers remain unconfirmed.",
+      "task_ids": [
+        "patch"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "cover-board",
+      "title": "Temporary cover net area",
+      "phase": "now",
+      "unit": "ft2",
+      "basis": "cover_area",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "Opening plus overlap on each edge. Surface-mounted study; confirm actual assembly. Existing drywall thickness reported as 5/8 in; replacement specification, board type and number of layers remain unconfirmed.",
+      "task_ids": [
+        "cover"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "drywall-supply",
+      "title": "Purchased sheets or usable offcuts",
+      "phase": "now",
+      "unit": "sheet",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "Manual cutting-layout takeoff; inventory actual offcut sizes. Thickness/type/layers unresolved. Existing drywall thickness reported as 5/8 in; replacement specification, board type and number of layers remain unconfirmed.",
+      "task_ids": [
+        "materials"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "backing",
+      "title": "Top and left patch backing strips",
+      "phase": "now",
+      "unit": "linear_ft",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left.",
+      "notes": "User identifies two patch-edge locations requiring added backing: top and left. Right stud and bottom horizontal support are existing. The separate stud 6 in left of the hole is not at its cut edge. Required linear footage, actual strip count/cut lengths, stock width/thickness and attachment hardware remain to detail; no purchases or installation claimed. Retained-access/cover support remains separate and may require additional material.",
+      "task_ids": [
+        "layout",
+        "patch",
+        "cover"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "fixed-screws",
+      "title": "Fixed patch fasteners",
+      "phase": "now",
+      "unit": "each",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "Type/length/spacing and service clearance unresolved.",
+      "task_ids": [
+        "patch"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "cover-screws",
+      "title": "Removable cover fasteners",
+      "phase": "now",
+      "unit": "each",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "Retention and repeated removal detail unresolved.",
+      "task_ids": [
+        "cover"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "tape",
+      "title": "Joint tape",
+      "phase": "now",
+      "unit": "roll",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "",
+      "task_ids": [
+        "finish"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "compound",
+      "title": "Joint compound",
+      "phase": "now",
+      "unit": "container",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "",
+      "task_ids": [
+        "finish"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "Primer/finish materials",
+      "phase": "now",
+      "unit": "container",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "",
+      "task_ids": [
+        "finish"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "future-frame",
+      "title": "Future access frame/assembly stock",
+      "phase": "later",
+      "unit": "lot",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "",
+      "task_ids": [
+        "access-design"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "future-hardware",
+      "title": "Future access hardware",
+      "phase": "later",
+      "unit": "lot",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "",
+      "task_ids": [
+        "access-design"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "photo-context",
+      "title": "Owner-supplied garage wall photograph",
+      "uri": "conversation:2026-11-15/garage-wall-photo",
+      "status": "reference",
+      "source": "Owner chat attachment, 2026-11-15. Not a local file or calibrated survey."
+    },
+    {
+      "id": "layout",
+      "title": "Parametric cutback, rough opening and removable cover",
+      "uri": "project.json#/measurements",
+      "status": "unmeasured",
+      "source": "Initial owner intent and photo context. Generated layout/IFC are derived from this project revision."
+    }
+  ],
+  "access": {
+    "survey_status": "unknown",
+    "survey_evidence": "",
+    "envelopes": {
+      "operation": {
+        "box": null,
+        "source": ""
+      },
+      "service": {
+        "box": null,
+        "source": ""
+      },
+      "panel_removal": {
+        "box": null,
+        "source": ""
+      }
+    },
+    "obstacles": []
+  },
+  "history": [
+    {
+      "revision": 0,
+      "at": "2026-11-15",
+      "action": "initialize",
+      "evidence": "Owner project brief and photograph. No photo-derived dimensions, inventory, or physical access validation.",
+      "previous_sha256": null
+    },
+    {
+      "revision": 1,
+      "at": "2026-11-15T11:12:59.315656+00:00",
+      "action": "add-scheduling",
+      "evidence": "Owner scheduling preference, 2026-11-15: provisional plans about one hour; attempt about two hours each morning; non-emergency; assess estimate accuracy later.",
+      "previous_sha256": "16b69a7af3fe09e425f38e1729eb2345028c7667edfb59e4e3ba6d208dde54b7"
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-15T11:57:41.016474+00:00",
+      "action": "record-full-hole-measurements",
+      "evidence": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in.",
+      "previous_sha256": "a841548b9fb51e78701a4995f78211b73fbdcf11c518931229eba7631dbed650"
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-15T11:59:36.965837+00:00",
+      "action": "record-drywall-thickness",
+      "evidence": "Owner field measurement, 2026-11-15: existing drywall thickness is 5/8 in (0.625 in). Board type and number of layers not supplied.",
+      "previous_sha256": "b410269cdb35adc185b202ab1279ed8f49837e846eeccc1f6bf04d61e39fe9aa"
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-15T12:10:16.604474+00:00",
+      "action": "record-cavity-valve-and-clearances",
+      "evidence": "Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud.",
+      "previous_sha256": "9a2e1bacbd4653dc370ca9058683b5f600666116e36c3642905ba99a9d016bda"
+    },
+    {
+      "revision": 5,
+      "at": "2026-11-15T12:11:33.470223+00:00",
+      "action": "clarify-depth-plane-and-valve-pivot",
+      "evidence": "Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center.",
+      "previous_sha256": "e4719f4cb55a5773414d23ec11dbc4048b0001b07cb08b9a8e02925989432369"
+    },
+    {
+      "revision": 6,
+      "at": "2026-11-15T12:25:12.101210+00:00",
+      "action": "record-patch-edge-backing-needs",
+      "evidence": "Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left.",
+      "previous_sha256": "415bd0006efa36b40908a820ccb02d4725f81030d9c1645b0a8c9aadd500d0e1"
+    }
+  ],
+  "schedule": {
+    "policy": {
+      "plan_target_minutes": 60,
+      "morning_target_minutes": 120,
+      "timezone": "America/New_York",
+      "cadence": "morning_when_available",
+      "urgency": "non_emergency",
+      "estimate_status": "provisional"
+    },
+    "plans": [
+      {
+        "id": "confirm-patch-essentials",
+        "title": "Confirm the remaining patch and access essentials",
+        "scope": "Reuse all recorded measurements and support observations. Top and left need added backing; right stud and bottom horizontal support exist, and another stud is 6 in left of the hole. Do not repeat the support-location survey or right-pipe widest-point measurement; typical-pipe measurement is deferred unless useful later. Remaining notes: can the handle fully operate with a comfortable grip, any visible board/layer markings, the space beyond the wall if known, and any dampness or repair concern. A note or sketch is enough; defer final backing attachment and retained-opening/cover details to layout work. Allow up to the existing provisional 30 minutes, including recording and cleanup.",
+        "deliverable": "Only the missing near-term facts needed to choose a supported patch boundary and propose a smaller retained access opening; unresolved details listed.",
+        "task_ids": [
+          "survey"
+        ],
+        "depends_on": [],
+        "resolves_issue_ids": [],
+        "estimate_minutes": 60,
+        "remaining_minutes": 30,
+        "planned_date": null,
+        "status": "proposed",
+        "source": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in. Scope reduced after owner measurements; one-hour estimate remains provisional. Updated after owner reported 5/8 in drywall; thickness measurement removed from remaining work. Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud. Remaining estimate revised to 30 min after receiving additional facts; original 60 min estimate retained. No elapsed time inferred. Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center. The two reference questions are now answered and removed from remaining work. Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left. Support-location question removed from remaining work; original estimate and actual-time log unchanged."
+      },
+      {
+        "id": "measure-wall",
+        "title": "Record the wall and establish the measurement reference",
+        "scope": "Use worksheet sections 1\u20132 for current hole dimensions, visible wall layers/backing and a reproducible reference. Include setup, notes and cleanup in the hour. Record inaccessible facts as unknown; do not choose final cuts.",
+        "deliverable": "Dated wall measurements and reference sketch, with missing observations listed.",
+        "task_ids": [
+          "survey"
+        ],
+        "depends_on": [],
+        "resolves_issue_ids": [],
+        "estimate_minutes": 60,
+        "remaining_minutes": 60,
+        "planned_date": null,
+        "status": "deferred",
+        "source": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in. Superseded by confirm-patch-essentials; unmeasured essentials consolidated into one provisional hour. Original estimate retained; not marked complete and no actual time invented."
+      },
+      {
+        "id": "measure-access",
+        "title": "Record valve travel, reach and nearby obstructions",
+        "scope": "Use worksheet sections 2\u20133 for valve position, observable handle travel, hand/tool approach, PVC and left-object restrictions. Use the established reference; include note-taking and cleanup. Stop with partial notes if an hour is not enough.",
+        "deliverable": "Dated valve/access observations, dimensions where available, and a list of unresolved clearances.",
+        "task_ids": [
+          "survey"
+        ],
+        "depends_on": [
+          "measure-wall"
+        ],
+        "resolves_issue_ids": [],
+        "estimate_minutes": 60,
+        "remaining_minutes": 60,
+        "planned_date": null,
+        "status": "deferred",
+        "source": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in. Superseded by confirm-patch-essentials; unmeasured essentials consolidated into one provisional hour. Original estimate retained; not marked complete and no actual time invented."
+      },
+      {
+        "id": "inventory-stock",
+        "title": "Inventory usable materials and outstanding orders",
+        "scope": "Use the shortened worksheet materials section to count available board/offcuts, backing, hardware and finish supplies. Note dimensions, type, condition and outstanding orders. Leave uncounted stock unknown. Include recording and cleanup.",
+        "deliverable": "Inventory with sources, usable offcut dimensions, and items still unknown.",
+        "task_ids": [
+          "inventory"
+        ],
+        "depends_on": [],
+        "resolves_issue_ids": [],
+        "estimate_minutes": 60,
+        "remaining_minutes": 60,
+        "planned_date": null,
+        "status": "proposed",
+        "source": "Owner scheduling preference, 2026-11-15: provisional plans about one hour; attempt about two hours each morning; non-emergency; assess estimate accuracy later."
+      }
+    ],
+    "time_log": []
+  },
+  "observations": [
+    {
+      "id": "current-hole-width",
+      "subject": "Current full repair-hole width, stud to cut drywall edge",
+      "value": 8.5,
+      "unit": "in",
+      "status": "measured",
+      "approximate": true,
+      "source": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in."
+    },
+    {
+      "id": "current-hole-height",
+      "subject": "Current full repair-hole height",
+      "value": 35,
+      "unit": "in",
+      "status": "measured",
+      "approximate": true,
+      "source": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in."
+    },
+    {
+      "id": "straightened-hole-width",
+      "subject": "Expected full repair-hole width after straightening",
+      "value": 9,
+      "unit": "in",
+      "status": "proposed",
+      "approximate": true,
+      "source": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in."
+    },
+    {
+      "id": "cavity-depth",
+      "subject": "Cavity depth measured from finished drywall face",
+      "value": 4.1875,
+      "unit": "in",
+      "status": "measured",
+      "approximate": true,
+      "source": "Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud.",
+      "reference_from": "Finished drywall face",
+      "reference_to": "Reported cavity back/depth limit",
+      "axis": "depth_into_wall"
+    },
+    {
+      "id": "sink-edge-gap",
+      "subject": "Full repair-hole edge to adjacent edge of left-side slop sink",
+      "value": 2.25,
+      "unit": "in",
+      "status": "measured",
+      "approximate": true,
+      "source": "Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud.",
+      "reference_from": "Full repair-hole edge",
+      "reference_to": "Adjacent slop sink edge on the left",
+      "axis": "horizontal"
+    },
+    {
+      "id": "stud-front-to-right-pipe",
+      "subject": "Right-side pipe widest/frontmost point forward of exposed stud plane",
+      "value": 4.5,
+      "unit": "in",
+      "status": "measured",
+      "approximate": true,
+      "source": "Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud. Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center. Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left.",
+      "reference_from": "Exposed stud/front plane, 5/8 in behind finished drywall face",
+      "reference_to": "Right-side pipe widest/frontmost point",
+      "axis": "depth_out_into_garage"
+    },
+    {
+      "id": "valve-from-hole-top",
+      "subject": "Valve handle pivot/stem center down from current full-hole top",
+      "value": 16,
+      "unit": "in",
+      "status": "measured",
+      "approximate": true,
+      "source": "Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud. Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center.",
+      "reference_from": "Current full repair-hole top",
+      "reference_to": "Valve handle pivot/stem center",
+      "axis": "vertical_down"
+    },
+    {
+      "id": "pipe-center-from-right-stud",
+      "subject": "Pipe center offset from side surface of right stud",
+      "value": 3,
+      "unit": "in",
+      "status": "measured",
+      "approximate": true,
+      "source": "Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud.",
+      "reference_from": "Side surface of right stud",
+      "reference_to": "Pipe centerline",
+      "axis": "horizontal_offset"
+    },
+    {
+      "id": "left-stud-offset",
+      "subject": "Existing left stud offset left of full repair-hole edge",
+      "value": 6,
+      "unit": "in",
+      "status": "measured",
+      "approximate": true,
+      "source": "Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left.",
+      "reference_from": "Left edge of full repair hole",
+      "reference_to": "Existing stud to the left; face/center reference not specified",
+      "axis": "horizontal_left"
+    }
+  ],
+  "site_conditions": [
+    {
+      "id": "left-obstruction",
+      "subject": "Object on the left",
+      "value": "Slop sink; nearest edge reported 2.25 in from the full repair-hole edge.",
+      "source": "Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud."
+    },
+    {
+      "id": "right-stud-block",
+      "subject": "Right boundary support/context",
+      "value": "Stud on the right is against a block wall. This establishes adjacent context, not the full wall assembly or the use of the space beyond it.",
+      "source": "Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud."
+    },
+    {
+      "id": "depth-datums",
+      "subject": "Depth planes and pipe position",
+      "value": "Finished drywall face is z=0. Exposed stud/valve plane is z=-0.625 in. The right-side pipe widest/frontmost point is z=+3.875 in, derived as 4.5 - 0.625 in. The reported cavity depth limit is z=-4.1875 in. Positive z points toward the garage. The 4.5 in projection is not a free hand/tool clearance or a complete obstacle shape.",
+      "source": "Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center. Pipe position transformed between the two supplied planes; cavity depth retains its drywall-face reference."
+    },
+    {
+      "id": "valve-pivot-height",
+      "subject": "Valve pivot elevation relative to current hole",
+      "value": "Handle pivot/stem center is measured 16 in down from the current full-hole top. Using the reported current 35 in hole height, this is approximately 19 in above its current bottom (35 - 16). This is a derived reference, not an independently measured final cutback coordinate.",
+      "source": "Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center. Elevation subtraction uses the previously reported current full-hole height."
+    },
+    {
+      "id": "patch-edge-support",
+      "subject": "Existing patch-edge support and backing needed",
+      "value": "Right: existing stud against block wall. Bottom: existing horizontal member, described by owner as footer. Top: no header/crossmember. Left cut edge: no stud; another stud is 6 in farther left. Current plan calls for backing strips at top and left. These strips are planned, not installed; stock dimensions, cut lengths and attachment details are pending. Retained-opening/cover support is a separate detail still to design.",
+      "source": "Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left."
+    },
+    {
+      "id": "right-pipe-governing-obstruction",
+      "subject": "Right-side obstruction measurement priority",
+      "value": "Owner confirms the previously measured widest right-pipe point is the relevant nearest obstruction at valve height. Keep the recorded 4.5 in projection from the exposed stud plane (3.875 in from finished drywall face). A typical-pipe measurement is optional later if a more detailed profile is useful; it is not requested again for the current pass.",
+      "source": "Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left."
+    }
+  ]
+}

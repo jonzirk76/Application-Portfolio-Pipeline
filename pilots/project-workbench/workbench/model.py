@@ -1,0 +1,381 @@
+"""Project validation, revisions, takeoff and conservative spatial checks.
+
+All geometry uses inches: x right, y up, z out into the garage, origin at
+the bottom-left of the proposed rectangular cutback on the finished wall face.
+"""
+
+import copy
+import hashlib
+import json
+import math
+import os
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+MEASUREMENTS = {
+    "patch_width": "Rectangular cutback width; do not use the ragged hole's maximum width",
+    "patch_height": "Rectangular cutback height",
+    "drywall_thickness": "Existing drywall thickness; record each layer separately in notes",
+    "opening_x": "Access rough opening left edge from cutback left datum",
+    "opening_y": "Access rough opening bottom edge from cutback bottom datum",
+    "opening_width": "Access rough opening clear width",
+    "opening_height": "Access rough opening clear height",
+    "cover_overlap": "Proposed cover overlap on EACH edge; verify backing and removal",
+}
+NONNEGATIVE = {"opening_x", "opening_y", "cover_overlap"}
+BOX_FIELDS = ("x", "y", "z", "width", "height", "depth")
+STATES = {"todo", "in_progress", "blocked", "done"}
+
+
+def number(value, label, minimum=0, positive=False):
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        or value < minimum
+        or (positive and value == 0)
+    ):
+        raise ValueError(
+            f"{label}: expected a finite {'positive' if positive else 'nonnegative'} number"
+        )
+
+
+def unique(rows, name):
+    ids = [row["id"] for row in rows]
+    if any(not isinstance(i, str) or not i.strip() for i in ids) or len(ids) != len(set(ids)):
+        raise ValueError(f"{name}: IDs must be nonempty and unique")
+    return set(ids)
+
+
+def validate_box(box, label):
+    for key in BOX_FIELDS:
+        if key not in box:
+            raise ValueError(f"{label}: missing {key}")
+        if key in {"x", "y", "z"}:
+            number(box[key], f"{label}.{key}", minimum=-math.inf)
+        else:
+            number(box[key], f"{label}.{key}", positive=True)
+
+
+def validate(p):
+    if p["schema_version"] != 1 or p["units"] != "in":
+        raise ValueError("Expected schema_version 1 and inch geometry")
+    if not p["id"] or not p["title"]:
+        raise ValueError("Project identity and title are required")
+    number(p["revision"], "revision")
+    if not isinstance(p["revision"], int):
+        raise ValueError("revision must be an integer")
+    if set(p["measurements"]) != set(MEASUREMENTS):
+        raise ValueError("Measurement keys do not match this model contract")
+    unique(p.get("observations", []), "field observations")
+    for observation in p.get("observations", []):
+        number(observation["value"], observation["id"], positive=True)
+        if observation["unit"] != "in" or observation["status"] not in {"measured", "proposed"}:
+            raise ValueError(
+                "Field length observations need inch units and measured/proposed status"
+            )
+        if not isinstance(observation["approximate"], bool):
+            raise ValueError("Field observations must state whether they are approximate")
+        if not observation["source"].strip() or not observation["subject"].strip():
+            raise ValueError("Field observations need a subject and source")
+    unique(p.get("site_conditions", []), "site conditions")
+    for condition in p.get("site_conditions", []):
+        if any(not condition[key].strip() for key in ("subject", "value", "source")):
+            raise ValueError("Site conditions need a subject, description and source")
+    for key, m in p["measurements"].items():
+        if m["status"] not in {"unknown", "proposed", "measured"}:
+            raise ValueError(f"{key}: invalid measurement status")
+        if m["status"] == "unknown":
+            if m["value"] is not None:
+                raise ValueError(f"{key}: unknown values must be null")
+        else:
+            number(m["value"], key, positive=key not in NONNEGATIVE)
+            if not m["source"].strip():
+                raise ValueError(f"{key}: source is required")
+    tasks = unique(p["tasks"], "tasks")
+    issues = unique(p["issues"], "issues")
+    models = unique(p["models"], "models")
+    unique(p["bom"], "bom")
+    for task in p["tasks"]:
+        if task["status"] not in STATES:
+            raise ValueError(f"{task['id']}: invalid task status")
+        if not set(task["depends_on"]) <= tasks or task["id"] in task["depends_on"]:
+            raise ValueError(f"{task['id']}: invalid dependency")
+        if not set(task["issue_ids"]) <= issues or not set(task["model_ids"]) <= models:
+            raise ValueError(f"{task['id']}: broken project reference")
+        if task["status"] == "done" and not task["evidence"].strip():
+            raise ValueError(f"{task['id']}: completion needs evidence")
+    by_id = {t["id"]: t for t in p["tasks"]}
+
+    def visit(key, trail):
+        if key in trail:
+            raise ValueError("Task dependency cycle")
+        for dependency in by_id[key]["depends_on"]:
+            visit(dependency, trail | {key})
+            if by_id[key]["status"] == "done" and by_id[dependency]["status"] != "done":
+                raise ValueError(f"{key}: finish dependency {dependency} first")
+
+    for key in tasks:
+        visit(key, set())
+    for issue in p["issues"]:
+        if issue["status"] not in {"open", "resolved"}:
+            raise ValueError(f"{issue['id']}: invalid issue status")
+        if not set(issue["blocks"]) <= tasks:
+            raise ValueError(f"{issue['id']}: unknown blocked task")
+        if issue["status"] == "resolved" and not issue["resolution"].strip():
+            raise ValueError(f"{issue['id']}: resolution evidence required")
+        if issue["status"] == "open" and any(by_id[t]["status"] == "done" for t in issue["blocks"]):
+            raise ValueError(f"{issue['id']}: open issue blocks a completed task")
+    for line in p["bom"]:
+        if line["basis"] not in {"manual", "fixed_area", "cover_area"}:
+            raise ValueError(f"{line['id']}: invalid quantity basis")
+        if line["basis"] != "manual" and (line["unit"] != "ft2" or line["required"] is not None):
+            raise ValueError("Derived area lines must use ft2 and null required")
+        for field in ("required", "on_hand", "ordered", "consumed"):
+            if line[field] is not None:
+                number(line[field], f"{line['id']}.{field}")
+        if not set(line["task_ids"]) <= tasks or not set(line["model_ids"]) <= models:
+            raise ValueError(f"{line['id']}: broken BOM reference")
+        if line["phase"] not in {"now", "later"}:
+            raise ValueError("Invalid BOM phase")
+        if (
+            line["basis"] == "manual"
+            and line["required"] is not None
+            and not line["source"].strip()
+        ):
+            raise ValueError("Manual quantities need a source")
+    for item in p["models"]:
+        if item["status"] not in {"unmeasured", "proposed", "measured", "reference"}:
+            raise ValueError("Invalid associated model status")
+        if not item["uri"].strip() or not item["source"].strip():
+            raise ValueError("Associated models need a URI and provenance")
+    access = p["access"]
+    if set(access["envelopes"]) != {"operation", "service", "panel_removal"}:
+        raise ValueError("Expected operation, service and panel_removal envelopes")
+    for key, envelope in access["envelopes"].items():
+        if envelope["box"] is not None:
+            validate_box(envelope["box"], key)
+            if not envelope["source"].strip():
+                raise ValueError("Envelope source is required")
+    unique(access["obstacles"], "obstacles")
+    for obstacle in access["obstacles"]:
+        validate_box(obstacle["box"], obstacle["id"])
+        if not obstacle["source"].strip():
+            raise ValueError("Obstacle source is required")
+    if access["survey_status"] not in {"unknown", "complete"}:
+        raise ValueError("Invalid obstacle survey status")
+    if access["survey_status"] == "complete" and not access["survey_evidence"].strip():
+        raise ValueError("A complete survey needs evidence")
+    from .schedule import validate_schedule
+
+    validate_schedule(p)
+    return p
+
+
+def load(path):
+    return validate(json.loads(Path(path).read_text()))
+
+
+def digest(p):
+    return hashlib.sha256(json.dumps(p, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
+def atomic_write(path, contents):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(dir=path.parent, prefix=".workbench-")
+    try:
+        with os.fdopen(fd, "w") as stream:
+            stream.write(contents)
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def save_revision(path, old, new, action, evidence):
+    """Validate first; keep the previous full record before replacing the file.
+
+    Hash check catches stale sequential edits; this is a single-writer local tool,
+    not a concurrent store or a tamper-proof audit ledger.
+    """
+    if digest(load(path)) != digest(old):
+        raise ValueError("Project changed since loading; reload before saving")
+    new = copy.deepcopy(new)
+    new["revision"] = old["revision"] + 1
+    new["history"].append(
+        {
+            "revision": new["revision"],
+            "at": datetime.now(timezone.utc).isoformat(),
+            "action": action,
+            "evidence": evidence,
+            "previous_sha256": digest(old),
+        }
+    )
+    validate(new)
+    history = Path(path).parent / ".history" / f"{old['revision']:04}-{digest(old)}.json"
+    atomic_write(history, json.dumps(old, indent=2, allow_nan=False) + "\n")
+    atomic_write(path, json.dumps(new, indent=2, allow_nan=False) + "\n")
+    return new
+
+
+def geometry(p):
+    m = {key: item["value"] for key, item in p["measurements"].items()}
+    required = set(MEASUREMENTS) - {"drywall_thickness", "cover_overlap"}
+    missing = sorted(key for key in required if m[key] is None)
+    if missing:
+        return {"status": "unknown", "missing": missing, "errors": []}
+    w, h = m["patch_width"], m["patch_height"]
+    x, y, ow, oh = (m[k] for k in ("opening_x", "opening_y", "opening_width", "opening_height"))
+    errors = []
+    if x + ow > w or y + oh > h:
+        errors.append("Access rough opening extends outside the rectangular cutback")
+    overlap = m["cover_overlap"]
+    if overlap is not None and (
+        x < overlap or y < overlap or x + ow + overlap > w or y + oh + overlap > h
+    ):
+        errors.append(
+            "Cover extends beyond modeled cutback; model adjacent wall/supports before using this layout"
+        )
+    if errors:
+        return {"status": "invalid", "missing": [], "errors": errors}
+    # Non-overlapping strips around a real void, in wall elevation coordinates.
+    pieces = [
+        {"id": "fixed-left", "x": 0, "y": 0, "width": x, "height": h},
+        {"id": "fixed-right", "x": x + ow, "y": 0, "width": w - x - ow, "height": h},
+        {"id": "fixed-bottom", "x": x, "y": 0, "width": ow, "height": y},
+        {"id": "fixed-top", "x": x, "y": y + oh, "width": ow, "height": h - y - oh},
+    ]
+    pieces = [r for r in pieces if r["width"] > 0 and r["height"] > 0]
+    cover = (
+        None
+        if overlap is None
+        else {
+            "id": "temporary-cover",
+            "x": x - overlap,
+            "y": y - overlap,
+            "width": ow + 2 * overlap,
+            "height": oh + 2 * overlap,
+        }
+    )
+    return {
+        "status": "measured"
+        if all(
+            item["status"] == "measured"
+            for item in p["measurements"].values()
+            if item["value"] is not None
+        )
+        else "proposed",
+        "missing": [],
+        "errors": [],
+        "width": w,
+        "height": h,
+        "opening": {"x": x, "y": y, "width": ow, "height": oh},
+        "pieces": pieces,
+        "cover": cover,
+        "fixed_area": (w * h - ow * oh) / 144,
+        "cover_area": None if cover is None else cover["width"] * cover["height"] / 144,
+    }
+
+
+def overlaps(a, b):
+    # Touching a clearance envelope counts as an interference (zero spare margin).
+    return all(
+        a[k] <= b[k] + b[size] and b[k] <= a[k] + a[size]
+        for k, size in zip(("x", "y", "z"), ("width", "height", "depth"))
+    )
+
+
+def access_check(p):
+    g = geometry(p)
+    access = p["access"]
+    checks = []
+    for purpose, envelope in access["envelopes"].items():
+        reasons, unknowns = [], []
+        box = envelope["box"]
+        if box is None:
+            unknowns.append("Measured clearance-inclusive envelope is missing")
+        if g["status"] in {"invalid", "unknown"}:
+            unknowns.append("Valid rough opening layout is missing")
+            reasons.extend(g["errors"])
+        elif g["status"] == "proposed":
+            unknowns.append("Opening layout still includes proposed dimensions")
+        if access["survey_status"] != "complete":
+            unknowns.append("Obstacle survey is incomplete")
+        if box is not None:
+            if purpose != "panel_removal" and "opening" in g:
+                o = g["opening"]
+                if any(
+                    box[k] < o[k] or box[k] + box[size] > o[k] + o[size]
+                    for k, size in (("x", "width"), ("y", "height"))
+                ):
+                    reasons.append("Envelope projection does not fit through the rough opening")
+            for obstacle in access["obstacles"]:
+                if overlaps(box, obstacle["box"]):
+                    reasons.append(f"Envelope touches/intersects obstacle {obstacle['id']}")
+        status = "conflict" if reasons else "unknown" if unknowns else "preliminary_fit"
+        checks.append(
+            {"purpose": purpose, "status": status, "reasons": reasons, "unknowns": unknowns}
+        )
+    status = (
+        "conflict"
+        if any(c["status"] == "conflict" for c in checks)
+        else (
+            "preliminary_fit"
+            if all(c["status"] == "preliminary_fit" for c in checks)
+            else "unknown"
+        )
+    )
+    return {
+        "status": status,
+        "checks": checks,
+        "meaning": (
+            "Bounding-box screening only. Record handle travel, hand/tool reach, service and panel removal "
+            "as clearance-inclusive swept envelopes. A fit still needs a physical trial; conflicts require "
+            "a revised opening, assembly or plumbing arrangement."
+        ),
+    }
+
+
+def takeoff(p):
+    g = geometry(p)
+    result = []
+    for item in p["bom"]:
+        row = copy.deepcopy(item)
+        required = row["required"] if row["basis"] == "manual" else g.get(row["basis"])
+        row["required"] = required
+        row["quantity_status"] = (
+            "unknown"
+            if required is None
+            else (g["status"] if row["basis"] != "manual" else "recorded")
+        )
+        if row["basis"] != "manual":
+            row["source"] = (
+                f"{row['basis']} derived from project SHA-256 {digest(p)}; see measurement provenance"
+            )
+        remaining = (
+            None
+            if required is None or row["consumed"] is None
+            else max(0, required - row["consumed"])
+        )
+        row["remaining"] = remaining
+        row["to_buy"] = (
+            None
+            if remaining is None or row["on_hand"] is None or row["ordered"] is None
+            else max(0, remaining - row["on_hand"] - row["ordered"])
+        )
+        row["specification_status"] = (
+            "unresolved" if not row["specification"].strip() else "recorded"
+        )
+        result.append(row)
+    return result
+
+
+def task_blockers(p, task):
+    tasks = {t["id"]: t for t in p["tasks"]}
+    return [f"Task {key}" for key in task["depends_on"] if tasks[key]["status"] != "done"] + [
+        f"Issue {i['id']}"
+        for i in p["issues"]
+        if i["status"] == "open" and task["id"] in i["blocks"]
+    ]

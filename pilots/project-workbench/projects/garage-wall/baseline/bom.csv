@@ -1,0 +1,12 @@
+id,title,phase,required,unit,basis,quantity_status,on_hand,ordered,consumed,remaining,to_buy,specification,source,task_ids,model_ids
+fixed-board,Fixed drywall net area,now,TBD,ft2,fixed_area,unknown,TBD,TBD,TBD,TBD,TBD,,fixed_area derived from project SHA-256 350bc2df14cc8b8a760d84f7369f4fbc50093b130c8b4c38ce287e0f3cf25198; see measurement provenance,patch,layout
+cover-board,Temporary cover net area,now,TBD,ft2,cover_area,unknown,TBD,TBD,TBD,TBD,TBD,,cover_area derived from project SHA-256 350bc2df14cc8b8a760d84f7369f4fbc50093b130c8b4c38ce287e0f3cf25198; see measurement provenance,cover,layout
+drywall-supply,Purchased sheets or usable offcuts,now,TBD,sheet,manual,unknown,TBD,TBD,TBD,TBD,TBD,,,materials,layout
+backing,Top and left patch backing strips,now,TBD,linear_ft,manual,unknown,TBD,TBD,TBD,TBD,TBD,,"Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left.",layout;patch;cover,layout
+fixed-screws,Fixed patch fasteners,now,TBD,each,manual,unknown,TBD,TBD,TBD,TBD,TBD,,,patch,layout
+cover-screws,Removable cover fasteners,now,TBD,each,manual,unknown,TBD,TBD,TBD,TBD,TBD,,,cover,layout
+tape,Joint tape,now,TBD,roll,manual,unknown,TBD,TBD,TBD,TBD,TBD,,,finish,layout
+compound,Joint compound,now,TBD,container,manual,unknown,TBD,TBD,TBD,TBD,TBD,,,finish,layout
+finish,Primer/finish materials,now,TBD,container,manual,unknown,TBD,TBD,TBD,TBD,TBD,,,finish,layout
+future-frame,Future access frame/assembly stock,later,TBD,lot,manual,unknown,TBD,TBD,TBD,TBD,TBD,,,access-design,layout
+future-hardware,Future access hardware,later,TBD,lot,manual,unknown,TBD,TBD,TBD,TBD,TBD,,,access-design,layout

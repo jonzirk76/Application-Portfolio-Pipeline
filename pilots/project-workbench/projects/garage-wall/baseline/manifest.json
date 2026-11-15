@@ -1,0 +1,12 @@
+{
+  "source_sha256": "350bc2df14cc8b8a760d84f7369f4fbc50093b130c8b4c38ce287e0f3cf25198",
+  "revision": 6,
+  "artifacts": {
+    "summary.md": "05e6abe9bd0fb8af901d6229dc15a9b4f7e46cd14c6bc7fde4cc1124681a431f",
+    "worksheet.md": "bfa77c892efde4c6928e402ccf1f070838ada62dc808c17c247abab846b877ae",
+    "layout.svg": "a4b241e32503293fabbe45b7112d4aaa67ce32d8cfb76434c4209ace438b42d1",
+    "bom.csv": "72bdf0b33b2441ae0d8228980db2b293bcd342f79e8b7ede6f4ab6eb4b2171e7",
+    "report.json": "86f883eeb37f8fdc1c6dedbd965d6d32198f218a2e5102612cfa7b6e4d4a9ce6",
+    "morning.md": "f194ad0898383434acd2cd2542b7b4187f5e5021771b7561e36f7d01855b09ad"
+  }
+}

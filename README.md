@@ -13,6 +13,13 @@ Pilot: **OpenBIM Engineering Change Auditor**, an independent portfolio project 
 
 The [implemented pilot](pilots/fluidstack-change-auditor/README.md) follows one beam revision from IFC geometry through synthetic BOM and procurement evidence. See its [validation record](pilots/fluidstack-change-auditor/docs/validation.md) for measured results and outstanding scope.
 
+The [physical project workbench](pilots/project-workbench/README.md) now applies
+project tracking, provisional morning scheduling, BOM records and parametric modeling to a real garage drywall
+repair. Start with the [field worksheet](pilots/project-workbench/projects/garage-wall/field-worksheet.md)
+and [project summary](pilots/project-workbench/projects/garage-wall/baseline/summary.md).
+Dimensions and access feasibility remain unverified pending site measurements;
+see the [project plan](docs/garage-repair-project.md).
+
 The [87-second Bonsai walkthrough](pilots/fluidstack-change-auditor/docs/artifacts/bonsai/bonsai-roundtrip.webm) shows actual authoring and the audit of the saved IFC. See the [authoring evidence and reproduction steps](pilots/fluidstack-change-auditor/docs/bonsai-validation.md).
 
 ```bash

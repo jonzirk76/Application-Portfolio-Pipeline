@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" role="img" aria-labelledby="title desc">
+<title id="title">Garage wall repair and valve access — repair layout</title>
+<desc id="desc">Wall elevation and access model. Unmeasured geometry is explicitly symbolic.</desc>
+<rect width="1100" height="800" fill="#f5f3ec"/>
+<text x="40" y="45" font-family="sans-serif" font-size="25" fill="#223b38">GARAGE WALL / REPAIR WORKSPACE</text>
+<text x="40" y="76" font-family="sans-serif" font-size="14" fill="#223b38">Revision 6 · source 350bc2df14cc8b8a · geometry in inches</text>
+<text x="660" y="130" font-family="sans-serif" font-size="20" fill="#223b38">CURRENT INTENT</text>
+<text x="660" y="165" font-family="sans-serif" font-size="16" fill="#223b38">Patch the majority of the opening.</text>
+<text x="660" y="193" font-family="sans-serif" font-size="16" fill="#223b38">Retain a clear access rough opening.</text>
+<text x="660" y="221" font-family="sans-serif" font-size="16" fill="#223b38">Temporary screwed-on drywall cover.</text>
+<text x="660" y="249" font-family="sans-serif" font-size="16" fill="#223b38">Develop the future access assembly later.</text>
+<text x="660" y="325" font-family="sans-serif" font-size="20" fill="#223b38">PHOTO / OWNER CONTEXT</text>
+<text x="660" y="360" font-family="sans-serif" font-size="16" fill="#223b38">Valve on exposed vertical pipe.</text>
+<text x="660" y="388" font-family="sans-serif" font-size="16" fill="#223b38">PVC piping right; slop sink left.</text>
+<text x="660" y="416" font-family="sans-serif" font-size="16" fill="#223b38">Tight corner: measure hand/tool approach.</text>
+<text x="660" y="444" font-family="sans-serif" font-size="16" fill="#223b38">Back face and hidden obstructions unknown.</text>
+<text x="660" y="520" font-family="sans-serif" font-size="19" fill="#223b38">ACCESS SCREEN: UNKNOWN</text>
+<text x="660" y="555" font-family="sans-serif" font-size="16" fill="#223b38">Operation · service · panel removal</text>
+<text x="660" y="585" font-family="sans-serif" font-size="16" fill="#223b38">Physical trial remains necessary.</text>
+<rect x="65" y="130" width="520" height="520" fill="#dfe4de" stroke="#526d68" stroke-width="2" stroke-dasharray="8 5"/>
+<rect x="190" y="310" width="270" height="200" fill="#fff0ce" stroke="#a56c16" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="105" y="190" font-family="sans-serif" font-size="20" fill="#223b38">FIXED PATCH — size TBD</text>
+<text x="215" y="365" font-family="sans-serif" font-size="19" fill="#223b38">RETAIN ACCESS</text>
+<text x="225" y="398" font-family="sans-serif" font-size="16" fill="#223b38">size / position TBD</text>
+<text x="90" y="610" font-family="sans-serif" font-size="16" fill="#223b38">Symbolic arrangement; no dimensions inferred.</text>
+<text x="40" y="755" font-family="sans-serif" font-size="14" fill="#223b38">Green: fixed board · amber: access / cover · red: obstacle projection · blue: clearance envelope</text>
+<text x="40" y="780" font-family="sans-serif" font-size="14" fill="#223b38">Layout study, not a cutting or fastening plan. Actual edge supports and wall assembly remain to be verified.</text>
+</svg>

@@ -1,0 +1,638 @@
+{
+  "schema_version": 1,
+  "id": "unmeasured-test-project",
+  "title": "Synthetic unmeasured workbench test project",
+  "revision": 1,
+  "units": "in",
+  "intent": "Patch the majority of the damaged drywall, retain an access rough opening, and initially cover it with removable screwed-on drywall. Keep the project record and spatial model useful for a later access assembly or an alternate arrangement.",
+  "measurements": {
+    "patch_width": {
+      "value": null,
+      "status": "unknown",
+      "source": ""
+    },
+    "patch_height": {
+      "value": null,
+      "status": "unknown",
+      "source": ""
+    },
+    "drywall_thickness": {
+      "value": null,
+      "status": "unknown",
+      "source": ""
+    },
+    "opening_x": {
+      "value": null,
+      "status": "unknown",
+      "source": ""
+    },
+    "opening_y": {
+      "value": null,
+      "status": "unknown",
+      "source": ""
+    },
+    "opening_width": {
+      "value": null,
+      "status": "unknown",
+      "source": ""
+    },
+    "opening_height": {
+      "value": null,
+      "status": "unknown",
+      "source": ""
+    },
+    "cover_overlap": {
+      "value": null,
+      "status": "unknown",
+      "source": ""
+    }
+  },
+  "tasks": [
+    {
+      "id": "pipes",
+      "title": "Replace damaged plumbing",
+      "phase": "now",
+      "status": "done",
+      "depends_on": [],
+      "issue_ids": [],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": "Owner reports pipe replacement, 2026-11-15; installation not independently inspected."
+    },
+    {
+      "id": "survey",
+      "title": "Measure cutback, wall layers, backing, valve and obstructions",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [],
+      "issue_ids": [],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "inventory",
+      "title": "Inventory offcuts, sheets, hardware and outstanding orders",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [],
+      "issue_ids": [],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "preclose",
+      "title": "Record repair/leak check and cavity condition",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "pipes"
+      ],
+      "issue_ids": [
+        "condition"
+      ],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "wall",
+      "title": "Determine wall assembly requirements and compatible materials",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "survey"
+      ],
+      "issue_ids": [
+        "wall-assembly"
+      ],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "layout",
+      "title": "Choose supported patch edges and preserve useful rough access",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "survey",
+        "wall"
+      ],
+      "issue_ids": [
+        "access-layout",
+        "hidden-services"
+      ],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "materials",
+      "title": "Confirm takeoff, cut layout and supplies",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "layout",
+        "inventory"
+      ],
+      "issue_ids": [],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "patch",
+      "title": "Install fixed drywall while preserving the rough opening",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "preclose",
+        "materials"
+      ],
+      "issue_ids": [
+        "condition",
+        "wall-assembly",
+        "hidden-services",
+        "access-layout"
+      ],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "cover",
+      "title": "Fit removable screwed-on drywall cover",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "patch"
+      ],
+      "issue_ids": [
+        "temporary-cover"
+      ],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "trial",
+      "title": "Record valve operation and cover-removal trial",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "cover"
+      ],
+      "issue_ids": [],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "finish",
+      "title": "Finish fixed patch as appropriate to confirmed wall assembly",
+      "phase": "now",
+      "status": "todo",
+      "depends_on": [
+        "trial"
+      ],
+      "issue_ids": [],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "access-design",
+      "title": "Develop future access assembly and test service access",
+      "phase": "later",
+      "status": "todo",
+      "depends_on": [
+        "trial"
+      ],
+      "issue_ids": [
+        "future-access"
+      ],
+      "model_ids": [
+        "layout"
+      ],
+      "evidence": ""
+    }
+  ],
+  "issues": [
+    {
+      "id": "condition",
+      "title": "Plumbing repair verification and cavity dryness/condition unrecorded",
+      "status": "open",
+      "blocks": [
+        "preclose",
+        "patch"
+      ],
+      "evidence": "Owner reports repair; photo does not establish a leak check or cavity condition.",
+      "resolution": ""
+    },
+    {
+      "id": "wall-assembly",
+      "title": "Wall adjacency, layers and applicable assembly requirements unknown",
+      "status": "open",
+      "blocks": [
+        "wall",
+        "patch"
+      ],
+      "evidence": "Garage context supplied; material/assembly requirements need a site-specific source before selection.",
+      "resolution": ""
+    },
+    {
+      "id": "hidden-services",
+      "title": "Backing, fastener zones and concealed service locations unmeasured",
+      "status": "open",
+      "blocks": [
+        "layout",
+        "patch"
+      ],
+      "evidence": "Exposed vertical piping visible. No safe screw lengths or locations inferred.",
+      "resolution": ""
+    },
+    {
+      "id": "access-layout",
+      "title": "Rough opening must preserve operation, approach and later service options",
+      "status": "open",
+      "blocks": [
+        "layout",
+        "patch"
+      ],
+      "evidence": "Valve access reported extremely tight; dimensions and operation envelope unknown.",
+      "resolution": ""
+    },
+    {
+      "id": "temporary-cover",
+      "title": "Temporary screwed drywall cover detail and compatibility unresolved",
+      "status": "open",
+      "blocks": [
+        "cover"
+      ],
+      "evidence": "Owner intent recorded. Overlap, edge supports, screw retention, driver approach and removal space need verification.",
+      "resolution": ""
+    },
+    {
+      "id": "future-access",
+      "title": "Future assembly utility may require an alternate arrangement",
+      "status": "open",
+      "blocks": [
+        "access-design"
+      ],
+      "evidence": "Record operation/service/removal envelopes and obstacles; compare alternate layouts before committing to future assembly.",
+      "resolution": ""
+    }
+  ],
+  "bom": [
+    {
+      "id": "fixed-board",
+      "title": "Fixed drywall net area",
+      "phase": "now",
+      "unit": "ft2",
+      "basis": "fixed_area",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "Cutback rectangle minus rough opening. Net area, no waste or purchase-sheet conversion.",
+      "task_ids": [
+        "patch"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "cover-board",
+      "title": "Temporary cover net area",
+      "phase": "now",
+      "unit": "ft2",
+      "basis": "cover_area",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "Opening plus overlap on each edge. Surface-mounted study; confirm actual assembly.",
+      "task_ids": [
+        "cover"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "drywall-supply",
+      "title": "Purchased sheets or usable offcuts",
+      "phase": "now",
+      "unit": "sheet",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "Manual cutting-layout takeoff; inventory actual offcut sizes. Thickness/type/layers unresolved.",
+      "task_ids": [
+        "materials"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "backing",
+      "title": "Backing/cleats and edge supports",
+      "phase": "now",
+      "unit": "linear_ft",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "",
+      "task_ids": [
+        "layout",
+        "patch",
+        "cover"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "fixed-screws",
+      "title": "Fixed patch fasteners",
+      "phase": "now",
+      "unit": "each",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "Type/length/spacing and service clearance unresolved.",
+      "task_ids": [
+        "patch"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "cover-screws",
+      "title": "Removable cover fasteners",
+      "phase": "now",
+      "unit": "each",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "Retention and repeated removal detail unresolved.",
+      "task_ids": [
+        "cover"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "tape",
+      "title": "Joint tape",
+      "phase": "now",
+      "unit": "roll",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "",
+      "task_ids": [
+        "finish"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "compound",
+      "title": "Joint compound",
+      "phase": "now",
+      "unit": "container",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "",
+      "task_ids": [
+        "finish"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "Primer/finish materials",
+      "phase": "now",
+      "unit": "container",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "",
+      "task_ids": [
+        "finish"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "future-frame",
+      "title": "Future access frame/assembly stock",
+      "phase": "later",
+      "unit": "lot",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "",
+      "task_ids": [
+        "access-design"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    },
+    {
+      "id": "future-hardware",
+      "title": "Future access hardware",
+      "phase": "later",
+      "unit": "lot",
+      "basis": "manual",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "",
+      "notes": "",
+      "task_ids": [
+        "access-design"
+      ],
+      "model_ids": [
+        "layout"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "photo-context",
+      "title": "Owner-supplied garage wall photograph",
+      "uri": "conversation:2026-11-15/garage-wall-photo",
+      "status": "reference",
+      "source": "Owner chat attachment, 2026-11-15. Not a local file or calibrated survey."
+    },
+    {
+      "id": "layout",
+      "title": "Parametric cutback, rough opening and removable cover",
+      "uri": "project.json#/measurements",
+      "status": "unmeasured",
+      "source": "Initial owner intent and photo context. Generated layout/IFC are derived from this project revision."
+    }
+  ],
+  "access": {
+    "survey_status": "unknown",
+    "survey_evidence": "",
+    "envelopes": {
+      "operation": {
+        "box": null,
+        "source": ""
+      },
+      "service": {
+        "box": null,
+        "source": ""
+      },
+      "panel_removal": {
+        "box": null,
+        "source": ""
+      }
+    },
+    "obstacles": []
+  },
+  "history": [
+    {
+      "revision": 0,
+      "at": "2026-11-15",
+      "action": "initialize",
+      "evidence": "Owner project brief and photograph. No photo-derived dimensions, inventory, or physical access validation.",
+      "previous_sha256": null
+    },
+    {
+      "revision": 1,
+      "at": "2026-11-15T11:12:59.315656+00:00",
+      "action": "add-scheduling",
+      "evidence": "Owner scheduling preference, 2026-11-15: provisional plans about one hour; attempt about two hours each morning; non-emergency; assess estimate accuracy later.",
+      "previous_sha256": "16b69a7af3fe09e425f38e1729eb2345028c7667edfb59e4e3ba6d208dde54b7"
+    }
+  ],
+  "schedule": {
+    "policy": {
+      "plan_target_minutes": 60,
+      "morning_target_minutes": 120,
+      "timezone": "America/New_York",
+      "cadence": "morning_when_available",
+      "urgency": "non_emergency",
+      "estimate_status": "provisional"
+    },
+    "plans": [
+      {
+        "id": "measure-wall",
+        "title": "Record the wall and establish the measurement reference",
+        "scope": "Use worksheet sections 1\u20132 for current hole dimensions, visible wall layers/backing and a reproducible reference. Include setup, notes and cleanup in the hour. Record inaccessible facts as unknown; do not choose final cuts.",
+        "deliverable": "Dated wall measurements and reference sketch, with missing observations listed.",
+        "task_ids": [
+          "survey"
+        ],
+        "depends_on": [],
+        "resolves_issue_ids": [],
+        "estimate_minutes": 60,
+        "remaining_minutes": 60,
+        "planned_date": null,
+        "status": "proposed",
+        "source": "Owner scheduling preference, 2026-11-15: provisional plans about one hour; attempt about two hours each morning; non-emergency; assess estimate accuracy later."
+      },
+      {
+        "id": "measure-access",
+        "title": "Record valve travel, reach and nearby obstructions",
+        "scope": "Use worksheet sections 2\u20133 for valve position, observable handle travel, hand/tool approach, PVC and left-object restrictions. Use the established reference; include note-taking and cleanup. Stop with partial notes if an hour is not enough.",
+        "deliverable": "Dated valve/access observations, dimensions where available, and a list of unresolved clearances.",
+        "task_ids": [
+          "survey"
+        ],
+        "depends_on": [
+          "measure-wall"
+        ],
+        "resolves_issue_ids": [],
+        "estimate_minutes": 60,
+        "remaining_minutes": 60,
+        "planned_date": null,
+        "status": "proposed",
+        "source": "Owner scheduling preference, 2026-11-15: provisional plans about one hour; attempt about two hours each morning; non-emergency; assess estimate accuracy later."
+      },
+      {
+        "id": "inventory-stock",
+        "title": "Inventory usable materials and outstanding orders",
+        "scope": "Use worksheet section 5 to count available board/offcuts, backing, hardware and finish supplies. Note dimensions, type, condition and outstanding orders. Leave uncounted stock unknown. Include recording and cleanup.",
+        "deliverable": "Inventory with sources, usable offcut dimensions, and items still unknown.",
+        "task_ids": [
+          "inventory"
+        ],
+        "depends_on": [],
+        "resolves_issue_ids": [],
+        "estimate_minutes": 60,
+        "remaining_minutes": 60,
+        "planned_date": null,
+        "status": "proposed",
+        "source": "Owner scheduling preference, 2026-11-15: provisional plans about one hour; attempt about two hours each morning; non-emergency; assess estimate accuracy later."
+      }
+    ],
+    "time_log": []
+  },
+  "fixture_notice": "Frozen unmeasured test baseline, independent of the live garage project. No current field-state claim."
+}
