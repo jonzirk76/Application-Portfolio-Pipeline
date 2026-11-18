@@ -6,12 +6,15 @@ import json
 from html import escape
 from pathlib import Path
 
+from .cuts import cut_lists
+from .handle import motion_study, motion_svg
 from .model import (
     MEASUREMENTS,
     access_check,
     atomic_write,
     digest,
     geometry,
+    repair_envelope,
     takeoff,
     task_blockers,
 )
@@ -56,6 +59,7 @@ def observation_lines(p):
 
 def layout_svg(p):
     g = geometry(p)
+    footprint = repair_envelope(p)
     left_object = next(
         (
             c["value"].split(";")[0]
@@ -107,7 +111,24 @@ def layout_svg(p):
     text(660, 520, f"ACCESS SCREEN: {access_check(p)['status'].upper()}", 19)
     text(660, 555, "Operation · service · panel removal", 16)
     text(660, 585, "Physical trial remains necessary.", 16)
-    if "pieces" not in g:
+    if "pieces" not in g and footprint["status"] != "unknown":
+        scale = min(420 / footprint["width"], 470 / footprint["height"])
+        w, h = footprint["width"] * scale, footprint["height"] * scale
+        left, bottom = 230, 650
+        rect(left, bottom - h, w, h, "#dfe4de", dashed=True)
+        text(75, 130, "PRELIMINARY REPAIR ENVELOPE", 20)
+        text(left, bottom - h - 18, f"{fmt(footprint['width'])} in wide", 16)
+        text(70, bottom - h / 2, f"{fmt(footprint['height'])} in high", 16)
+        text(390, 255, "Access opening:", 17)
+        text(390, 283, "size / position TBD", 16)
+        staged = p.get("repair_strategy", {}).get("layout") == "top_bottom_deferred_sides"
+        text(390, 340, "Upper / lower boards" if staged else "No board subdivision", 16)
+        text(390, 368, "Opening height still TBD." if staged else "or cover size selected.", 16)
+        text(75, 685, f"Gross area per layer: {fmt(footprint['gross_area_ft2_per_layer'])} ft²")
+        text(75, 710, f"Envelope: {footprint['status']} · not the fixed-board net area")
+        if g["errors"]:
+            text(75, 735, "INVALID ACCESS LAYOUT — review report", 16, "#a12d22")
+    elif "pieces" not in g:
         rect(65, 130, 520, 520, "#dfe4de", dashed=True)
         rect(190, 310, 270, 200, "#fff0ce", "#a56c16", dashed=True)
         text(105, 190, "FIXED PATCH — size TBD", 20)
@@ -134,6 +155,8 @@ def layout_svg(p):
         rect(left, bottom - g["height"] * scale, g["width"] * scale, g["height"] * scale, "#fff0ce")
         for r in g["pieces"]:
             project(r, "#d1ded8")
+        for r in g.get("later_pieces", []):
+            project(r, "none", "#8e917d", True)
         if g["cover"]:
             project(g["cover"], "none", "#a56c16", True)
         for obstacle in p["access"]["obstacles"]:
@@ -161,6 +184,128 @@ def layout_svg(p):
         14,
     )
     return "\n".join(parts) + "\n</svg>\n"
+
+
+def preliminary_markdown(p):
+    footprint = repair_envelope(p)
+    lines = [
+        f"# Preliminary model and takeoff — {p['title']}",
+        "",
+        f"Revision {p['revision']} · source SHA-256 `{digest(p)}`",
+        "",
+        "[Repair envelope drawing](layout.svg) · [Detailed BOM](bom.csv) · [Project summary](summary.md)",
+        "",
+        "This planning stage uses the outer repair boundary before the retained access "
+        "opening is chosen. It does not require invented opening dimensions. "
+        "Dimensions retain their measured/proposed provenance in the project record.",
+        "",
+    ]
+    staging = next(
+        (c for c in p.get("site_conditions", []) if c["id"] == "initial-repair-stage"),
+        None,
+    )
+    if staging:
+        lines += [
+            "## Initial repair stage",
+            "",
+            staging["value"],
+            "",
+            f"Source: {staging['source']}",
+            "",
+            "The BOM's fixed-area basis is the two initial rectangular repair boards. "
+            "Later side infill is a separate area line and may reuse suitable offcuts; "
+            "no offcut stock is assumed. The cover spans the full initial opening, "
+            "using the shared left backer and existing right stud. Canonical cut sizes "
+            "remain unset until opening height/elevation and cover overlap are chosen. "
+            "Future opening width/left offset can remain unknown during the initial repair.",
+            "",
+        ]
+    if footprint["status"] == "unknown":
+        lines += ["Repair width/height remain unknown; gross quantities are TBD.", ""]
+    else:
+        lines += [
+            f"Envelope status: **{footprint['status']}**.",
+            "",
+            "| Planning quantity | Value | Meaning |",
+            "| --- | --- | --- |",
+            f"| Outer repair boundary | {fmt(footprint['width'])} × {fmt(footprint['height'])} in | Full repair, not access opening |",
+            f"| Existing board thickness | {fmt(footprint['drywall_thickness'])} in | Board type/layers remain separate facts |",
+            f"| Gross area per modeled layer | {fmt(footprint['gross_area_ft2_per_layer'])} ft² | Before subtracting access or adding separate cover |",
+            f"| Outer perimeter | {fmt(footprint['perimeter_in'])} in | Reference length, not a tape or backing order |",
+            "",
+            "| Edge | Reference run (in) |",
+            "| --- | --- |",
+        ]
+        lines.extend(
+            f"| {edge.capitalize()} | {fmt(length)} |"
+            for edge, length in footprint["edge_lengths_in"].items()
+        )
+        lines += [
+            "",
+            "Edge runs do not include backing end extensions, intersections, cuts, waste or "
+            "stock selection. Existing supports and access-cover supports need their own detail.",
+            "",
+        ]
+    handle = motion_study(p)
+    if handle["status"] != "unknown":
+        lines += [
+            "## Existing handle motion",
+            "",
+            f"[Handle reach drawing](handle-study.svg): {fmt(handle['radius_in'])} in from pivot; "
+            f"open at {handle['open_clock']} o'clock, closed at {handle['closed_clock']} o'clock; "
+            f"{handle['rotation']} closing through {fmt(handle['sweep_degrees'])} degrees.",
+            "",
+            handle["meaning"],
+            "",
+        ]
+    lines += [
+        "## Quantities that depend on the access layout",
+        "",
+        "With repair width W and height H, retained access width w and height h, and "
+        "uniform surface-cover overlap o (all in inches), the study quantities are:",
+        "",
+        "- Fixed board net area: (W × H − w × h) / 144 ft² per layer.",
+        "- Separate cover net area: (w + 2o) × (h + 2o) / 144 ft² per layer.",
+        "- Combined board area: [W × H + 2o(w + h) + 4o²] / 144 ft² for one fixed layer and one cover layer.",
+        "",
+        "The combined area exceeds the gross footprint when overlap is positive. "
+        "A footprint-sized offcut alone is not automatically enough for fixed board plus cover. "
+        "Final opening offsets/supports, actual layers and a cutting layout still matter.",
+        "",
+        "## Next decisions",
+        "",
+        "- Reuse recorded adjacency/layers; resolve remaining board/repair detail and usable stock.",
+        "- Choose and physically trial an access opening and cover with usable valve operation.",
+        "- Detail backing, safe fastener locations and repeatable panel removal.",
+        "- Carry baseline plumbing/condition evidence forward; record changes and the installed access trial.",
+        "",
+        "Sheet/offcut purchases, backing stock cuts, screws and finish quantities remain "
+        "unknown until those decisions and inventory support them. No waste percentage, "
+        "fastener spacing, construction approval or successful access fit is inferred.",
+        "",
+    ]
+    if p.get("repair_strategy", {}).get("layout") == "top_bottom_deferred_sides":
+        start = lines.index("## Quantities that depend on the access layout")
+        end = lines.index("## Next decisions", start)
+        lines[start:end] = [
+            "## Quantities that depend on the access layout",
+            "",
+            "With repair width W and height H, initial full-width opening height h, "
+            "future narrowed opening width w, and cover overlap o (all in inches):",
+            "",
+            "- Initial upper/lower boards: W × (H − h) / 144 ft². Both blanks are rectangles.",
+            "- Initial full-width cover: (W + 2o) × (h + 2o) / 144 ft².",
+            "- Later side infill: (W − w) × h / 144 ft²; track separately and reuse suitable offcuts if available.",
+            "- Initial board + cover area: [W × (H − h) + (W + 2o) × (h + 2o)] / 144 ft².",
+            "",
+            "Initial quantities do not require selecting the future opening width. "
+            "The cover extends across the full initial gap to the shared left backer "
+            "and existing right stud; overlap and fastener landings need their own detail. "
+            "Blank area excludes kerf and cutting waste. No offcut yield, purchase-sheet "
+            "count or successful physical access trial is assumed.",
+            "",
+        ]
+    return "\n".join(lines)
 
 
 def worksheet(p):
@@ -218,6 +363,9 @@ def write_report(p, out, source):
             "report.json",
             "manifest.json",
             "morning.md",
+            "preliminary.md",
+            "handle-study.svg",
+            "cut-list.csv",
         )
     }:
         raise ValueError("Report output collides with project source")
@@ -235,7 +383,7 @@ def write_report(p, out, source):
         "",
         f"Layout: **{g['status']}**. Access feasibility: **{access['status']}**.",
         "",
-        "[Morning work plan](morning.md) · [Layout](layout.svg) · [Measurement worksheet](worksheet.md) · [BOM CSV](bom.csv) · [Full report](report.json)",
+        "[Preliminary model/takeoff](preliminary.md) · [Morning work plan](morning.md) · [Layout](layout.svg) · [Measurement worksheet](worksheet.md) · [Cut list CSV](cut-list.csv) · [BOM CSV](bom.csv) · [Full report](report.json)",
         "",
         "Scheduling: provisional scopes of about one hour; about two hours of work each "
         "available morning. Actual effort is recorded separately. See the morning work "
@@ -326,8 +474,11 @@ def write_report(p, out, source):
         "revision": p["revision"],
         "source_sha256": digest(p),
         "geometry": g,
+        "handle_motion": motion_study(p),
+        "repair_envelope": repair_envelope(p),
         "access": access,
         "bom": bom,
+        "cut_lists": cut_lists(p),
         "morning": morning(p),
         "project": p,
     }
@@ -350,7 +501,7 @@ def write_report(p, out, source):
         "task_ids",
         "model_ids",
     ]
-    writer = csv.DictWriter(buffer, fieldnames=fields, extrasaction="ignore")
+    writer = csv.DictWriter(buffer, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
     writer.writeheader()
     for row in bom:
         export = {k: ("TBD" if v is None else v) for k, v in row.items()}
@@ -368,7 +519,25 @@ def write_report(p, out, source):
         "bom.csv": buffer.getvalue(),
         "report.json": json.dumps(report, indent=2, allow_nan=False) + "\n",
         "morning.md": morning_markdown(p),
+        "preliminary.md": preliminary_markdown(p),
     }
+    cut_buffer = io.StringIO()
+    cut_writer = csv.DictWriter(cut_buffer, fieldnames=[
+        "stage", "material", "id", "title", "quantity", "width", "height", "thickness",
+        "nominal_width", "nominal_height", "status", "missing", "study_inputs",
+        "margin_left", "margin_right", "margin_top", "margin_bottom", "revision", "source_sha256",
+    ], extrasaction="ignore", lineterminator="\n")
+    cut_writer.writeheader()
+    for stage in ("drywall", "cardboard", "later"):
+        for row in report["cut_lists"][stage]:
+            export = {**row, "stage": stage, "revision": p["revision"], "source_sha256": digest(p)}
+            export.update({f"margin_{edge}": value for edge, value in row.get("margins", {}).items()})
+            for key in ("missing", "study_inputs"):
+                export[key] = ";".join(row.get(key, []))
+            cut_writer.writerow({key: "TBD" if value is None else value for key, value in export.items()})
+    outputs["cut-list.csv"] = cut_buffer.getvalue()
+    if motion_study(p)["status"] != "unknown":
+        outputs["handle-study.svg"] = motion_svg(p, digest(p))
     import hashlib
 
     manifest = {

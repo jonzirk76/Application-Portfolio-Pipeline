@@ -128,7 +128,7 @@ def validate(p):
         if issue["status"] == "open" and any(by_id[t]["status"] == "done" for t in issue["blocks"]):
             raise ValueError(f"{issue['id']}: open issue blocks a completed task")
     for line in p["bom"]:
-        if line["basis"] not in {"manual", "fixed_area", "cover_area"}:
+        if line["basis"] not in {"manual", "fixed_area", "cover_area", "side_infill_area"}:
             raise ValueError(f"{line['id']}: invalid quantity basis")
         if line["basis"] != "manual" and (line["unit"] != "ft2" or line["required"] is not None):
             raise ValueError("Derived area lines must use ft2 and null required")
@@ -150,6 +150,15 @@ def validate(p):
             raise ValueError("Invalid associated model status")
         if not item["uri"].strip() or not item["source"].strip():
             raise ValueError("Associated models need a URI and provenance")
+    strategy = p.get("repair_strategy")
+    if strategy is not None:
+        if (
+            strategy.get("layout") != "top_bottom_deferred_sides"
+            or strategy.get("cover_supports")
+            != {"left": "shared_left_backer", "right": "existing_right_stud"}
+            or not strategy.get("source", "").strip()
+        ):
+            raise ValueError("Repair strategy needs a supported layout, cover supports and source")
     access = p["access"]
     if set(access["envelopes"]) != {"operation", "service", "panel_removal"}:
         raise ValueError("Expected operation, service and panel_removal envelopes")
@@ -167,8 +176,12 @@ def validate(p):
         raise ValueError("Invalid obstacle survey status")
     if access["survey_status"] == "complete" and not access["survey_evidence"].strip():
         raise ValueError("A complete survey needs evidence")
+    from .cuts import validate_mockup
+    from .handle import validate_motion
     from .schedule import validate_schedule
 
+    validate_motion(p)
+    validate_mockup(p)
     validate_schedule(p)
     return p
 
@@ -220,19 +233,49 @@ def save_revision(path, old, new, action, evidence):
     return new
 
 
+def repair_envelope(p):
+    """Gross planning geometry, independent of an unfinished access layout.
+
+    Areas are per modeled layer. Edge runs describe the rectangle, not stock
+    lengths or required backing. They never become net BOM/purchase quantities.
+    """
+    keys = ("patch_width", "patch_height")
+    missing = [key for key in keys if p["measurements"][key]["value"] is None]
+    if missing:
+        return {"status": "unknown", "missing": missing}
+    width, height = (p["measurements"][key]["value"] for key in keys)
+    return {
+        "status": "measured"
+        if all(p["measurements"][key]["status"] == "measured" for key in keys)
+        else "proposed",
+        "missing": [],
+        "width": width,
+        "height": height,
+        "drywall_thickness": p["measurements"]["drywall_thickness"]["value"],
+        "gross_area_ft2_per_layer": width * height / 144,
+        "perimeter_in": 2 * (width + height),
+        "edge_lengths_in": {"top": width, "bottom": width, "left": height, "right": height},
+    }
+
+
 def geometry(p):
     m = {key: item["value"] for key, item in p["measurements"].items()}
-    required = set(MEASUREMENTS) - {"drywall_thickness", "cover_overlap"}
+    staged = p.get("repair_strategy", {}).get("layout") == "top_bottom_deferred_sides"
+    required = (
+        {"patch_width", "patch_height", "opening_y", "opening_height"}
+        if staged else set(MEASUREMENTS) - {"drywall_thickness", "cover_overlap"}
+    )
     missing = sorted(key for key in required if m[key] is None)
     if missing:
         return {"status": "unknown", "missing": missing, "errors": []}
     w, h = m["patch_width"], m["patch_height"]
     x, y, ow, oh = (m[k] for k in ("opening_x", "opening_y", "opening_width", "opening_height"))
     errors = []
-    if x + ow > w or y + oh > h:
+    future_known = x is not None and ow is not None
+    if (future_known and x + ow > w) or y + oh > h:
         errors.append("Access rough opening extends outside the rectangular cutback")
     overlap = m["cover_overlap"]
-    if overlap is not None and (
+    if not staged and overlap is not None and (
         x < overlap or y < overlap or x + ow + overlap > w or y + oh + overlap > h
     ):
         errors.append(
@@ -240,22 +283,42 @@ def geometry(p):
         )
     if errors:
         return {"status": "invalid", "missing": [], "errors": errors}
-    # Non-overlapping strips around a real void, in wall elevation coordinates.
-    pieces = [
-        {"id": "fixed-left", "x": 0, "y": 0, "width": x, "height": h},
-        {"id": "fixed-right", "x": x + ow, "y": 0, "width": w - x - ow, "height": h},
-        {"id": "fixed-bottom", "x": x, "y": 0, "width": ow, "height": y},
-        {"id": "fixed-top", "x": x, "y": y + oh, "width": ow, "height": h - y - oh},
-    ]
-    pieces = [r for r in pieces if r["width"] > 0 and r["height"] > 0]
+    future_opening = {"x": x, "y": y, "width": ow, "height": oh} if future_known else None
+    opening = future_opening
+    later_pieces = []
+    if staged:
+        # Initial opening spans the whole repair width. Narrow it with side infill later.
+        pieces = [
+            {"id": "repair-bottom", "x": 0, "y": 0, "width": w, "height": y},
+            {"id": "repair-top", "x": 0, "y": y + oh, "width": w, "height": h - y - oh},
+        ]
+        if any(r["height"] <= 0 for r in pieces):
+            return {"status": "invalid", "missing": [], "errors": [
+                "Initial two-board layout needs material above and below the opening"
+            ]}
+        later_pieces = [] if not future_known else [
+            {"id": "infill-left", "x": 0, "y": y, "width": x, "height": oh},
+            {"id": "infill-right", "x": x + ow, "y": y, "width": w - x - ow, "height": oh},
+        ]
+        later_pieces = [r for r in later_pieces if r["width"] > 0]
+        opening = {"x": 0, "y": y, "width": w, "height": oh}
+    else:
+        # Legacy complete repair, partitioned into non-overlapping rectangles.
+        pieces = [
+            {"id": "fixed-left", "x": 0, "y": 0, "width": x, "height": h},
+            {"id": "fixed-right", "x": x + ow, "y": 0, "width": w - x - ow, "height": h},
+            {"id": "fixed-bottom", "x": x, "y": 0, "width": ow, "height": y},
+            {"id": "fixed-top", "x": x, "y": y + oh, "width": ow, "height": h - y - oh},
+        ]
+        pieces = [r for r in pieces if r["width"] > 0 and r["height"] > 0]
     cover = (
         None
         if overlap is None
         else {
             "id": "temporary-cover",
-            "x": x - overlap,
+            "x": opening["x"] - overlap,
             "y": y - overlap,
-            "width": ow + 2 * overlap,
+            "width": opening["width"] + 2 * overlap,
             "height": oh + 2 * overlap,
         }
     )
@@ -271,10 +334,17 @@ def geometry(p):
         "errors": [],
         "width": w,
         "height": h,
-        "opening": {"x": x, "y": y, "width": ow, "height": oh},
+        "opening": opening,
+        "future_opening": future_opening,
         "pieces": pieces,
+        "later_pieces": later_pieces,
+        "support_status": "unverified",
         "cover": cover,
-        "fixed_area": (w * h - ow * oh) / 144,
+        "fixed_area": sum(r["width"] * r["height"] for r in pieces) / 144,
+        "side_infill_area": (
+            None if staged and not future_known
+            else sum(r["width"] * r["height"] for r in later_pieces) / 144
+        ),
         "cover_area": None if cover is None else cover["width"] * cover["height"] / 144,
     }
 

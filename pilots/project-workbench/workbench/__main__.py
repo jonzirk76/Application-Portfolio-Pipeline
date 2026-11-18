@@ -31,6 +31,8 @@ def parser():
         "report", help="Generate summary, BOM CSV, worksheet, SVG and JSON"
     )
     report.add_argument("--out", type=Path, default=Path("build/garage-wall"))
+    package = commands.add_parser("package-cuts", help="Package cut DXFs/SVGs, lists, BOM and source")
+    package.add_argument("--out", type=Path, default=Path("build/garage-wall/cut-package.zip"))
     measure = commands.add_parser("measure", help="Record a measured or proposed dimension")
     measure.add_argument("key", choices=MEASUREMENTS)
     measure.add_argument("value", type=float)
@@ -136,6 +138,16 @@ def main(argv=None):
         if args.command == "report":
             write_report(project, args.out, args.project)
             print(f"Project report: {args.out / 'summary.md'}")
+            return 0
+        if args.command == "package-cuts":
+            from .cut_package import write_package
+
+            if args.out.suffix != ".zip":
+                raise ValueError("Cut package output must end in .zip")
+            if args.project.resolve() in {args.out.resolve(), args.out.with_suffix('.json').resolve()}:
+                raise ValueError("Cut package must not overwrite the project record")
+            metadata = write_package(project, args.out)
+            print(f"Cut package: {args.out} ({len(metadata['drawings'])} drawings)")
             return 0
         if args.command == "morning":
             print(morning_markdown(project, args.date))

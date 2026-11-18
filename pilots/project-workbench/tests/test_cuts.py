@@ -1,0 +1,153 @@
+import copy
+import csv
+import hashlib
+import importlib.util
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+import zipfile
+from pathlib import Path
+
+from workbench.cuts import cut_lists
+from workbench.model import load, validate
+from workbench.report import write_report
+
+SEED = Path(__file__).parent / 'fixtures/project.json'
+
+
+def staged():
+    p = load(SEED)
+    p['repair_strategy'] = {'layout': 'top_bottom_deferred_sides',
+                            'cover_supports': {'left': 'shared_left_backer', 'right': 'existing_right_stud'},
+                            'source': 'Synthetic staged study'}
+    for key, value in {'patch_width': 9, 'patch_height': 35, 'drywall_thickness': 0.625}.items():
+        p['measurements'][key] = {'value': value, 'status': 'proposed', 'source': 'Synthetic boundary'}
+    p['mockup_study'] = {'status': 'proposed', 'opening_height': 8, 'opening_y': 14,
+                         'cover_overlap': 1, 'tape_overlap': 1, 'source': 'Synthetic accepted study'}
+    return validate(p)
+
+
+class CutTests(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec('ezdxf') and importlib.util.find_spec('ifcopenshell'), 'Optional drawing runtime')
+    def test_package_is_stable_across_process_hash_seeds(self):
+        code = (
+            "import hashlib,json,sys; from workbench.cut_package import build_package; "
+            "data,_=build_package(json.load(sys.stdin)); print(hashlib.sha256(data).hexdigest())"
+        )
+        fingerprints = []
+        for seed in ('1', '2', '3'):
+            result = subprocess.run(
+                [sys.executable, '-c', code], input=json.dumps(staged()),
+                text=True, capture_output=True, check=True,
+                env={**os.environ, 'PYTHONHASHSEED': seed},
+            )
+            fingerprints.append(result.stdout.strip())
+        self.assertEqual(len(set(fingerprints)), 1)
+
+    def test_cardboard_tape_margins_leave_access_edges_and_drywall_unchanged(self):
+        p = staged()
+        before = copy.deepcopy(p)
+        cuts = cut_lists(p)
+        self.assertEqual([(r['width'], r['height']) for r in cuts['cardboard']], [(11, 15), (11, 14), (11, 10)])
+        lower, upper, cover = cuts['cardboard']
+        self.assertEqual((lower['nominal_width'], lower['nominal_height']), (9, 14))
+        self.assertEqual((upper['nominal_width'], upper['nominal_height']), (9, 13))
+        self.assertEqual(lower['margins']['top'], 0)
+        self.assertEqual(upper['margins']['bottom'], 0)
+        self.assertEqual(sum(cover['margins'].values()), 0)
+        self.assertEqual(cover['status'], 'proposed')
+        self.assertEqual(cuts['drywall'][0]['width'], 9)
+        self.assertIsNone(cuts['drywall'][0]['height'])
+        self.assertTrue(all(row['status'] == 'unknown' for row in cuts['drywall']))
+        self.assertEqual(p, before)
+
+    def test_saved_design_updates_override_study_and_regenerate_drawing_sizes(self):
+        p = staged()
+        for key, value in {'opening_y': 10, 'opening_height': 12, 'cover_overlap': 0.75}.items():
+            p['measurements'][key] = {'value': value, 'status': 'measured', 'source': 'Synthetic field choice'}
+        cuts = cut_lists(p)
+        self.assertEqual([(r['width'], r['height']) for r in cuts['drywall']], [(9, 10), (9, 13), (10.5, 13.5)])
+        self.assertEqual([(r['width'], r['height']) for r in cuts['cardboard']], [(11, 11), (11, 14), (10.5, 13.5)])
+        self.assertTrue(all(not row['study_inputs'] for row in cuts['cardboard']))
+        p['mockup_study']['tape_overlap'] = 2
+        revised = cut_lists(p)
+        self.assertEqual(revised['drywall'], cuts['drywall'])
+        self.assertEqual((revised['cardboard'][0]['width'], revised['cardboard'][0]['height']), (13, 12))
+
+    def test_invalid_study_or_layout_cannot_emit_negative_cut_dimensions(self):
+        p = staged()
+        p['mockup_study']['tape_overlap'] = -1
+        with self.assertRaises(ValueError):
+            validate(p)
+        p = staged()
+        p['measurements']['opening_y'] = {'value': 33, 'status': 'proposed', 'source': 'Bad combination'}
+        self.assertTrue(all(r['status'] == 'invalid' for r in cut_lists(p)['cardboard']))
+        self.assertTrue(all(r['width'] is None for r in cut_lists(p)['cardboard']))
+
+    def test_report_csv_and_json_include_the_same_saved_cut_list(self):
+        p = staged()
+        with tempfile.TemporaryDirectory() as temp:
+            write_report(p, temp, SEED)
+            out = Path(temp)
+            report = json.loads((out / 'report.json').read_text())
+            self.assertEqual(report['cut_lists'], cut_lists(p))
+            rows = list(csv.DictReader(io.StringIO((out / 'cut-list.csv').read_text())))
+            lower = next(r for r in rows if r['stage'] == 'cardboard' and r['id'] == 'repair-bottom')
+            self.assertEqual((lower['width'], lower['height'], lower['margin_top']), ('11', '15', '0'))
+            unknown = next(r for r in rows if r['stage'] == 'drywall' and r['id'] == 'repair-bottom')
+            self.assertEqual(unknown['height'], 'TBD')
+            manifest = json.loads((out / 'manifest.json').read_text())
+            self.assertEqual(manifest['artifacts']['cut-list.csv'], hashlib.sha256((out / 'cut-list.csv').read_bytes()).hexdigest())
+
+    @unittest.skipUnless(importlib.util.find_spec('ezdxf') and importlib.util.find_spec('ifcopenshell'), 'Optional drawing runtime')
+    def test_existing_renderer_package_has_inch_cut_outlines_marks_dimensions_and_hashes(self):
+        import ezdxf
+
+        from workbench.cut_package import build_package
+
+        p = staged()
+        archive, metadata = build_package(p)
+        same, same_metadata = build_package(p)
+        self.assertEqual(archive, same)
+        self.assertEqual(metadata, same_metadata)
+        restored, _ = build_package(json.loads(json.dumps(p, sort_keys=True)))
+        self.assertEqual(archive, restored)
+        self.assertEqual(len(metadata['drawings']), 3)  # No guessed drywall DXFs.
+        with zipfile.ZipFile(io.BytesIO(archive)) as package:
+            manifest = json.loads(package.read('manifest.json'))
+            self.assertEqual(len([r for r in manifest['omitted'] if r['stage'] == 'drywall']), 3)
+            for name, expected in manifest['artifacts'].items():
+                self.assertEqual(hashlib.sha256(package.read(name)).hexdigest(), expected)
+            for row in metadata['drawings']:
+                doc = ezdxf.read(io.StringIO(package.read(row['files']['dxf']).decode()))
+                self.assertEqual(doc.units, ezdxf.units.IN)
+                self.assertFalse(doc.audit().has_errors)
+                self.assertEqual(len(doc.modelspace().query('DIMENSION')), 2)
+                outer = doc.modelspace().query('LWPOLYLINE[layer=="W-CUT"]')[0]
+                points = list(outer.get_points('xy'))
+                self.assertEqual(max(pt[0] for pt in points)-min(pt[0] for pt in points), row['width'])
+                self.assertEqual(max(pt[1] for pt in points)-min(pt[1] for pt in points), row['height'])
+                marks = doc.modelspace().query('LWPOLYLINE[layer=="W-DRYWALL-MARK"]')
+                self.assertEqual(len(marks), 0 if row['id'] == 'temporary-cover' else 1)
+                if marks:
+                    mark = list(marks[0].get_points('xy'))
+                    self.assertEqual(min(pt[0] for pt in mark)-min(pt[0] for pt in points), 1)
+                    self.assertEqual(max(pt[0] for pt in points)-max(pt[0] for pt in mark), 1)
+                    if row['id'] == 'repair-bottom':
+                        self.assertEqual(max(pt[1] for pt in mark), max(pt[1] for pt in points))
+                    else:
+                        self.assertEqual(min(pt[1] for pt in mark), min(pt[1] for pt in points))
+                ET.fromstring(package.read(row['files']['svg']))
+        for key, value in {'opening_y': 14, 'opening_height': 8, 'cover_overlap': 1}.items():
+            p['measurements'][key] = {'value': value, 'status': 'proposed', 'source': 'Synthetic design selected'}
+        _, selected = build_package(p)
+        self.assertEqual(len([r for r in selected['drawings'] if r['stage'] == 'drywall']), 3)
+
+
+if __name__ == '__main__':
+    unittest.main()
