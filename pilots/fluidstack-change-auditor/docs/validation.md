@@ -4,6 +4,22 @@ Updated November 10, 2026. Ubuntu 22.04 x86_64 / Intel i7-3770; Python 3.12.8; N
 
 ## Verified
 
+November 18 commit preparation: **17 enclosure tests** and lint passed on the
+staged renderer revision. The added regression checks custom page size,
+annotation scaling, DXF colors/units and preservation of default enclosure
+settings. Workbench cut-package serialization separately sorts DXF CLASS records
+to make hashes stable across fresh Python processes; enclosure exports retain
+their existing serialization behavior.
+
+November 18 renderer reuse update: all 16 cases in `tests/test_enclosure.py`
+passed; lint passed. The `Sheet` renderer now accepts optional sheet dimensions,
+subtitle, annotation scale and colors for the project workbench. A direct
+comparison of the old and new default `Sheet` exports, including rectangles,
+circles and horizontal/vertical dimensions, produced byte-identical DXF/SVG.
+The workbench separately audits its custom inch DXFs, contour/mark offsets,
+dimensions, SVGs and deterministic package hashes. No new Autodesk round trip
+or enclosure browser run was performed for this renderer-only update.
+
 - **29 pytest cases:** the original 26 engine/API cases plus three regressions using actual Bonsai exports: supported geometry/identity, stale-quantity uncertainty, and evidence integrity.
 - Ruff passes. Vite 7.3.8 production build passes.
 - **Two Chromium end-to-end tests:** actual IFC rendering, selection, A/B switching, evidence/downloads, unchanged control, upload validation, and a 390-pixel mobile layout without page overflow. Software WebGL was used in headless Chromium.

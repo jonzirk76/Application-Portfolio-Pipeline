@@ -93,3 +93,9 @@ posts, 10 × 10-inch base plates, generated DXF/SVG details, and drawing revisio
 checks. Open `/enclosure.html` on the local server. See the
 [workflow, artifacts, and validation](docs/enclosure.md); owner drawing review and
 native Autodesk verification remain open.
+
+`enclosure.drawings.Sheet` is also reused by the
+[project workbench cut-package generator](../project-workbench/workbench/cut_package.py).
+Optional sheet size, subtitle, annotation scale and colors support garage
+cardboard/drywall cut drawings. Existing enclosure defaults are preserved;
+default DXF/SVG exports were compared byte-for-byte with the previous renderer.

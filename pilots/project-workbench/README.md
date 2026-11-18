@@ -6,15 +6,26 @@ access. This is one reusable workbench; repair stages are tasks and BOM entries,
 not separate products.
 
 Start with the [field worksheet](projects/garage-wall/field-worksheet.md) and
-[project summary](projects/garage-wall/baseline/summary.md). The record contains
+[project summary](projects/garage-wall/baseline/summary.md). The accepted next
+session is the [one-hour cardboard study](projects/garage-wall/mock-up-study.md),
+with a field sequence and results sheet; inventory is an optional second hour.
+The record contains
 owner-reported pipe replacement, photo context and quick measurements of the full
 hole: approximately 8.5 in wide by 35 in high, with 9 in width expected after
 straightening. These describe the repair boundary; the retained access opening,
 stock and access feasibility remain unresolved. Existing drywall thickness is
-reported as **5/8 in**; board type and number of layers are still unconfirmed.
+reported as **one 5/8 in layer**, without visible markings; board type is unidentified.
+A laundry room lies beyond the repair wall. The block wall is perpendicular on
+the right, not behind the repair; the garage/laundry separation detail remains open.
 Field references now also locate the cavity depth, slop sink edge gap, right
 stud/block-wall context, pipe offset/projection and valve pivot. See the summary
 for their distinct reference surfaces and the two derived position conversions.
+
+The initial stage is now two removable, unfinished repair boards around a
+full-width provisional opening and a third cover attached to the existing right
+stud and shared left backer. Side infill is deferred and may reuse suitable offcuts. Screw heads stay accessible.
+Finishing supplies and the permanent access design are in the later phase;
+layout, support details and installed access fit remain to establish.
 
 ## Run
 
@@ -29,11 +40,55 @@ python3 -m unittest discover -s tests -v
 ```
 
 Open `build/garage-wall/summary.md`, `layout.svg`, `worksheet.md` or `bom.csv`
-with your usual document/image/spreadsheet tools. There is no web server.
+with your usual document/image/spreadsheet tools. Core reports need no web server.
+`preliminary.md` provides gross repair-envelope quantities even while the retained
+opening is unknown. The SVG then draws the scaled outer envelope and leaves the
+opening unsized. See the [current preliminary takeoff](projects/garage-wall/baseline/preliminary.md).
 `check` exits 1 for modeled geometry/access conflicts, 2 for invalid records,
 and 0 for a valid record that may still have unknowns; inspect the statuses.
 
+## Three.js spatial study
+
+The [interactive viewer](web/README.md) adds orbit/front/side views, the sourced
+handle motion, rectangular upper/lower repair boards, optional later side infill, a full-width
+removable cover and separate initial/later material areas. From
+`pilots/project-workbench/web`, run `npm ci` then `npm run dev`;
+open **http://127.0.0.1:5174/**. Requires Node 22.12+ and the Python core above.
+It is a local geometric study, with editable and labeled position/profile
+assumptions. Candidate settings do not change the canonical project or constitute
+a cutting plan or clearance approval. See its README for build/test commands.
+
+The **Cut lists & BOM** tab reads canonical cut lists and materials from the
+saved revision. The cardboard study adds a 1 in tape margin on existing-wall
+edges only; nominal drywall outlines stay unchanged. Download the cut-list/BOM
+CSVs or the [current drawing package](projects/garage-wall/baseline/cut-package.zip).
+It contains DXFs/SVGs, lists, source and hash manifest. Unresolved actual drywall
+cuts remain TBD and are omitted from drawings. Unsaved model edits affect only
+the separate candidate estimate.
+
+Generate a drawing package with the existing enclosure runtime:
+
+```bash
+cd pilots/project-workbench
+../fluidstack-change-auditor/.venv/bin/python -m workbench package-cuts --out build/garage-wall/cut-package.zip
+```
+
+This reuses the enclosure pilot's `Sheet` DXF/SVG renderer and dependencies.
+Core reports also emit `cut-list.csv` and structured `cut_lists` in `report.json`
+using only the standard library. `mockup_study` holds sourced provisional trial
+inputs separately from field measurements; canonical values override them when
+known. See [viewer package details](web/README.md#cut-lists-bom-and-drawing-package).
+
 The canonical record is [project.json](projects/garage-wall/project.json).
+Its sourced `repair_strategy` selects `top_bottom_deferred_sides`: `fixed_area`
+is the two initial full-width rectangles, `cover_area` covers the full access
+band with overlap, and `side_infill_area` is a separate later BOM basis. Initial
+geometry/takeoff needs opening height/elevation, but can leave future opening
+width/left offset unknown. Core drawings and IFC export use the two initial
+rectangles and separate cover; side infill is excluded from that initial export.
+Without this strategy, the existing complete-repair area partition remains
+available for other records. Backing and fastener suitability are still unverified.
+
 Commands below illustrate the syntax; **the numbers are examples, not site
 measurements**. Use a copy of the project when trying them out:
 
@@ -71,14 +126,17 @@ per plan**, including setup, notes and cleanup, and **about two hours each
 available morning**. This is a non-emergency project; the schedule is provisional
 and carries no promised finish date. See the [morning work card](projects/garage-wall/baseline/morning.md).
 
-After the owner's quick full-hole measurements, the two original survey scopes
-are deferred in favor of confirming only the missing patch/access essentials.
-After the additional cavity/pipe/valve measurements, that plan has a provisional
-**30 minutes remaining**, while its original 60-minute estimate is retained.
-Inventory is an optional additional hour. The rest of the repair stays
-in the task backlog until measurements support useful one-hour plans. Original
-plan estimates remain in history; no actual minutes were supplied for the quick
-measurements.
+The current morning proposal is **one hour for the accepted cardboard study**
+and an **optional hour for material inventory**. Garage/laundry repair and
+access-cover separation-detail review retains a 30-minute allowance for
+another session, with its original hour estimate preserved. The original broad surveys and the
+later interference review are deferred. That review retains its original
+60-minute estimate and last 30-minute remaining estimate without claiming
+completion or actual effort. Stud relief is rejected, and further valve model
+hunting is not needed: the owner reversed the existing handle 180 degrees and
+reports no clash. The cavity is fully dry and the new system has no leaks per
+owner; baseline condition evidence is complete. The rest of the repair stays in
+the task backlog until useful one-hour scopes can be defined.
 
 ```bash
 python3 -m workbench morning
@@ -138,6 +196,27 @@ Direct JSON editing supports adding tasks, BOM entries and model extensions;
 validate it before use. Direct edits do not append command history or snapshots.
 
 ## Spatial model and quantities
+
+Optional `access.handle_motion` links a radial observation by
+`radius_observation_id`, plus `open_clock`, `closed_clock` (integer 1–12),
+`rotation` (`clockwise` or `counterclockwise`) and a nonempty `source`.
+The referenced observation must have
+`axis: radial_length_in_handle_rotation_plane`. Reports then add
+`handle-study.svg` and a local radial-segment study in JSON/preliminary notes.
+Coordinates are relative to the pivot, x right/y up when facing the wall.
+The study includes arc extrema and respects rotation direction, but does not
+populate access envelopes, infer actual handle shape/hand clearance, locate the
+pivot in the wall, or approve a rough opening. The garage's sourced 3.5 in,
+6-to-9 clockwise motion is drawn as a lower-left quarter-turn.
+
+Gross envelope modeling needs only repair width and height. `repair_envelope`
+returns per-layer gross area, perimeter and individual edge reference runs,
+independent of the access layout. These are reported separately from the net BOM;
+they never become backing stock cuts, sheet orders or an access-fit claim.
+The current 9 × 35 in study gives 2.1875 ft² per layer; the reported top/left
+backing need corresponds to 44 in of reference edge run before detailing.
+With an overlapping separate cover, combined board area exceeds the gross
+footprint; a footprint-sized offcut alone is not automatically sufficient.
 
 The model's datum is the bottom-left of a **chosen rectangular cutback**, at
 the finished wall face: x right, y up, z toward the garage. Negative z is inside

@@ -6,6 +6,188 @@ suitability remain unverified.
 
 ## Executed
 
+November 18 commit preparation:
+
+- Exact staged snapshots passed all **38 core tests** in the CAD runtime;
+  system Python passed with four optional CAD/IFC cases skipped. Ruff passed.
+- Added a fresh-process regression using `PYTHONHASHSEED=1,2,3`. This exposed
+  ezdxf's nondeterministic ordering of internal CLASS records, which earlier
+  same-process package tests did not catch. Cut packages now populate/sort
+  those records before serialization; geometry and enclosure defaults are
+  unchanged. Regenerated the revision-28 ZIP and its hash metadata.
+- All versioned revision-28 reports and package artifacts reproduce
+  byte-for-byte from the staged snapshot under all three hash seeds. The
+  staged viewer passed six JS domain cases and a production build using
+  cached dependencies and the existing optional drawing runtime.
+- All four Chromium checks passed again during commit preparation: desktop
+  WebGL, mobile controls, saved cut lists/downloads and stale-package rejection.
+- The reusable renderer has a dedicated custom-page/annotation/color
+  regression; its **17 enclosure tests** and lint pass on its staged snapshot.
+
+Source, tests and dependency manifests are committed before their viewer and
+field-evidence consumers. Local environments, generated frontend builds,
+browser outputs and revision-cache directories remain ignored.
+
+November 18 cut-list tab and reusable drawing package, revisions 27–28:
+
+| Command / inspection | Result |
+| --- | --- |
+| `../fluidstack-change-auditor/.venv/bin/python -m unittest discover -s tests -q` | All 37 cases passed, including five new cut-list/package tests |
+| `python3 -m unittest discover -s tests -q` | 37 cases ran; three optional IFC/DXF cases skipped under the standard-library runtime |
+| Ruff on workbench/tests and enclosure `drawings.py` | Passed |
+| `python -m pytest tests/test_enclosure.py -q` in the enclosure environment | All 16 cases passed |
+| Default renderer comparison against its pre-change implementation | DXF and SVG exports byte-identical, including horizontal/vertical dimensions, rectangle and circle |
+| `node tests/model.test.js` | All six viewer geometry cases passed |
+| `npm run build` | Passed; revision 28 report, cut-list CSV and drawing package included in static build; existing Three.js size advisory remains |
+| `PLAYWRIGHT_BROWSERS_PATH=/tmp/workbench-playwright npm run test:e2e` | Four Chromium cases passed: existing desktop/mobile model, cut-list/tab/download behavior, and stale-package rejection |
+| Cut-list desktop/mobile screenshots and cardboard SVG in Chromium inspected | Lists readable, tables scroll within mobile viewport, outer cut and inner drywall outline align with the specified margins |
+
+Cut-list tests independently verify lower 11 × 15, upper 11 × 14 and cover
+11 × 10 in cardboard blanks; unchanged 9 × 14 and 9 × 13 nominal repair-board
+outlines; no margin on access-facing edges; canonical inputs taking precedence
+over study defaults; no mutation of field data; unknown drywall sizes remaining
+unknown; invalid combinations withheld; and report CSV/JSON/manifest agreement.
+Package tests audit inch DXF units, closed contours, actual cut dimensions,
+nominal mark offsets, dimension entities, SVG XML, omitted unresolved pieces,
+source/member hashes and deterministic ZIPs, including reordered JSON keys.
+
+Browser checks verify tab keyboard navigation and return to the model, unchanged
+saved cut lists after candidate edits, cardboard allowances, BOM relocation,
+download bytes matching the archive hash, and refusal to offer a package from a
+different revision/source. Earlier model tests initially matched two identical
+summary labels after the tab was added; scoping their selectors to the Model
+panel fixed that test ambiguity, and all four cases then passed.
+
+The enclosure renderer gained optional page size, subtitle, annotation scale
+and custom colors; its defaults remain unchanged. Workbench core reports retain
+their standard-library path; `package-cuts` uses the existing optional enclosure
+runtime. The current ZIP contains three proposed cardboard drawing pairs; actual
+drywall drawings are withheld until saved dimensions are available. No stock,
+purchase counts, final cuts, nesting/waste, external CAD round trip or physical
+mock-up completion is inferred. No further browser work was needed in the
+enclosure application for these optional renderer parameters.
+
+November 18 cardboard-study acceptance, revision 26:
+
+- Recorded owner acceptance for the cardboard trial and added
+  [`mock-up-study.md`](../projects/garage-wall/mock-up-study.md), with a 60-minute
+  field sequence, illustrative cardboard sizes and return record.
+- Validated the updated record and regenerated baseline reports and the viewer
+  snapshot. The morning queue now selects study first and inventory second,
+  totaling 120 provisional minutes. The 30-minute wall/assembly review remains
+  pending, with its original estimate preserved.
+- Direct assertions verified unchanged canonical measurements, task statuses
+  and actual-time records. No field study, final cutting or installation is
+  marked complete from the owner's authorization.
+
+This is a data/document update. Core/viewer behavior retains the revision 25
+test record below; those suites were not rerun for the acceptance entry.
+
+November 18 opening/support/pipe correction, revision 25 (supersedes the
+revision 24 notched-board interpretation):
+
+| Command / inspection | Result |
+| --- | --- |
+| `python3 -m workbench check` and baseline regeneration | Valid revision 25; only initial opening height/elevation are required to advance geometry; access fit remains unknown |
+| `../fluidstack-change-auditor/.venv/bin/python -m unittest discover -s tests -q` | All 32 tests passed, including two optional IFC tests and new staged-repair cases |
+| `../fluidstack-change-auditor/.venv/bin/ruff check workbench tests` | Passed |
+| `node tests/model.test.js` in `web/` | Six cases passed: reported motion, nearest-tangent depth independent of radius, initial versus later areas, rectangular geometry independent of later width, invalid candidates, and radial checks for each stage |
+| `npm run build` | Passed with revision 25 snapshot; existing Three.js bundle-size advisory remains |
+| `PLAYWRIGHT_BROWSERS_PATH=/tmp/workbench-playwright npm run test:e2e` | Both desktop/mobile WebGL tests passed; unchanged canonical JSON, no uncaught page errors |
+| Front and side screenshots inspected | Upper/lower rectangles leave side gaps open; shared left backer visible; cover reaches right stud; corrected pipe sits forward with the measured near tangent held fixed |
+
+The field record now explicitly identifies 4.5 in as the gap from stud face to
+the nearest tangent plane, not the fitting's farthest face. Actual fitting radius
+and profile remain unmeasured. Browser radius changes preserve near z=+3.875 in;
+the default assumed 2 in radius places the center at z=+5.875 in.
+Initial full-width cover/board areas are independent of later narrowed opening
+width. The core can retain unknown future width/offset, exposes a separate later
+infill basis, and emits two initial rectangular pieces instead of side returns.
+New tests verify area separation, initial geometry with unknown later dimensions,
+unknown scrap/purchase quantities, strategy provenance and missing-board rejection.
+Legacy geometry/IFC tests still pass; no actual garage IFC, fastener layout,
+offcut recovery, physical construction or final access fit is claimed. Screw
+symbols and member sections remain illustrative. Finishing remains deferred.
+
+November 18 removable-panel staging update, revision 24:
+
+| Command / inspection | Result |
+| --- | --- |
+| `python3 -m workbench check` and baseline report regeneration | Revision 24 validates; two repair boards and third cover recorded as planned, finish task/materials moved to later, opening dimensions and access fit still unknown |
+| `../fluidstack-change-auditor/.venv/bin/python -m unittest discover -s tests -q` | All 30 core tests passed, including optional IFC tests |
+| `../fluidstack-change-auditor/.venv/bin/ruff check workbench tests` | Passed |
+| `npm test` and `node tests/model.test.js` in `web/` | Passed; six domain cases, including two-board polygon coverage, void preservation, either seam direction, blank/net area differences and edge-reaching candidates |
+| `npm run build` | Passed; revision 24 snapshot included; existing Three.js bundle-size advisory remains |
+| `PLAYWRIGHT_BROWSERS_PATH=/tmp/workbench-playwright npm run test:e2e` | Both desktop and mobile Chromium tests passed with real WebGL via SwiftShader |
+| Front and cover-removal screenshots inspected | Two notched boards, unfinished seam, exposed screw symbols and third cover rendered; takeoff and split controls visible |
+
+Browser checks now also exercise seam selection, hiding/restoring both repair
+boards, illustrative blank dimensions, unchanged net area when the seam changes,
+and withholding a two-notched-board blank plan when the opening reaches an outer
+edge. Canonical JSON stays unchanged during interaction. The new one-hour
+paper/cardboard mock-up is a proposed plan, not completed work or logged time.
+Screw symbols do not select fastening quantities, spacing, locations or backing.
+The core rectangular drawing/export partitions remain calculation regions;
+physical two-board polygons are implemented in the Three.js study. No final
+field opening or two-board garage IFC has been exported.
+
+November 17 Three.js viewer update, revision 23:
+
+| Command / inspection | Result |
+| --- | --- |
+| `npm install --ignore-scripts --no-audit --no-fund --cache /tmp/workbench-npm-cache` | Installed pinned Three.js/Vite dependencies; lockfile retained; Playwright 1.65.0 added for browser checks |
+| `npm run build` in `web/` | Passed; self-contained static build includes validated field-report snapshot. Vite notes the Three.js bundle exceeds 500 kB uncompressed |
+| `npm test` and `node tests/model.test.js` | Passed; four domain cases using synthetic inputs |
+| `PLAYWRIGHT_BROWSERS_PATH=/tmp/workbench-playwright npm run test:e2e` | Two Chromium browser tests passed with real WebGL via SwiftShader: desktop and mobile |
+| Desktop/mobile screenshots inspected | Model, candidate cover, controls and quantities visible; label collisions prompted priority culling and mobile label limits |
+| `python3 -m workbench check` and baseline report regeneration | Revision 23 validates; access remains unknown and canonical opening/cover dimensions remain null |
+
+The browser cases verify handle endpoint interaction, front/side/perspective
+controls, candidate area updates, out-of-bound rejection, cover pull, assumed
+stem registration affecting radial screening, schematic-context toggling, no
+mobile page overflow, no uncaught page errors, and unchanged canonical JSON.
+Dependencies and Chromium required network access; the local server/browser
+needed permission beyond the sandbox's loopback restriction. All runtime model
+assets are now local, including Three.js; no CDN is required by the viewer.
+The existing core code and its 30-test record below were not changed or rerun
+for this frontend/data/document update.
+
+The 3D view is a proposed study with explicit unmeasured stem/profile/context
+assumptions. UI lever-versus-rectangle checks are local 2D radial checks, not
+workbench `preliminary_fit`, full collision detection, physical grip/service fit,
+an approved backing/fastener detail or garage/laundry separation approval.
+No field trial, construction progress, shopping quantity or actual work time
+is inferred from browser interactions. There is no external deployment.
+
+November 17 handle-motion update: **all 30 tests passed** under the existing
+IFC environment and lint passed. Three added tests cover the local lower-left
+quarter-turn, bounds including interior arc extrema, clockwise versus
+counterclockwise travel, invalid evidence references/clock values, report
+JSON/SVG/manifest output and unchanged access-screening unknowns. The generated
+handle SVG was rendered and visually inspected for readable labels and the
+reported clockwise lower-left motion. This verifies a radial reference study,
+not actual gripping clearance, a final opening or a garage IFC model.
+
+November 17 preliminary-model update: **27 tests passed** using the existing
+IFC environment; system Python passed 25 with two optional IFC skips. Lint
+passed. Two additional tests verify independent gross quantities with an
+unknown access layout, no mutation or premature net/purchase/fit claims,
+unknown-height handling, SVG/JSON/manifest output, and gross versus combined
+fixed-board/overlapping-cover area. The scaled repair-envelope SVG was rendered
+and visually inspected: dimensions and unknown-opening labels are legible.
+
+Revision 17 retains the stud intact and records the owner's rejection of relief.
+The block wall is corrected to perpendicular on the right, with no block wall
+behind the repair. Preliminary gross area is 2.1875 ft² per layer and top/left
+edge runs total 44 in; these do not become stock cuts or purchase counts.
+`preliminary.md` and report JSON now expose the gross stage before a retained
+opening is selected. Net BOM areas and access status remain unknown. The current
+morning proposal totals 120 minutes: wall/condition notes and inventory, one
+hour each. No physical trial, IFC of the garage, completion or actual time is
+inferred. Earlier relief and scheduling entries below are historical records.
+
+Earlier validation (before this update):
+
 From `pilots/project-workbench/`:
 
 | Command / inspection | Result |
@@ -56,8 +238,56 @@ backing footage remains unknown, and no actual minutes or access-fit claim were
 invented. The 25-test code suite above was previously executed; it was not rerun
 for this data/document-only update.
 
+November 16 revision 7 field-only update: project validation and report
+regeneration passed. Checks verified hand dimensions and their source date,
+reported contact appearing in the summary, and retained opening/operation
+envelope staying unresolved. CSV generation now writes LF line endings to avoid
+trailing-whitespace findings in Git; all 25 code tests and lint were rerun and
+passed after that output-format fix.
+
 ## Field state and outstanding work
 
+- Revision 23 registers the local Three.js view and its assumption ledger.
+  Imported measurements remain unchanged. Candidate values are session-local;
+  they are not canonical retained-opening dimensions or stock specifications.
+- Revision 22 records 6 o'clock open, 9 o'clock closed and clockwise closing,
+  links the sourced 3.5 in radial observation and registers a generated local
+  handle drawing. Idealized reach bounds are x/y −3.5 to 0 in relative to pivot;
+  open tip is derived at 19.5 in below current hole top. Absolute pivot x,
+  actual handle shape, gripping/depth envelope and access dimensions remain
+  unknown. Data/report/hash checks passed; resolved baseline/clash issues and
+  zero replacement-handle requirement remain unchanged. No field trial or
+  actual time is invented.
+- Revision 21 records owner-measured 3.5 in pivot-to-tip reach on the reversed
+  existing handle. Radius is kept distinct from a selected opening or full
+  swept hand/tool envelope; endpoint directions remain unknown. Existing leak
+  and clash resolutions are retained. Record validation, generated reports and
+  targeted evidence/hash checks passed; no code or extra full-suite run needed.
+- Revision 20 records owner-reported no leaks and successful 180-degree reversal
+  of the existing lever removing the clash. Baseline condition and bare-wall
+  clash issues are resolved; the baseline observation task is complete with
+  evidence. Stud relief remains rejected. The unused handle alternative has
+  zero required quantity, while unknown inventory/order/use fields remain
+  unknown. Opening/backing/cover geometry and the installed-cover trial remain
+  pending; access screening still returns unknown. Record validation, report
+  regeneration and targeted resolution/quantity/schedule/hash checks passed.
+  No formal pressure test, general handle reversibility, final access fit or
+  actual effort is inferred. No code changed or full-suite rerun was needed.
+- Revision 19 records owner-confirmed fully dried cavity and removes the repeat
+  dryness question. Remaining plumbing evidence is clarified as ordinary water-on
+  leak observations and a later unforced-operation/leak check after interference
+  resolution. No formal test, leak diagnosis or task completion is inferred.
+  Record validation, report regeneration and targeted state/hash checks passed;
+  no code change or additional full-suite run was needed.
+- Revision 18 records laundry-room adjacency, a single existing garage-side
+  5/8 in drywall layer and no visible markings. The garage/laundry separation
+  repair/access-cover detail remains open, without assuming Type X, an hourly
+  wall rating or a required rated door. Installed right/bottom supports are
+  distinguished from uncounted loose inventory. Adjacency/layer questions are
+  removed from the field worksheet; remaining condition/detail scope is
+  provisionally 30 minutes with the original hour retained. Record validation,
+  regenerated reports and targeted unknown-state/hash checks passed. No code
+  changed, full-suite rerun or field completion claimed.
 - [Initial project](../projects/garage-wall/project.json): one owner-reported
   plumbing replacement task complete; eleven follow-on tasks and six open issues.
   That report does not establish an inspected plumbing repair.
@@ -67,19 +297,22 @@ for this data/document-only update.
   **proposed** 9 × 35 in study; final straightened height/support edges are not
   confirmed. The retained access opening remains unsized and unpositioned.
 - Existing drywall thickness is owner-measured **5/8 in** (0.625 in), stored as
-  measured with source. Board type and layer count are unconfirmed. Inventory
+  measured with source. One existing garage-side layer is owner-confirmed; no
+  visible markings identify board type. Laundry room adjacency is recorded. Inventory
   and required manual BOM quantities remain unknown. No dimensions are inferred
   from the photograph; the chat photo is not a calibrated survey or repository file.
 - Added sourced references: cavity depth 4.1875 in from finished face, slop sink
   edge gap 2.25 in, right stud against block wall, pipe center offset 3 in from
   right stud side, valve pivot 16 in below current hole top. The stud-plane/pipe
-  clarification is resolved: pipe widest/frontmost point is 4.5 in in front of
-  the stud plane, or **3.875 in in front of the finished face**, calculated from
+  clarification is resolved: the nearest tangent plane of the widest fitting
+  is 4.5 in in front of the stud plane, or **3.875 in in front of the finished face**, calculated from
   the 0.625 in plane offset. Valve pivot is approximately **19 in above current
   hole bottom** (35 − 16). These calculations locate references; they do not
-  assert free clearance, a final opening or complete pipe/sink geometry.
-- Wall adjacency, assembly requirements, board identification/layer count, backing,
-  fastener zones and repair/cavity condition need evidence.
+  establish a hand/tool clearance envelope, a final opening or complete
+  pipe/sink geometry.
+- Laundry room adjacency and one existing layer are owner-confirmed. Assembly
+  requirements, board type, backing and fastener zones remain to establish.
+  Cavity dryness and no leaks are owner-confirmed; baseline condition is complete.
 - Support observations now identify right stud and bottom horizontal member,
   no top crossmember or stud at the left cut edge, and another stud 6 in left
   of the full repair hole. The BOM scopes added backing to the top/left;
@@ -87,16 +320,80 @@ for this data/document-only update.
   installation or final cut plan is claimed. Retained-opening/cover supports
   remain a separate detail. The owner confirms the earlier widest-point pipe
   measurement as the relevant obstruction; typical-pipe measurement is deferred.
+- November 16 / revision 7: owner reports closed-position handle contact with
+  the right stud and approximate hand thickness 1.5 in / width 3.5 in. Contact
+  is a sourced qualitative condition (zero gap at the reported touch point),
+  not fabricated collision geometry or an assertion that closure is prevented.
+  Hand lengths are sourced observations without invented orientation, grip
+  allowance or swept box. Full-travel/grip usability remains an open question.
+- Revision 8: owner reports slight leftward pipe displacement while shutting
+  off flow and proposes localized stud relief. The access issue now records
+  observed operating interference. Relief is explicitly proposed, not performed
+  or determined suitable; member role, attachments, relief extent and plumbing
+  loading remain unverified. The [review note](../projects/garage-wall/clearance-review.md)
+  scopes primary manufacturer/ICC guidance without asserting an installed valve
+  model, local code applicability or permitted cut dimensions. The next 30-minute
+  plan is documentation/initial review, not an assumed alteration completion.
+- Revision 9: owner confirms an interior stud and side relief across its 1.5 in
+  cross-section dimension. This is not recorded as 1.5 in removal or proof of
+  nonbearing status. No numeric permissible side-cut depth is claimed. The
+  review distinguishes general IRC stud-depth percentages and simple arithmetic
+  from a verified detail applicable to this side cut.
+- Revision 10 records the owner's explicit reply that bearing role is unconfirmed.
+  Project validation and report regeneration passed for these field-only updates;
+  no further code tests were needed and no notch work or allowance was inferred.
+- Revision 11 records parallel ceiling joists and a proposed estimated relief
+  range of 0.25–0.5 in across the 1.5 in thickness. The 16.7–33.3% and remaining
+  1.25–1.0 in figures are arithmetic comparisons, not capacity or code findings.
+  Bearing status, relief height/extent and an acceptable side-cut detail remain
+  unresolved. Project validation and report regeneration passed; no notch
+  execution, confirmed access envelope or actual minutes were inferred.
+- Revision 12 records absent upstairs continuation of this wood wall, upper
+  exterior-wall alignment with block masonry, and a concealed top connection
+  requiring more wall opening to view. The combined interpretation is labeled
+  a working hypothesis. No demolition is requested for continued planning, and
+  bearing classification/relief suitability remain unresolved. The next block
+  is provisional layout/material review from available evidence. Project
+  validation and report regeneration passed; no code change or test rerun was
+  needed for this field/document-only update.
+- Revision 13 adds a conditional compact/T-handle kit candidate, based on
+  manufacturer kit listings. Installed make/model/size, exact part, compatibility,
+  operating effort and fit remain unverified. No quantity or order is selected.
+  The next block identifies the valve from external markings and checks a
+  listed kit before selecting wood relief. Project validation and report
+  regeneration passed; no retrofit, disassembly, force-free operation or actual
+  time was claimed. No code changed or additional full-suite run was needed.
+- Revision 14 records Everbilt branding and the visible compliance markings from
+  the owner's handle close-up. Exact valve body model/size and a compatible
+  compact-handle kit remain unknown. The complete Everbilt tee-handle valve
+  listing is distinguished from a retrofit kit. Identification scope no longer
+  asks for the known branding. Record validation and report regeneration passed;
+  no quantities, task completion, actual time or operating fit inferred. No code
+  changed and no additional full-suite run was needed for this evidence update.
+- Revision 15 records the November 17 owner report of 1/2 in, 250 and uncertain
+  CWP/GWP body lettering. Nominal size is retained separately from geometric
+  pipe dimensions. The conditional pressure-rating interpretation is not a model
+  or supply-pressure measurement. Model/kit compatibility remains unresolved;
+  no purchase, actual time or fit inferred. Record validation, report regeneration
+  and targeted evidence checks passed. No code changed or full-suite rerun needed.
+- Revision 16 records targeted conversion-feasibility research: no documented
+  Everbilt lever-to-T kit located, without asserting none exists. Manufacturer
+  replies supporting replacement handles on another brass model are scoped to
+  that example. Further field model hunting is paused pending a supported parts
+  path, and option review replaces the identification-first scope. Original and
+  remaining estimates are retained; no time, purchase or fit inferred. Record
+  validation, generated-report and targeted state checks passed. No code changed.
 - The [field worksheet](../projects/garage-wall/field-worksheet.md) is ready for
   the owner and shortened to omit repeated full-hole/thickness measurements.
   Remaining essentials, a supported cutback/opening layout, cutting plan,
   material selection and a physical operating/removal trial are outstanding.
 - Scheduling is development-stage and provisional: target 60-minute plans and
-  120-minute available mornings. The original broad survey plans are deferred;
-  one focused missing-facts plan and inventory are active and undated. The owner
-  reported quick field work but no actual minutes; no duration has been invented.
-  The remaining estimate is reduced to 30 minutes after supplied facts, without
-  changing the original hour estimate or inventing elapsed effort.
+  120-minute available mornings. The original broad survey and interference-review
+  plans are deferred. The current undated morning proposal is the accepted
+  cardboard study followed by optional inventory, 60 minutes each. The remaining
+  wall/assembly review retains a 30-minute allowance and its original hour
+  estimate for another session. The owner reported quick field work but no
+  actual minutes; no duration has been invented.
   Subsequent repair tasks need
   scoped plans after measurement. Actual estimate accuracy, calendar/reminder
   integration, material lead times and curing/elapsed-time scheduling are unverified
@@ -104,13 +401,16 @@ for this data/document-only update.
 - No measured garage IFC exists yet. Native Bonsai opening/editing of this
   workbench's export and the actual field fit have not been performed. IFC
   tessellation is verified through IfcOpenShell, not an independent authoring app.
-- Current geometry is a rectangular cutback with an offset rectangular opening
-  and uniform-overlap surface-mounted cover study. It models no framing,
-  fastener placement, gypsum layer specification, curved pipe/valve geometry or
-  future access mechanism. Obstacles and swept clearances are bounding boxes.
+- Current initial geometry uses two rectangular repair boards around a
+  full-width access band and a separate uniform-overlap cover. Later side
+  infill is separate. Viewer framing, fasteners and pipe profiles are schematic;
+  no fastening detail, gypsum specification or future access mechanism is
+  selected. Core obstacle/envelope screening uses bounding boxes.
 - A `preliminary_fit` is only a screening result. It does not certify service
   utility, ergonomic reach, wall requirements or suitability of a temporary cover.
 - Edits are single-writer local JSON with local revision backups; no multi-user
   locking, automatic external-model revision detection, restoration command or
   tamper-proof history. Direct JSON edits need explicit validation and Git review.
-- No purchases, communications, deployment, commits or physical work performed.
+- No purchases, external communications, deployment or physical work performed.
+  The November 18 commit preparation records the implementation and evidence
+  in dependency order; it does not advance field completion.
