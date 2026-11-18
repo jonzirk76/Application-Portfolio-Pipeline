@@ -1,0 +1,9 @@
+stage,material,id,title,quantity,width,height,thickness,nominal_width,nominal_height,status,missing,study_inputs,margin_left,margin_right,margin_top,margin_bottom,revision,source_sha256
+drywall,drywall,repair-bottom,Lower repair panel,1,9,TBD,0.625,9,TBD,unknown,opening_y,,0,0,0,0,28,4cc880da0d5d4169a16919f5e90d3167fe6c7a54f74fc3b5fd9009e49b400df5
+drywall,drywall,repair-top,Upper repair panel,1,9,TBD,0.625,9,TBD,unknown,opening_y;opening_height,,0,0,0,0,28,4cc880da0d5d4169a16919f5e90d3167fe6c7a54f74fc3b5fd9009e49b400df5
+drywall,drywall,temporary-cover,Temporary cover,1,TBD,TBD,0.625,TBD,TBD,unknown,opening_height;cover_overlap,,0,0,0,0,28,4cc880da0d5d4169a16919f5e90d3167fe6c7a54f74fc3b5fd9009e49b400df5
+cardboard,cardboard,repair-bottom,Lower repair panel,1,11,15,TBD,9,14,proposed,,opening_y,1,1,0,1,28,4cc880da0d5d4169a16919f5e90d3167fe6c7a54f74fc3b5fd9009e49b400df5
+cardboard,cardboard,repair-top,Upper repair panel,1,11,14,TBD,9,13,proposed,,opening_y;opening_height,1,1,1,0,28,4cc880da0d5d4169a16919f5e90d3167fe6c7a54f74fc3b5fd9009e49b400df5
+cardboard,cardboard,temporary-cover,Temporary cover,1,11,10,TBD,11,10,proposed,,opening_height;cover_overlap,0,0,0,0,28,4cc880da0d5d4169a16919f5e90d3167fe6c7a54f74fc3b5fd9009e49b400df5
+later,drywall,infill-left,Left side infill,1,TBD,TBD,,,,unknown,,,,,,,28,4cc880da0d5d4169a16919f5e90d3167fe6c7a54f74fc3b5fd9009e49b400df5
+later,drywall,infill-right,Right side infill,1,TBD,TBD,,,,unknown,,,,,,,28,4cc880da0d5d4169a16919f5e90d3167fe6c7a54f74fc3b5fd9009e49b400df5

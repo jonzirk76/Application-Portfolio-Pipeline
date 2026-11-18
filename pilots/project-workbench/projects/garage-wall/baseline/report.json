@@ -1,16 +1,56 @@
 {
   "project_id": "garage-wall-repair",
-  "revision": 6,
-  "source_sha256": "350bc2df14cc8b8a760d84f7369f4fbc50093b130c8b4c38ce287e0f3cf25198",
+  "revision": 28,
+  "source_sha256": "4cc880da0d5d4169a16919f5e90d3167fe6c7a54f74fc3b5fd9009e49b400df5",
   "geometry": {
     "status": "unknown",
     "missing": [
       "opening_height",
-      "opening_width",
-      "opening_x",
       "opening_y"
     ],
     "errors": []
+  },
+  "handle_motion": {
+    "status": "reference_study",
+    "radius_in": 3.5,
+    "radius_status": "measured",
+    "open_clock": 6,
+    "closed_clock": 9,
+    "rotation": "clockwise",
+    "sweep_degrees": 90,
+    "open_tip": {
+      "x": 0.0,
+      "y": -3.5
+    },
+    "closed_tip": {
+      "x": -3.5,
+      "y": -0.0
+    },
+    "relative_reach_bounds": {
+      "x_min": -3.5,
+      "x_max": 0,
+      "y_min": -3.5,
+      "y_max": 0
+    },
+    "datum": "Local handle pivot; x right, y up, viewed facing wall",
+    "meaning": "Idealized straight radial lever reach only. No handle width/shape, hand/tool clearance, wall-plane/depth registration, obstruction survey or opening fit is inferred. These bounds are not a clearance-inclusive access envelope.",
+    "source": "Owner clarification, 2026-11-17: viewed facing the wall, reversed handle is ON at 6 oclock and closed at 9 oclock, closing clockwise. Previously measured pivot-to-tip reach is 3.5 in. This locates a 90-degree lower-left local radial reach study, not an actual clearance-inclusive hand/tool envelope or final opening.",
+    "radius_source": "Owner measurement, 2026-11-17: existing reversed handle is 3.5 inches from pivot, answering the requested pivot-to-farthest-tip measurement. No additional endpoint directions, handle width, swept hand/tool envelope or opening dimensions supplied."
+  },
+  "repair_envelope": {
+    "status": "proposed",
+    "missing": [],
+    "width": 9,
+    "height": 35,
+    "drywall_thickness": 0.625,
+    "gross_area_ft2_per_layer": 2.1875,
+    "perimeter_in": 88,
+    "edge_lengths_in": {
+      "top": 9,
+      "bottom": 9,
+      "left": 35,
+      "right": 35
+    }
   },
   "access": {
     "status": "unknown",
@@ -51,7 +91,7 @@
   "bom": [
     {
       "id": "fixed-board",
-      "title": "Fixed drywall net area",
+      "title": "Two rectangular initial repair boards \u2014 combined net area",
       "phase": "now",
       "unit": "ft2",
       "basis": "fixed_area",
@@ -60,13 +100,14 @@
       "ordered": null,
       "consumed": null,
       "specification": "",
-      "source": "fixed_area derived from project SHA-256 350bc2df14cc8b8a760d84f7369f4fbc50093b130c8b4c38ce287e0f3cf25198; see measurement provenance",
-      "notes": "Cutback rectangle minus rough opening. Net area, no waste or purchase-sheet conversion. Existing drywall thickness reported as 5/8 in; replacement specification, board type and number of layers remain unconfirmed.",
+      "source": "fixed_area derived from project SHA-256 4cc880da0d5d4169a16919f5e90d3167fe6c7a54f74fc3b5fd9009e49b400df5; see measurement provenance",
+      "notes": "Initial upper/lower boards span full repair width W. Their combined area is W*(H-h)/144 ft2, where h is initial opening height. Both blanks are plain rectangles; no notches or side returns. Future opening width does not change initial area. Carry measured 5/8 inch thickness; board type and support detail remain unresolved.",
       "task_ids": [
         "patch"
       ],
       "model_ids": [
-        "layout"
+        "layout",
+        "preliminary-takeoff"
       ],
       "quantity_status": "unknown",
       "remaining": null,
@@ -75,7 +116,7 @@
     },
     {
       "id": "cover-board",
-      "title": "Temporary cover net area",
+      "title": "Third temporary drywall panel \u2014 cover net area",
       "phase": "now",
       "unit": "ft2",
       "basis": "cover_area",
@@ -84,13 +125,14 @@
       "ordered": null,
       "consumed": null,
       "specification": "",
-      "source": "cover_area derived from project SHA-256 350bc2df14cc8b8a760d84f7369f4fbc50093b130c8b4c38ce287e0f3cf25198; see measurement provenance",
-      "notes": "Opening plus overlap on each edge. Surface-mounted study; confirm actual assembly. Existing drywall thickness reported as 5/8 in; replacement specification, board type and number of layers remain unconfirmed.",
+      "source": "cover_area derived from project SHA-256 4cc880da0d5d4169a16919f5e90d3167fe6c7a54f74fc3b5fd9009e49b400df5; see measurement provenance",
+      "notes": "Third panel covers the initial full-width opening, regardless of future side infill. With uniform overlap o, area is (W+2o)*(h+2o)/144 ft2. Its left screws use the repair-board backer; right screws use existing right stud. Overlap, screw edge distances and retention remain unselected.",
       "task_ids": [
         "cover"
       ],
       "model_ids": [
-        "layout"
+        "layout",
+        "preliminary-takeoff"
       ],
       "quantity_status": "unknown",
       "remaining": null,
@@ -108,13 +150,14 @@
       "ordered": null,
       "consumed": null,
       "specification": "",
-      "source": "",
-      "notes": "Manual cutting-layout takeoff; inventory actual offcut sizes. Thickness/type/layers unresolved. Existing drywall thickness reported as 5/8 in; replacement specification, board type and number of layers remain unconfirmed.",
+      "source": "Owner field report, 2026-11-17: beyond the repair wall is a laundry room; existing garage-side drywall is a single layer of 5/8 inch with no visible markings. Owner sees no others besides right-edge stud and bottom footer; this is treated as installed support confirmation, not an explicit count of loose stock. Right block wall remains perpendicular, stud relief remains rejected. No purchase, installed backing, successful access trial, dryness check or actual time reported. Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
+      "notes": "Existing garage-side lining is one 5/8 inch layer, no visible markings. Carry 5/8 inch thickness for preliminary stock review; required board type/assembly and access detail remain unresolved. Inventory loose usable offcuts by dimensions; no available count, purchase-sheet count or cutting layout inferred from installed studs/footer. The two repair boards and one cover are cut pieces, not a requirement to purchase three sheets. Check blank dimensions and offcut reuse separately from net areas. Correction: initial pieces are rectangular upper/lower blanks plus a full-width cover. Later side infill may use usable scraps, but no scrap availability or recovery yield is assumed.",
       "task_ids": [
         "materials"
       ],
       "model_ids": [
-        "layout"
+        "layout",
+        "preliminary-takeoff"
       ],
       "quantity_status": "unknown",
       "remaining": null,
@@ -132,15 +175,16 @@
       "ordered": null,
       "consumed": null,
       "specification": "",
-      "source": "Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left.",
-      "notes": "User identifies two patch-edge locations requiring added backing: top and left. Right stud and bottom horizontal support are existing. The separate stud 6 in left of the hole is not at its cut edge. Required linear footage, actual strip count/cut lengths, stock width/thickness and attachment hardware remain to detail; no purchases or installation claimed. Retained-access/cover support remains separate and may require additional material.",
+      "source": "Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported. Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported.",
+      "notes": "Provide top/left repair-edge backing and share the left backer with the temporary cover. The cover right side uses the existing right stud; a new right backer is not part of this proposed scheme. Detail attachment/driver access and protect services. Reference top+left runs remain 44 in, not stock cuts or purchase quantity. No midpoint repair-board seam or initial side returns.",
       "task_ids": [
         "layout",
         "patch",
         "cover"
       ],
       "model_ids": [
-        "layout"
+        "layout",
+        "preliminary-takeoff"
       ],
       "quantity_status": "unknown",
       "remaining": null,
@@ -149,7 +193,7 @@
     },
     {
       "id": "fixed-screws",
-      "title": "Fixed patch fasteners",
+      "title": "Removable repair-board screws",
       "phase": "now",
       "unit": "each",
       "basis": "manual",
@@ -158,8 +202,8 @@
       "ordered": null,
       "consumed": null,
       "specification": "",
-      "source": "",
-      "notes": "Type/length/spacing and service clearance unresolved.",
+      "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
+      "notes": "Type/length/spacing and service clearance unresolved. Leave heads accessible; do not cover with finishing materials. Both repair boards must remain detachable. Viewer screw heads are illustrative symbols, not a quantity or location specification.",
       "task_ids": [
         "patch"
       ],
@@ -198,7 +242,7 @@
     {
       "id": "tape",
       "title": "Joint tape",
-      "phase": "now",
+      "phase": "later",
       "unit": "roll",
       "basis": "manual",
       "required": null,
@@ -206,8 +250,8 @@
       "ordered": null,
       "consumed": null,
       "specification": "",
-      "source": "",
-      "notes": "",
+      "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
+      "notes": "Deferred with finishing until the permanent access arrangement is selected; not part of the initial repair shopping scope. Stock and eventual required quantity remain unknown.",
       "task_ids": [
         "finish"
       ],
@@ -222,7 +266,7 @@
     {
       "id": "compound",
       "title": "Joint compound",
-      "phase": "now",
+      "phase": "later",
       "unit": "container",
       "basis": "manual",
       "required": null,
@@ -230,8 +274,8 @@
       "ordered": null,
       "consumed": null,
       "specification": "",
-      "source": "",
-      "notes": "",
+      "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
+      "notes": "Deferred with finishing until the permanent access arrangement is selected; not part of the initial repair shopping scope. Stock and eventual required quantity remain unknown.",
       "task_ids": [
         "finish"
       ],
@@ -246,7 +290,7 @@
     {
       "id": "finish",
       "title": "Primer/finish materials",
-      "phase": "now",
+      "phase": "later",
       "unit": "container",
       "basis": "manual",
       "required": null,
@@ -254,8 +298,8 @@
       "ordered": null,
       "consumed": null,
       "specification": "",
-      "source": "",
-      "notes": "",
+      "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
+      "notes": "Deferred with finishing until the permanent access arrangement is selected; not part of the initial repair shopping scope. Stock and eventual required quantity remain unknown.",
       "task_ids": [
         "finish"
       ],
@@ -314,8 +358,224 @@
       "remaining": null,
       "to_buy": null,
       "specification_status": "unresolved"
+    },
+    {
+      "id": "compact-valve-handle",
+      "title": "Compact/T-handle or donor handle (unused alternative)",
+      "phase": "now",
+      "unit": "each",
+      "basis": "manual",
+      "required": 0,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "Owner asks about converting the installed valve to a T handle, 2026-11-16. Manufacturer research confirms series/size-specific tee-handle kits exist (Apollo 77FLF kit listing and Watts tee-handle replacement listings); installed valve make/model/size and compatible kit are not identified. No handle removal, valve modification, purchase, installation or operating fit is claimed. Owner close-up photo, 2026-11-16: existing handle visibly marked EVERBILT, LEAD FREE, MSS SP-110, cUPC, NSF/ANSI/CAN 61 and NSF/ANSI/CAN 372. Brand marking is identified from the handle; exact installed valve body model/series and nominal size are not visible. No handle removal or compatibility trial reported. Everbilt complete tee-handle valve listing 107-824TEB demonstrates an available configuration, not a verified retrofit kit for this valve. Owner reads right-side valve body markings, 2026-11-17: 1/2 inch, 250, and CWP (possibly GWP; lettering hard to read). Nominal size recorded as 1/2 inch. If CWP, 250 denotes a cold-working-pressure rating, not the model number or measured supply pressure. Exact model and compatible handle remain unverified. Owner asks whether Everbilt conversion kits exist before spending more time identifying the model, 2026-11-17. Targeted search found no documented Everbilt lever-to-T-handle conversion kit. Everbilt Expert replies for 116-2-1-EB confirm replaceable handles and warranty replacement for that example, not T-handle compatibility for this installed valve. Complete 1/2 inch tee-handle valve 107-823TEB is not a conversion kit. Absence from this search is not proof none exists; further field model hunting is paused pending a supported parts path. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported. Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported.",
+      "notes": "Owner reversed existing lever 180 degrees and reports no clash. No replacement/donor handle required for current solution; quantity 0 is a scoped requirement, not an inventory count or order cancellation. Existing unknown stock/order/use fields are unchanged. Prior research retained as fallback history.",
+      "task_ids": [
+        "layout",
+        "trial"
+      ],
+      "model_ids": [
+        "clearance-review"
+      ],
+      "decision_state": "not_required_current_solution",
+      "quantity_status": "recorded",
+      "remaining": null,
+      "to_buy": null,
+      "specification_status": "unresolved"
+    },
+    {
+      "id": "side-infill-board",
+      "title": "Later side infill \u2014 potential offcut reuse",
+      "phase": "later",
+      "unit": "ft2",
+      "basis": "side_infill_area",
+      "required": null,
+      "on_hand": null,
+      "ordered": null,
+      "consumed": null,
+      "specification": "",
+      "source": "side_infill_area derived from project SHA-256 4cc880da0d5d4169a16919f5e90d3167fe6c7a54f74fc3b5fd9009e49b400df5; see measurement provenance",
+      "notes": "Separate from the two initial repair boards. Combined later infill area is (W-w)*h/144 ft2 when future opening width w is selected. Prefer suitable offcuts if actually available; no stock or purchase quantity inferred. Initial repair and cover do not require selecting w.",
+      "task_ids": [
+        "side-infill"
+      ],
+      "model_ids": [
+        "layout",
+        "preliminary-takeoff"
+      ],
+      "quantity_status": "unknown",
+      "remaining": null,
+      "to_buy": null,
+      "specification_status": "unresolved"
     }
   ],
+  "cut_lists": {
+    "revision": 28,
+    "source_sha256": "4cc880da0d5d4169a16919f5e90d3167fe6c7a54f74fc3b5fd9009e49b400df5",
+    "units": "in",
+    "drywall": [
+      {
+        "id": "repair-bottom",
+        "title": "Lower repair panel",
+        "quantity": 1,
+        "material": "drywall",
+        "width": 9,
+        "height": null,
+        "nominal_width": 9,
+        "nominal_height": null,
+        "thickness": 0.625,
+        "margins": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "missing": [
+          "opening_y"
+        ],
+        "study_inputs": [],
+        "status": "unknown"
+      },
+      {
+        "id": "repair-top",
+        "title": "Upper repair panel",
+        "quantity": 1,
+        "material": "drywall",
+        "width": 9,
+        "height": null,
+        "nominal_width": 9,
+        "nominal_height": null,
+        "thickness": 0.625,
+        "margins": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "missing": [
+          "opening_y",
+          "opening_height"
+        ],
+        "study_inputs": [],
+        "status": "unknown"
+      },
+      {
+        "id": "temporary-cover",
+        "title": "Temporary cover",
+        "quantity": 1,
+        "material": "drywall",
+        "width": null,
+        "height": null,
+        "nominal_width": null,
+        "nominal_height": null,
+        "thickness": 0.625,
+        "margins": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "missing": [
+          "opening_height",
+          "cover_overlap"
+        ],
+        "study_inputs": [],
+        "status": "unknown"
+      }
+    ],
+    "cardboard": [
+      {
+        "id": "repair-bottom",
+        "title": "Lower repair panel",
+        "quantity": 1,
+        "material": "cardboard",
+        "width": 11,
+        "height": 15,
+        "nominal_width": 9,
+        "nominal_height": 14,
+        "thickness": null,
+        "margins": {
+          "left": 1,
+          "right": 1,
+          "top": 0,
+          "bottom": 1
+        },
+        "missing": [],
+        "study_inputs": [
+          "opening_y"
+        ],
+        "status": "proposed"
+      },
+      {
+        "id": "repair-top",
+        "title": "Upper repair panel",
+        "quantity": 1,
+        "material": "cardboard",
+        "width": 11,
+        "height": 14,
+        "nominal_width": 9,
+        "nominal_height": 13,
+        "thickness": null,
+        "margins": {
+          "left": 1,
+          "right": 1,
+          "top": 1,
+          "bottom": 0
+        },
+        "missing": [],
+        "study_inputs": [
+          "opening_y",
+          "opening_height"
+        ],
+        "status": "proposed"
+      },
+      {
+        "id": "temporary-cover",
+        "title": "Temporary cover",
+        "quantity": 1,
+        "material": "cardboard",
+        "width": 11,
+        "height": 10,
+        "nominal_width": 11,
+        "nominal_height": 10,
+        "thickness": null,
+        "margins": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "missing": [],
+        "study_inputs": [
+          "opening_height",
+          "cover_overlap"
+        ],
+        "status": "proposed"
+      }
+    ],
+    "later": [
+      {
+        "id": "infill-left",
+        "title": "Left side infill",
+        "quantity": 1,
+        "width": null,
+        "height": null,
+        "material": "drywall",
+        "status": "unknown"
+      },
+      {
+        "id": "infill-right",
+        "title": "Right side infill",
+        "quantity": 1,
+        "width": null,
+        "height": null,
+        "material": "drywall",
+        "status": "unknown"
+      }
+    ]
+  },
   "morning": {
     "date": null,
     "policy": {
@@ -327,30 +587,30 @@
       "estimate_status": "provisional"
     },
     "actual_minutes_today": null,
-    "planned_minutes": 90,
-    "unallocated_minutes": 30,
+    "planned_minutes": 120,
+    "unallocated_minutes": 0,
     "plans": [
       {
-        "id": "confirm-patch-essentials",
-        "title": "Confirm the remaining patch and access essentials",
-        "scope": "Reuse all recorded measurements and support observations. Top and left need added backing; right stud and bottom horizontal support exist, and another stud is 6 in left of the hole. Do not repeat the support-location survey or right-pipe widest-point measurement; typical-pipe measurement is deferred unless useful later. Remaining notes: can the handle fully operate with a comfortable grip, any visible board/layer markings, the space beyond the wall if known, and any dampness or repair concern. A note or sketch is enough; defer final backing attachment and retained-opening/cover details to layout work. Allow up to the existing provisional 30 minutes, including recording and cleanup.",
-        "deliverable": "Only the missing near-term facts needed to choose a supported patch boundary and propose a smaller retained access opening; unresolved details listed.",
+        "id": "mock-up-two-board-layout",
+        "title": "Mock up rectangular upper/lower boards and full-width cover",
+        "scope": "Follow mock-up-study.md for one provisional hour: prepare rectangular upper/lower cardboard templates, trial the full-width opening and separate cover at intended face positions, allow for 5/8 inch cover thickness, check hand/driver approach and cover removal, and mark actual right-stud/shared-left-backer attachment regions. Start with browser examples only: 9x14 lower board, 9x13 upper board and 11x10 cover around a 9x8 opening, bottom 14 in above proposed repair bottom. Adjust and record the candidate; no final drywall cutting or installation in this session. Include setup, notes and cleanup; stop with partial results if needed. Cut cardboard templates with 1 inch tape margins on existing-wall edges only: provisional lower 11x15, upper 11x14, cover 11x10. Mark nominal drywall outlines 9x14 and 9x13 inside; do not narrow the opening with tape allowance. Review the canonical cut-list tab; unsaved viewer settings do not change its lists.",
+        "deliverable": "Dated candidate sketch/photo with opening height/elevation, two rectangular board sizes, cover size/overlaps, support/driver approach findings, normal valve/replacement trial results and actual minutes. Record remaining issues rather than inferring success.",
         "task_ids": [
           "survey"
         ],
         "depends_on": [],
         "resolves_issue_ids": [],
         "estimate_minutes": 60,
-        "remaining_minutes": 30,
+        "remaining_minutes": 60,
         "planned_date": null,
         "status": "proposed",
-        "source": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in. Scope reduced after owner measurements; one-hour estimate remains provisional. Updated after owner reported 5/8 in drywall; thickness measurement removed from remaining work. Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud. Remaining estimate revised to 30 min after receiving additional facts; original 60 min estimate retained. No elapsed time inferred. Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center. The two reference questions are now answered and removed from remaining work. Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left. Support-location question removed from remaining work; original estimate and actual-time log unchanged.",
+        "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported. Owner acceptance, 2026-11-18: corrected layout is acceptable and the cardboard mock-up study can proceed. Authorizes the physical template study; does not report performing it, approve final drywall cuts or confirm elapsed time. Owner cut-list request, 2026-11-18: add a viewer tab for cut lists derived from the current canonical design and move BOM information there. For cardboard repair-panel templates, add 1 inch overlap onto existing drywall for temporary taping; owner will draw the actual drywall boundary. This extra tape margin is cardboard-only and does not change actual drywall cuts or the access opening.",
         "conditional_on": []
       },
       {
         "id": "inventory-stock",
         "title": "Inventory usable materials and outstanding orders",
-        "scope": "Use the shortened worksheet materials section to count available board/offcuts, backing, hardware and finish supplies. Note dimensions, type, condition and outstanding orders. Leave uncounted stock unknown. Include recording and cleanup.",
+        "scope": "Inventory usable 5/8 inch board/offcuts for two repair boards and one temporary cover, backing stock and screws. Record dimensions, condition and orders; leave uncounted items unknown. Finishing supplies are deferred. Include recording and cleanup in the provisional hour.",
         "deliverable": "Inventory with sources, usable offcut dimensions, and items still unknown.",
         "task_ids": [
           "inventory"
@@ -361,14 +621,21 @@
         "remaining_minutes": 60,
         "planned_date": null,
         "status": "proposed",
-        "source": "Owner scheduling preference, 2026-11-15: provisional plans about one hour; attempt about two hours each morning; non-emergency; assess estimate accuracy later.",
+        "source": "Owner scheduling preference, 2026-11-15: provisional plans about one hour; attempt about two hours each morning; non-emergency; assess estimate accuracy later. Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
         "conditional_on": []
       }
     ],
-    "waiting": [],
+    "waiting": [
+      {
+        "id": "confirm-wall-condition",
+        "title": "Review garage/laundry repair and access-cover detail",
+        "reasons": [
+          "Outside remaining morning budget; carry forward or split scope"
+        ]
+      }
+    ],
     "actual_minutes_total": 0,
     "unplanned_task_ids": [
-      "preclose",
       "wall",
       "layout",
       "materials",
@@ -376,16 +643,17 @@
       "cover",
       "trial",
       "finish",
-      "access-design"
+      "access-design",
+      "side-infill"
     ]
   },
   "project": {
     "schema_version": 1,
     "id": "garage-wall-repair",
     "title": "Garage wall repair and valve access",
-    "revision": 6,
+    "revision": 28,
     "units": "in",
-    "intent": "Patch the majority of the damaged drywall, retain an access rough opening, and initially cover it with removable screwed-on drywall. Keep the project record and spatial model useful for a later access assembly or an alternate arrangement.",
+    "intent": "Initially repair the wall using two detachable rectangular drywall boards above and below a full-width provisional access opening. Cover the opening with a removable third drywall panel attached to the shared left backer and existing right stud. Add side infill later, preferably from suitable offcuts if available. Leave screws accessible; defer finishing and permanent access design until after the initial repair and trial.",
     "measurements": {
       "patch_width": {
         "value": 9,
@@ -400,7 +668,7 @@
       "drywall_thickness": {
         "value": 0.625,
         "status": "measured",
-        "source": "Owner field measurement, 2026-11-15: existing drywall thickness is 5/8 in (0.625 in). Board type and number of layers not supplied."
+        "source": "Owner field measurement, 2026-11-15: existing drywall thickness is 5/8 in (0.625 in). Board type and number of layers not supplied. Owner confirms on 2026-11-17 that this is a single existing garage-side 5/8 inch layer with no visible markings."
       },
       "opening_x": {
         "value": null,
@@ -449,9 +717,10 @@
         "depends_on": [],
         "issue_ids": [],
         "model_ids": [
-          "layout"
+          "layout",
+          "handle-motion"
         ],
-        "evidence": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in. Remaining survey narrowed to immediate patch/access essentials; actual minutes not reported. Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud. Reference clarifications and practical handle operation remain open; actual minutes not reported. Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center. Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left."
+        "evidence": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in. Remaining survey narrowed to immediate patch/access essentials; actual minutes not reported. Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud. Reference clarifications and practical handle operation remain open; actual minutes not reported. Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center. Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left. Owner field report, 2026-11-16: handle touches the right-side stud in the closed position. Approximate hand dimensions are 1-1/2 in thick and 3-1/2 in wide. Hand orientation, gripping envelope, and whether contact interferes with full travel or usable grip are not yet established. Owner field report/proposed option, 2026-11-16: pipe is pushed slightly left while turning off flow; owner will probably remove material from the right-side stud, considering it only framing with the block wall directly beside it. Relief has not been performed or dimensioned; wood member role and suitability of removal have not been verified. Owner additional context, 2026-11-16: viewing the stud top connection would require opening more wall. This wood wall is not present on the second level; the upper-level exterior wall sits at the edge of the block wall so the exterior envelope is flush. Previously reported ceiling joists run parallel. No additional demolition or confirmed bearing assessment is supplied. Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported. Remaining survey concerns supported cutback and retained-opening geometry, not leak observation or unresolved bare-wall handle clash. Owner measurement, 2026-11-17: existing reversed handle is 3.5 inches from pivot, answering the requested pivot-to-farthest-tip measurement. No additional endpoint directions, handle width, swept hand/tool envelope or opening dimensions supplied. Owner clarification, 2026-11-17: viewed facing the wall, reversed handle is ON at 6 oclock and closed at 9 oclock, closing clockwise. Previously measured pivot-to-tip reach is 3.5 in. This locates a 90-degree lower-left local radial reach study, not an actual clearance-inclusive hand/tool envelope or final opening. Owner acceptance, 2026-11-18: corrected layout is acceptable and the cardboard mock-up study can proceed. Authorizes the physical template study; does not report performing it, approve final drywall cuts or confirm elapsed time. Study work card: mock-up-study.md. Survey remains in progress pending field results."
       },
       {
         "id": "inventory",
@@ -467,9 +736,9 @@
       },
       {
         "id": "preclose",
-        "title": "Record repair/leak check and cavity condition",
+        "title": "Record baseline leak and cavity-condition observations",
         "phase": "now",
-        "status": "todo",
+        "status": "done",
         "depends_on": [
           "pipes"
         ],
@@ -479,7 +748,7 @@
         "model_ids": [
           "layout"
         ],
-        "evidence": ""
+        "evidence": "Owner reports fully dry cavity, no leaks from the new system and existing-handle reversal removing the clash. Baseline observations complete as owner-reported; no formal or independent inspection claimed. Final cover/operation verification remains in task trial. Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported."
       },
       {
         "id": "wall",
@@ -499,7 +768,7 @@
       },
       {
         "id": "layout",
-        "title": "Choose supported patch edges and preserve useful rough access",
+        "title": "Lay out rectangular upper/lower repair boards and full-width temporary opening",
         "phase": "now",
         "status": "todo",
         "depends_on": [
@@ -513,7 +782,7 @@
         "model_ids": [
           "layout"
         ],
-        "evidence": ""
+        "evidence": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported."
       },
       {
         "id": "materials",
@@ -532,7 +801,7 @@
       },
       {
         "id": "patch",
-        "title": "Install fixed drywall while preserving the rough opening",
+        "title": "Fit two rectangular upper/lower boards without side infill; leave screws accessible",
         "phase": "now",
         "status": "todo",
         "depends_on": [
@@ -548,11 +817,11 @@
         "model_ids": [
           "layout"
         ],
-        "evidence": ""
+        "evidence": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported."
       },
       {
         "id": "cover",
-        "title": "Fit removable screwed-on drywall cover",
+        "title": "Attach temporary full-width cover to right stud and shared left backer",
         "phase": "now",
         "status": "todo",
         "depends_on": [
@@ -564,11 +833,11 @@
         "model_ids": [
           "layout"
         ],
-        "evidence": ""
+        "evidence": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported."
       },
       {
         "id": "trial",
-        "title": "Record valve operation and cover-removal trial",
+        "title": "Trial valve access, cover removal and repair-board detachability",
         "phase": "now",
         "status": "todo",
         "depends_on": [
@@ -578,25 +847,25 @@
         "model_ids": [
           "layout"
         ],
-        "evidence": ""
+        "evidence": "Pending the installed cover. Bare-wall handle clash was already resolved by owner-reported 180 degree lever reversal; do not mark the final cover/access trial complete from that earlier result. Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time."
       },
       {
         "id": "finish",
-        "title": "Finish fixed patch as appropriate to confirmed wall assembly",
-        "phase": "now",
+        "title": "Finish wall after permanent access design is selected",
+        "phase": "later",
         "status": "todo",
         "depends_on": [
-          "trial"
+          "access-design"
         ],
         "issue_ids": [],
         "model_ids": [
           "layout"
         ],
-        "evidence": ""
+        "evidence": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time."
       },
       {
         "id": "access-design",
-        "title": "Develop future access assembly and test service access",
+        "title": "Design permanent access after initial repair and physical trial",
         "phase": "later",
         "status": "todo",
         "depends_on": [
@@ -608,53 +877,70 @@
         "model_ids": [
           "layout"
         ],
-        "evidence": ""
+        "evidence": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time."
+      },
+      {
+        "id": "side-infill",
+        "title": "Add later side infill, reusing suitable offcuts if available",
+        "phase": "later",
+        "status": "todo",
+        "depends_on": [
+          "trial"
+        ],
+        "issue_ids": [
+          "hidden-services"
+        ],
+        "model_ids": [
+          "layout"
+        ],
+        "evidence": "Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported."
       }
     ],
     "issues": [
       {
         "id": "condition",
-        "title": "Plumbing repair verification and cavity dryness/condition unrecorded",
-        "status": "open",
+        "title": "Record repaired-joint leak observation and post-interference check",
+        "status": "resolved",
         "blocks": [
           "preclose",
           "patch"
         ],
-        "evidence": "Owner reports repair; photo does not establish a leak check or cavity condition.",
-        "resolution": ""
+        "evidence": "Cavity fully dry per owner on 2026-11-17. Remaining check is an observational record that repaired joints and valve body/stem stay dry with water in normal service; any existing installer/owner observation can supply that evidence. After a handle/interference change, verify usable full operation without forcing the pipe and recheck disturbed areas for seepage before concealment. Do not repeat loaded handle/stud contact for this check. No leak or new repair is diagnosed; no special pressure-test procedure, pressure or duration is prescribed by this project note.",
+        "resolution": "Owner confirms fully dry cavity and no leaks from the new system; current handle/stud clash is removed by the reported 180 degree handle reversal. Baseline observational condition check recorded. Final access/operation following cover work remains in task trial. Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported."
       },
       {
         "id": "wall-assembly",
-        "title": "Wall adjacency, layer count, board type and assembly requirements unresolved",
+        "title": "Board type and garage/laundry separation repair detail unresolved",
         "status": "open",
         "blocks": [
           "wall",
           "patch"
         ],
-        "evidence": "Existing drywall thickness reported 5/8 in. Right stud is against a block wall; cavity depth from drywall face is 4 3/16 in. This does not identify board type, layer count, complete wall composition or adjacent-space use.",
+        "evidence": "Laundry room adjacency, one existing garage-side drywall layer and 5/8 inch thickness are owner-confirmed. No visible markings identify board type. Right block wall is perpendicular, not behind the repair. Required board/repair and access-cover separation detail remain to establish under the applicable local rules; existing thickness alone does not establish Type X, an hourly wall rating or a rated-access-door requirement. Owner field report, 2026-11-17: beyond the repair wall is a laundry room; existing garage-side drywall is a single layer of 5/8 inch with no visible markings. Owner sees no others besides right-edge stud and bottom footer; this is treated as installed support confirmation, not an explicit count of loose stock. Right block wall remains perpendicular, stud relief remains rejected. No purchase, installed backing, successful access trial, dryness check or actual time reported.",
         "resolution": ""
       },
       {
         "id": "hidden-services",
-        "title": "Top/left backing details and fastener zones unresolved",
+        "title": "Upper/lower board backing and shared cover fastener zones unresolved",
         "status": "open",
         "blocks": [
           "layout",
-          "patch"
+          "patch",
+          "side-infill"
         ],
-        "evidence": "Owner reports right stud against block wall and existing bottom horizontal support, with no top support or stud at the left cut edge. Left stud is 6 in farther left. Top and left backing strips are needed; dimensions, attachment locations, service clearance and retained-cover support remain unresolved. The pipe widest-point measurement is retained without requesting a typical-pipe measurement.",
+        "evidence": "Support full-width rectangular upper/lower repair boards at their edges. The cover uses the existing right stud and the same left backer as repair boards. Side infill is deferred; no notched board returns or midpoint board-to-board seam. Backing sections/attachment, screw locations and service clearance remain unresolved. Right stud remains intact. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported.",
         "resolution": ""
       },
       {
         "id": "access-layout",
-        "title": "Rough opening must preserve operation, approach and later service options",
-        "status": "open",
+        "title": "Resolve handle/stud interference that displaces the pipe",
+        "status": "resolved",
         "blocks": [
           "layout",
           "patch"
         ],
-        "evidence": "Full repair hole about 8.5 x 35 in, straightened width proposed 9 in. Valve handle pivot/stem center is 16 in below its current top (derived approximately 19 in above current bottom); pipe center is 3 in from right stud side. Slop sink gap 2.25 in; cavity limit 4 3/16 in behind finished drywall face. Right pipe frontmost point projects 4.5 in from stud plane, or 3.875 in from finished face. Measurements do not define handle sweep, free approach clearance, obstacle bounding boxes or a final retained opening. Owner confirms the earlier widest right-pipe measurement is the relevant nearest obstruction at valve height; no replacement measurement is requested. Handle/grip motion and final retained opening remain to establish.",
-        "resolution": ""
+        "evidence": "Owner accepts the available handle/donor-handle options as adequate for continued planning; real-world trials remain to choose a working solution. Stud relief is rejected. Existing closed-position handle contact and leftward pipe displacement are not resolved by that planning decision. Retained opening size/offset, usable grip, full unforced operation and panel removal remain unverified. Gross repair-envelope modeling/takeoff may proceed without resolving this issue; final layout/concealment still requires resolution. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported.",
+        "resolution": "Observed handle/stud clash resolved by owner-performed 180 degree reversal of existing lever. No stud cut or new handle required. Retained opening dimensions, supported edges, usable hand/tool space and installed-cover fit remain future layout/trial work; resolving this clash does not approve those details. Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported."
       },
       {
         "id": "temporary-cover",
@@ -663,7 +949,7 @@
         "blocks": [
           "cover"
         ],
-        "evidence": "Owner intent recorded. Overlap, edge supports, screw retention, driver approach and removal space need verification.",
+        "evidence": "Cover spans the full-width preliminary opening and fastens to existing right stud and shared left backer. Overlap, edge distances, retention, screwdriver approach and removal trial remain unselected. This does not depend on a future narrowed opening. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported.",
         "resolution": ""
       },
       {
@@ -673,14 +959,14 @@
         "blocks": [
           "access-design"
         ],
-        "evidence": "Record operation/service/removal envelopes and obstacles; compare alternate layouts before committing to future assembly.",
+        "evidence": "Current bare-wall handle clash is resolved by owner-reported 180 degree reversal. Later assembly design still needs opening/operation/service/removal geometry, usable hand/tool approach and an installed-cover trial. Earlier contact is historical, not a current constraint requiring a new handle.",
         "resolution": ""
       }
     ],
     "bom": [
       {
         "id": "fixed-board",
-        "title": "Fixed drywall net area",
+        "title": "Two rectangular initial repair boards \u2014 combined net area",
         "phase": "now",
         "unit": "ft2",
         "basis": "fixed_area",
@@ -689,18 +975,19 @@
         "ordered": null,
         "consumed": null,
         "specification": "",
-        "source": "",
-        "notes": "Cutback rectangle minus rough opening. Net area, no waste or purchase-sheet conversion. Existing drywall thickness reported as 5/8 in; replacement specification, board type and number of layers remain unconfirmed.",
+        "source": "Owner field report, 2026-11-17: beyond the repair wall is a laundry room; existing garage-side drywall is a single layer of 5/8 inch with no visible markings. Owner sees no others besides right-edge stud and bottom footer; this is treated as installed support confirmation, not an explicit count of loose stock. Right block wall remains perpendicular, stud relief remains rejected. No purchase, installed backing, successful access trial, dryness check or actual time reported. Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported.",
+        "notes": "Initial upper/lower boards span full repair width W. Their combined area is W*(H-h)/144 ft2, where h is initial opening height. Both blanks are plain rectangles; no notches or side returns. Future opening width does not change initial area. Carry measured 5/8 inch thickness; board type and support detail remain unresolved.",
         "task_ids": [
           "patch"
         ],
         "model_ids": [
-          "layout"
+          "layout",
+          "preliminary-takeoff"
         ]
       },
       {
         "id": "cover-board",
-        "title": "Temporary cover net area",
+        "title": "Third temporary drywall panel \u2014 cover net area",
         "phase": "now",
         "unit": "ft2",
         "basis": "cover_area",
@@ -709,13 +996,14 @@
         "ordered": null,
         "consumed": null,
         "specification": "",
-        "source": "",
-        "notes": "Opening plus overlap on each edge. Surface-mounted study; confirm actual assembly. Existing drywall thickness reported as 5/8 in; replacement specification, board type and number of layers remain unconfirmed.",
+        "source": "Owner field report, 2026-11-17: beyond the repair wall is a laundry room; existing garage-side drywall is a single layer of 5/8 inch with no visible markings. Owner sees no others besides right-edge stud and bottom footer; this is treated as installed support confirmation, not an explicit count of loose stock. Right block wall remains perpendicular, stud relief remains rejected. No purchase, installed backing, successful access trial, dryness check or actual time reported. Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported.",
+        "notes": "Third panel covers the initial full-width opening, regardless of future side infill. With uniform overlap o, area is (W+2o)*(h+2o)/144 ft2. Its left screws use the repair-board backer; right screws use existing right stud. Overlap, screw edge distances and retention remain unselected.",
         "task_ids": [
           "cover"
         ],
         "model_ids": [
-          "layout"
+          "layout",
+          "preliminary-takeoff"
         ]
       },
       {
@@ -729,13 +1017,14 @@
         "ordered": null,
         "consumed": null,
         "specification": "",
-        "source": "",
-        "notes": "Manual cutting-layout takeoff; inventory actual offcut sizes. Thickness/type/layers unresolved. Existing drywall thickness reported as 5/8 in; replacement specification, board type and number of layers remain unconfirmed.",
+        "source": "Owner field report, 2026-11-17: beyond the repair wall is a laundry room; existing garage-side drywall is a single layer of 5/8 inch with no visible markings. Owner sees no others besides right-edge stud and bottom footer; this is treated as installed support confirmation, not an explicit count of loose stock. Right block wall remains perpendicular, stud relief remains rejected. No purchase, installed backing, successful access trial, dryness check or actual time reported. Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
+        "notes": "Existing garage-side lining is one 5/8 inch layer, no visible markings. Carry 5/8 inch thickness for preliminary stock review; required board type/assembly and access detail remain unresolved. Inventory loose usable offcuts by dimensions; no available count, purchase-sheet count or cutting layout inferred from installed studs/footer. The two repair boards and one cover are cut pieces, not a requirement to purchase three sheets. Check blank dimensions and offcut reuse separately from net areas. Correction: initial pieces are rectangular upper/lower blanks plus a full-width cover. Later side infill may use usable scraps, but no scrap availability or recovery yield is assumed.",
         "task_ids": [
           "materials"
         ],
         "model_ids": [
-          "layout"
+          "layout",
+          "preliminary-takeoff"
         ]
       },
       {
@@ -749,20 +1038,21 @@
         "ordered": null,
         "consumed": null,
         "specification": "",
-        "source": "Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left.",
-        "notes": "User identifies two patch-edge locations requiring added backing: top and left. Right stud and bottom horizontal support are existing. The separate stud 6 in left of the hole is not at its cut edge. Required linear footage, actual strip count/cut lengths, stock width/thickness and attachment hardware remain to detail; no purchases or installation claimed. Retained-access/cover support remains separate and may require additional material.",
+        "source": "Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported. Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported.",
+        "notes": "Provide top/left repair-edge backing and share the left backer with the temporary cover. The cover right side uses the existing right stud; a new right backer is not part of this proposed scheme. Detail attachment/driver access and protect services. Reference top+left runs remain 44 in, not stock cuts or purchase quantity. No midpoint repair-board seam or initial side returns.",
         "task_ids": [
           "layout",
           "patch",
           "cover"
         ],
         "model_ids": [
-          "layout"
+          "layout",
+          "preliminary-takeoff"
         ]
       },
       {
         "id": "fixed-screws",
-        "title": "Fixed patch fasteners",
+        "title": "Removable repair-board screws",
         "phase": "now",
         "unit": "each",
         "basis": "manual",
@@ -771,8 +1061,8 @@
         "ordered": null,
         "consumed": null,
         "specification": "",
-        "source": "",
-        "notes": "Type/length/spacing and service clearance unresolved.",
+        "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
+        "notes": "Type/length/spacing and service clearance unresolved. Leave heads accessible; do not cover with finishing materials. Both repair boards must remain detachable. Viewer screw heads are illustrative symbols, not a quantity or location specification.",
         "task_ids": [
           "patch"
         ],
@@ -803,7 +1093,7 @@
       {
         "id": "tape",
         "title": "Joint tape",
-        "phase": "now",
+        "phase": "later",
         "unit": "roll",
         "basis": "manual",
         "required": null,
@@ -811,8 +1101,8 @@
         "ordered": null,
         "consumed": null,
         "specification": "",
-        "source": "",
-        "notes": "",
+        "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
+        "notes": "Deferred with finishing until the permanent access arrangement is selected; not part of the initial repair shopping scope. Stock and eventual required quantity remain unknown.",
         "task_ids": [
           "finish"
         ],
@@ -823,7 +1113,7 @@
       {
         "id": "compound",
         "title": "Joint compound",
-        "phase": "now",
+        "phase": "later",
         "unit": "container",
         "basis": "manual",
         "required": null,
@@ -831,8 +1121,8 @@
         "ordered": null,
         "consumed": null,
         "specification": "",
-        "source": "",
-        "notes": "",
+        "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
+        "notes": "Deferred with finishing until the permanent access arrangement is selected; not part of the initial repair shopping scope. Stock and eventual required quantity remain unknown.",
         "task_ids": [
           "finish"
         ],
@@ -843,7 +1133,7 @@
       {
         "id": "finish",
         "title": "Primer/finish materials",
-        "phase": "now",
+        "phase": "later",
         "unit": "container",
         "basis": "manual",
         "required": null,
@@ -851,8 +1141,8 @@
         "ordered": null,
         "consumed": null,
         "specification": "",
-        "source": "",
-        "notes": "",
+        "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
+        "notes": "Deferred with finishing until the permanent access arrangement is selected; not part of the initial repair shopping scope. Stock and eventual required quantity remain unknown.",
         "task_ids": [
           "finish"
         ],
@@ -899,6 +1189,49 @@
         "model_ids": [
           "layout"
         ]
+      },
+      {
+        "id": "compact-valve-handle",
+        "title": "Compact/T-handle or donor handle (unused alternative)",
+        "phase": "now",
+        "unit": "each",
+        "basis": "manual",
+        "required": 0,
+        "on_hand": null,
+        "ordered": null,
+        "consumed": null,
+        "specification": "",
+        "source": "Owner asks about converting the installed valve to a T handle, 2026-11-16. Manufacturer research confirms series/size-specific tee-handle kits exist (Apollo 77FLF kit listing and Watts tee-handle replacement listings); installed valve make/model/size and compatible kit are not identified. No handle removal, valve modification, purchase, installation or operating fit is claimed. Owner close-up photo, 2026-11-16: existing handle visibly marked EVERBILT, LEAD FREE, MSS SP-110, cUPC, NSF/ANSI/CAN 61 and NSF/ANSI/CAN 372. Brand marking is identified from the handle; exact installed valve body model/series and nominal size are not visible. No handle removal or compatibility trial reported. Everbilt complete tee-handle valve listing 107-824TEB demonstrates an available configuration, not a verified retrofit kit for this valve. Owner reads right-side valve body markings, 2026-11-17: 1/2 inch, 250, and CWP (possibly GWP; lettering hard to read). Nominal size recorded as 1/2 inch. If CWP, 250 denotes a cold-working-pressure rating, not the model number or measured supply pressure. Exact model and compatible handle remain unverified. Owner asks whether Everbilt conversion kits exist before spending more time identifying the model, 2026-11-17. Targeted search found no documented Everbilt lever-to-T-handle conversion kit. Everbilt Expert replies for 116-2-1-EB confirm replaceable handles and warranty replacement for that example, not T-handle compatibility for this installed valve. Complete 1/2 inch tee-handle valve 107-823TEB is not a conversion kit. Absence from this search is not proof none exists; further field model hunting is paused pending a supported parts path. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported. Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported.",
+        "notes": "Owner reversed existing lever 180 degrees and reports no clash. No replacement/donor handle required for current solution; quantity 0 is a scoped requirement, not an inventory count or order cancellation. Existing unknown stock/order/use fields are unchanged. Prior research retained as fallback history.",
+        "task_ids": [
+          "layout",
+          "trial"
+        ],
+        "model_ids": [
+          "clearance-review"
+        ],
+        "decision_state": "not_required_current_solution"
+      },
+      {
+        "id": "side-infill-board",
+        "title": "Later side infill \u2014 potential offcut reuse",
+        "phase": "later",
+        "unit": "ft2",
+        "basis": "side_infill_area",
+        "required": null,
+        "on_hand": null,
+        "ordered": null,
+        "consumed": null,
+        "specification": "",
+        "source": "Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported.",
+        "notes": "Separate from the two initial repair boards. Combined later infill area is (W-w)*h/144 ft2 when future opening width w is selected. Prefer suitable offcuts if actually available; no stock or purchase quantity inferred. Initial repair and cover do not require selecting w.",
+        "task_ids": [
+          "side-infill"
+        ],
+        "model_ids": [
+          "layout",
+          "preliminary-takeoff"
+        ]
       }
     ],
     "models": [
@@ -911,10 +1244,45 @@
       },
       {
         "id": "layout",
-        "title": "Parametric cutback, rough opening and removable cover",
+        "title": "Preliminary repair envelope; access opening and cover TBD",
         "uri": "project.json#/measurements",
-        "status": "unmeasured",
-        "source": "Initial owner intent and photo context. Generated layout/IFC are derived from this project revision."
+        "status": "proposed",
+        "source": "Proposed 9 x 35 in outer envelope and measured 5/8 in existing thickness. Gross reference model is available; net layout and actual access fit remain unknown. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported."
+      },
+      {
+        "id": "clearance-review",
+        "title": "Handle reversal resolves clash; access layout still to detail",
+        "uri": "clearance-review.md",
+        "status": "reference",
+        "source": "Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported."
+      },
+      {
+        "id": "preliminary-takeoff",
+        "title": "Gross repair envelope and preliminary material takeoff",
+        "uri": "baseline/preliminary.md",
+        "status": "proposed",
+        "source": "Derived from sourced repair width/height, independent of retained-opening geometry. 315 in2 = 2.1875 ft2 per layer; top+left edge runs 9+35=44 in, reference only. No purchase counts or waste allowance inferred. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported."
+      },
+      {
+        "id": "handle-motion",
+        "title": "Reversed existing lever: local lower-left quarter-turn reach",
+        "uri": "baseline/handle-study.svg",
+        "status": "reference",
+        "source": "Owner clarification, 2026-11-17: viewed facing the wall, reversed handle is ON at 6 oclock and closed at 9 oclock, closing clockwise. Previously measured pivot-to-tip reach is 3.5 in. This locates a 90-degree lower-left local radial reach study, not an actual clearance-inclusive hand/tool envelope or final opening. Sourced idealized 2D radial-segment study; no IFC solid or access-fit claim."
+      },
+      {
+        "id": "threejs-study",
+        "title": "Interactive Three.js garage repair / access study",
+        "uri": "../../web/index.html",
+        "status": "proposed",
+        "source": "Owner requests a Three.js model, 2026-11-17. Added a local interactive spatial viewer using the canonical report snapshot, measured handle clock motion and editable candidate geometry. Inferred stem X, handle depth registration, pipe/object profiles, member sections and context extents are explicitly identified as working assumptions. Candidate settings never write to canonical measurements or certify access fit. No physical progress, time or purchases inferred. Run/build/validation instructions: ../../web/README.md. Source entry requires the documented local HTTP server or a built static deployment; it is not a standalone file URL. Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Viewer now models two notched repair-board solids, a separate cover, illustrative exposed screw heads and selectable seam direction. Browser-only blank quantities do not set canonical cut dimensions. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported."
+      },
+      {
+        "id": "cut-drawing-package",
+        "title": "Canonical cut drawings, cardboard templates and material package",
+        "uri": "baseline/cut-package.zip",
+        "status": "proposed",
+        "source": "Owner follow-up, 2026-11-18: cut lists should leverage existing DXF generation capabilities from the other project and deliver cut drawings as a package. Reuse enclosure.drawings.Sheet for inch DXF and SVG outputs; package known cut drawings with canonical source, cut lists, BOM and artifact hashes. Missing canonical drywall dimensions are listed as unresolved, not substituted with study defaults."
       }
     ],
     "access": {
@@ -934,7 +1302,14 @@
           "source": ""
         }
       },
-      "obstacles": []
+      "obstacles": [],
+      "handle_motion": {
+        "radius_observation_id": "handle-pivot-to-tip",
+        "open_clock": 6,
+        "closed_clock": 9,
+        "rotation": "clockwise",
+        "source": "Owner clarification, 2026-11-17: viewed facing the wall, reversed handle is ON at 6 oclock and closed at 9 oclock, closing clockwise. Previously measured pivot-to-tip reach is 3.5 in. This locates a 90-degree lower-left local radial reach study, not an actual clearance-inclusive hand/tool envelope or final opening."
+      }
     },
     "history": [
       {
@@ -985,6 +1360,160 @@
         "action": "record-patch-edge-backing-needs",
         "evidence": "Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left.",
         "previous_sha256": "415bd0006efa36b40908a820ccb02d4725f81030d9c1645b0a8c9aadd500d0e1"
+      },
+      {
+        "revision": 7,
+        "at": "2026-11-16T11:20:00.041325+00:00",
+        "action": "record-hand-size-and-closed-handle-contact",
+        "evidence": "Owner field report, 2026-11-16: handle touches the right-side stud in the closed position. Approximate hand dimensions are 1-1/2 in thick and 3-1/2 in wide. Hand orientation, gripping envelope, and whether contact interferes with full travel or usable grip are not yet established.",
+        "previous_sha256": "350bc2df14cc8b8a760d84f7369f4fbc50093b130c8b4c38ce287e0f3cf25198"
+      },
+      {
+        "revision": 8,
+        "at": "2026-11-16T11:27:58.099543+00:00",
+        "action": "record-pipe-deflection-and-proposed-stud-relief",
+        "evidence": "Owner field report/proposed option, 2026-11-16: pipe is pushed slightly left while turning off flow; owner will probably remove material from the right-side stud, considering it only framing with the block wall directly beside it. Relief has not been performed or dimensioned; wood member role and suitability of removal have not been verified.",
+        "previous_sha256": "167808796906da42e0cf055b597d50f496b4677bb5c04dc766b3f5ed271e8b8b"
+      },
+      {
+        "revision": 9,
+        "at": "2026-11-16T11:44:31.556655+00:00",
+        "action": "record-interior-stud-side-relief-direction",
+        "evidence": "Owner clarification, 2026-11-16: the member is an interior stud and proposed relief would be across its 1.5 in dimension. This describes the cut direction/cross-section dimension, not 1.5 in of proposed removal. Bearing status, other cross-section dimension, required relief depth/height and applicable side-cut detail remain unconfirmed.",
+        "previous_sha256": "4efb689890b46078449993046672a0e978a4d5cd1fe7d3f1fe21983a5684d78f"
+      },
+      {
+        "revision": 10,
+        "at": "2026-11-16T11:45:10.154649+00:00",
+        "action": "record-unconfirmed-bearing-role",
+        "evidence": "Owner clarification, 2026-11-16: bearing role is unconfirmed. Interior location and side relief across 1.5 in do not establish nonbearing status or a permitted notch.",
+        "previous_sha256": "c11c6d9846fc7119563941570544ca8bcfac70a10a2fa131bacd3d32c973669c"
+      },
+      {
+        "revision": 11,
+        "at": "2026-11-16T11:51:50.432626+00:00",
+        "action": "record-parallel-joists-and-estimated-relief-range",
+        "evidence": "Owner observation/estimate, 2026-11-16: ceiling joists run parallel with this wall; localized relief is estimated at about 1/4 to 1/2 in at most across the previously identified 1.5 in stud dimension. Bearing role remains unconfirmed; this is not a report of cutting or an exact established removal depth.",
+        "previous_sha256": "f73371e4d7300be9e5ff5acf4145bd667e630e29e6f828ef755f0d61740ec34d"
+      },
+      {
+        "revision": 12,
+        "at": "2026-11-16T11:56:20.546924+00:00",
+        "action": "record-upper-wall-alignment-and-concealed-top",
+        "evidence": "Owner additional context, 2026-11-16: viewing the stud top connection would require opening more wall. This wood wall is not present on the second level; the upper-level exterior wall sits at the edge of the block wall so the exterior envelope is flush. Previously reported ceiling joists run parallel. No additional demolition or confirmed bearing assessment is supplied.",
+        "previous_sha256": "749b0656c283170072300725a84941655c35cd745bf2102f07ccc2bb7edd894b"
+      },
+      {
+        "revision": 13,
+        "at": "2026-11-16T11:59:52.415671+00:00",
+        "action": "add-compact-handle-compatibility-candidate",
+        "evidence": "Owner asks about converting the installed valve to a T handle, 2026-11-16. Manufacturer research confirms series/size-specific tee-handle kits exist (Apollo 77FLF kit listing and Watts tee-handle replacement listings); installed valve make/model/size and compatible kit are not identified. No handle removal, valve modification, purchase, installation or operating fit is claimed.",
+        "previous_sha256": "00ca6ef35ae88bdb8f41ca5db1100bda9da26e2d1d091a1fb71ae793214b52da"
+      },
+      {
+        "revision": 14,
+        "at": "2026-11-16T12:02:59.898602+00:00",
+        "action": "record-everbilt-handle-photo",
+        "evidence": "Owner close-up photo, 2026-11-16: existing handle visibly marked EVERBILT, LEAD FREE, MSS SP-110, cUPC, NSF/ANSI/CAN 61 and NSF/ANSI/CAN 372. Brand marking is identified from the handle; exact installed valve body model/series and nominal size are not visible. No handle removal or compatibility trial reported. Everbilt complete tee-handle valve listing 107-824TEB demonstrates an available configuration, not a verified retrofit kit for this valve.",
+        "previous_sha256": "326781f0fd0d39b610200aa751efcab9c59a4dd469359c70fb16697aef8901c9"
+      },
+      {
+        "revision": 15,
+        "at": "2026-11-17T10:01:59.809191+00:00",
+        "action": "record-half-inch-valve-body-markings",
+        "evidence": "Owner reads right-side valve body markings, 2026-11-17: 1/2 inch, 250, and CWP (possibly GWP; lettering hard to read). Nominal size recorded as 1/2 inch. If CWP, 250 denotes a cold-working-pressure rating, not the model number or measured supply pressure. Exact model and compatible handle remain unverified.",
+        "previous_sha256": "550258a3a2de22a3e0a9674c167fa11a39c7989d0065d3186e03cdc7605c8d4c"
+      },
+      {
+        "revision": 16,
+        "at": "2026-11-17T10:10:00.889064+00:00",
+        "action": "qualify-everbilt-conversion-feasibility",
+        "evidence": "Owner asks whether Everbilt conversion kits exist before spending more time identifying the model, 2026-11-17. Targeted search found no documented Everbilt lever-to-T-handle conversion kit. Everbilt Expert replies for 116-2-1-EB confirm replaceable handles and warranty replacement for that example, not T-handle compatibility for this installed valve. Complete 1/2 inch tee-handle valve 107-823TEB is not a conversion kit. Absence from this search is not proof none exists; further field model hunting is paused pending a supported parts path.",
+        "previous_sha256": "7a0bb369a0dcd081ea02b1ff89b43e930f8e58a68d718e017a736dc1aec2381d"
+      },
+      {
+        "revision": 17,
+        "at": "2026-11-17T10:29:39.273995+00:00",
+        "action": "start-preliminary-takeoff-retain-stud-correct-wall-context",
+        "evidence": "Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported.",
+        "previous_sha256": "b3b565453055c96487dc9c84a2b11f2a06d83a543ebe18542853184075ee5bda"
+      },
+      {
+        "revision": 18,
+        "at": "2026-11-17T10:45:07.156674+00:00",
+        "action": "record-laundry-adjacency-single-layer-support-confirmation",
+        "evidence": "Owner field report, 2026-11-17: beyond the repair wall is a laundry room; existing garage-side drywall is a single layer of 5/8 inch with no visible markings. Owner sees no others besides right-edge stud and bottom footer; this is treated as installed support confirmation, not an explicit count of loose stock. Right block wall remains perpendicular, stud relief remains rejected. No purchase, installed backing, successful access trial, dryness check or actual time reported.",
+        "previous_sha256": "8138043c6aeb98c1ad3817115e949b9480bd81d9ff28f5643a9fc5a5ede29a1f"
+      },
+      {
+        "revision": 19,
+        "at": "2026-11-17T10:48:41.596472+00:00",
+        "action": "record-dry-cavity-clarify-leak-observation",
+        "evidence": "Owner field report, 2026-11-17: cavity is fully dried. This establishes owner-reported current cavity dryness; no repaired-joint leak observation with water in service, pressure-test result or resolved handle interference is explicitly supplied.",
+        "previous_sha256": "4f3296544712dcaab1c7d985c21a23ec949f107fc1ef7ef03054c75119811fb3"
+      },
+      {
+        "revision": 20,
+        "at": "2026-11-17T10:56:48.674912+00:00",
+        "action": "record-no-leaks-handle-reversal-resolves-clash",
+        "evidence": "Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported.",
+        "previous_sha256": "a9b9b9100a3af95adc27f203b6cb86889f65913c2edaee30d4c4b205ffb258c6"
+      },
+      {
+        "revision": 21,
+        "at": "2026-11-17T11:05:38.705520+00:00",
+        "action": "record-reversed-handle-pivot-to-tip",
+        "evidence": "Owner measurement, 2026-11-17: existing reversed handle is 3.5 inches from pivot, answering the requested pivot-to-farthest-tip measurement. No additional endpoint directions, handle width, swept hand/tool envelope or opening dimensions supplied.",
+        "previous_sha256": "d4c36e198407504a352797f911472ddb09a1ed3dd81ac9497f8203c8531cc0a4"
+      },
+      {
+        "revision": 22,
+        "at": "2026-11-17T11:08:44.405325+00:00",
+        "action": "model-reversed-handle-clockwise-lower-left-reach",
+        "evidence": "Owner clarification, 2026-11-17: viewed facing the wall, reversed handle is ON at 6 oclock and closed at 9 oclock, closing clockwise. Previously measured pivot-to-tip reach is 3.5 in. This locates a 90-degree lower-left local radial reach study, not an actual clearance-inclusive hand/tool envelope or final opening.",
+        "previous_sha256": "68cb4a4b5435cbe2e4f8a2c34e3a8032dca48f0945c1f34a4ead68a713b55bb9"
+      },
+      {
+        "revision": 23,
+        "at": "2026-11-17T11:31:48.583862+00:00",
+        "action": "register-threejs-spatial-study",
+        "evidence": "Owner requests a Three.js model, 2026-11-17. Added a local interactive spatial viewer using the canonical report snapshot, measured handle clock motion and editable candidate geometry. Inferred stem X, handle depth registration, pipe/object profiles, member sections and context extents are explicitly identified as working assumptions. Candidate settings never write to canonical measurements or certify access fit. No physical progress, time or purchases inferred.",
+        "previous_sha256": "cc97675d9799f5c5e18b793e2bcf517742688e565854be88091115c53a75f06c"
+      },
+      {
+        "revision": 24,
+        "at": "2026-11-18T10:49:17.290995+00:00",
+        "action": "Adopt two removable repair boards and a temporary cover; defer finishing and permanent access",
+        "evidence": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
+        "previous_sha256": "1d1a71ef54b19ddb7fe7981184113b9f7d7b540a1f0680020960245afde2a8de"
+      },
+      {
+        "revision": 25,
+        "at": "2026-11-18T11:03:31.305051+00:00",
+        "action": "Correct initial rectangular boards, deferred side infill, shared cover supports and nearest-tangent pipe gap",
+        "evidence": "Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported.",
+        "previous_sha256": "56926117a270d3587b1becacd774c8dc03fb05b81a1a693c6fb835c2caf088fa"
+      },
+      {
+        "revision": 26,
+        "at": "2026-11-18T11:11:35.437341+00:00",
+        "action": "Accept corrected layout for cardboard mock-up and prioritize its one-hour work card",
+        "evidence": "Owner acceptance, 2026-11-18: corrected layout is acceptable and the cardboard mock-up study can proceed. Authorizes the physical template study; does not report performing it, approve final drywall cuts or confirm elapsed time.",
+        "previous_sha256": "c6e9be323564631af8c1d39b336627aa9d20a029592521f4185d70e71e832631"
+      },
+      {
+        "revision": 27,
+        "at": "2026-11-18T11:21:31.997327+00:00",
+        "action": "Add canonical cut-list inputs and cardboard-only tape margins",
+        "evidence": "Owner cut-list request, 2026-11-18: add a viewer tab for cut lists derived from the current canonical design and move BOM information there. For cardboard repair-panel templates, add 1 inch overlap onto existing drywall for temporary taping; owner will draw the actual drywall boundary. This extra tape margin is cardboard-only and does not change actual drywall cuts or the access opening.",
+        "previous_sha256": "57c48eec92b575f5f67b926b8aef436f93ac87cc971a36ec0a048f90faef4dc0"
+      },
+      {
+        "revision": 28,
+        "at": "2026-11-18T11:28:41.835225+00:00",
+        "action": "Associate reusable DXF/SVG cut drawing package with the canonical design",
+        "evidence": "Owner follow-up, 2026-11-18: cut lists should leverage existing DXF generation capabilities from the other project and deliver cut drawings as a package. Reuse enclosure.drawings.Sheet for inch DXF and SVG outputs; package known cut drawings with canonical source, cut lists, BOM and artifact hashes. Missing canonical drywall dimensions are listed as unresolved, not substituted with study defaults.",
+        "previous_sha256": "f96580359b731fb42d85fe90d521c79a9fbc41b4ab93ea221e335e580ccc4faa"
       }
     ],
     "schedule": {
@@ -998,10 +1527,42 @@
       },
       "plans": [
         {
-          "id": "confirm-patch-essentials",
-          "title": "Confirm the remaining patch and access essentials",
-          "scope": "Reuse all recorded measurements and support observations. Top and left need added backing; right stud and bottom horizontal support exist, and another stud is 6 in left of the hole. Do not repeat the support-location survey or right-pipe widest-point measurement; typical-pipe measurement is deferred unless useful later. Remaining notes: can the handle fully operate with a comfortable grip, any visible board/layer markings, the space beyond the wall if known, and any dampness or repair concern. A note or sketch is enough; defer final backing attachment and retained-opening/cover details to layout work. Allow up to the existing provisional 30 minutes, including recording and cleanup.",
-          "deliverable": "Only the missing near-term facts needed to choose a supported patch boundary and propose a smaller retained access opening; unresolved details listed.",
+          "id": "mock-up-two-board-layout",
+          "title": "Mock up rectangular upper/lower boards and full-width cover",
+          "scope": "Follow mock-up-study.md for one provisional hour: prepare rectangular upper/lower cardboard templates, trial the full-width opening and separate cover at intended face positions, allow for 5/8 inch cover thickness, check hand/driver approach and cover removal, and mark actual right-stud/shared-left-backer attachment regions. Start with browser examples only: 9x14 lower board, 9x13 upper board and 11x10 cover around a 9x8 opening, bottom 14 in above proposed repair bottom. Adjust and record the candidate; no final drywall cutting or installation in this session. Include setup, notes and cleanup; stop with partial results if needed. Cut cardboard templates with 1 inch tape margins on existing-wall edges only: provisional lower 11x15, upper 11x14, cover 11x10. Mark nominal drywall outlines 9x14 and 9x13 inside; do not narrow the opening with tape allowance. Review the canonical cut-list tab; unsaved viewer settings do not change its lists.",
+          "deliverable": "Dated candidate sketch/photo with opening height/elevation, two rectangular board sizes, cover size/overlaps, support/driver approach findings, normal valve/replacement trial results and actual minutes. Record remaining issues rather than inferring success.",
+          "task_ids": [
+            "survey"
+          ],
+          "depends_on": [],
+          "resolves_issue_ids": [],
+          "estimate_minutes": 60,
+          "remaining_minutes": 60,
+          "planned_date": null,
+          "status": "proposed",
+          "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported. Owner acceptance, 2026-11-18: corrected layout is acceptable and the cardboard mock-up study can proceed. Authorizes the physical template study; does not report performing it, approve final drywall cuts or confirm elapsed time. Owner cut-list request, 2026-11-18: add a viewer tab for cut lists derived from the current canonical design and move BOM information there. For cardboard repair-panel templates, add 1 inch overlap onto existing drywall for temporary taping; owner will draw the actual drywall boundary. This extra tape margin is cardboard-only and does not change actual drywall cuts or the access opening."
+        },
+        {
+          "id": "inventory-stock",
+          "title": "Inventory usable materials and outstanding orders",
+          "scope": "Inventory usable 5/8 inch board/offcuts for two repair boards and one temporary cover, backing stock and screws. Record dimensions, condition and orders; leave uncounted items unknown. Finishing supplies are deferred. Include recording and cleanup in the provisional hour.",
+          "deliverable": "Inventory with sources, usable offcut dimensions, and items still unknown.",
+          "task_ids": [
+            "inventory"
+          ],
+          "depends_on": [],
+          "resolves_issue_ids": [],
+          "estimate_minutes": 60,
+          "remaining_minutes": 60,
+          "planned_date": null,
+          "status": "proposed",
+          "source": "Owner scheduling preference, 2026-11-15: provisional plans about one hour; attempt about two hours each morning; non-emergency; assess estimate accuracy later. Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time."
+        },
+        {
+          "id": "confirm-wall-condition",
+          "title": "Review garage/laundry repair and access-cover detail",
+          "scope": "Reuse confirmed laundry-room adjacency, one existing 5/8 inch garage-side drywall layer without markings, fully dry cavity, no leaks, and clash-free reversed existing handle. Review applicable garage/laundry separation requirements and repair/access-cover detail using local context when available. Do not repeat completed leak/dryness questions, pursue replacement handles or investigate rejected stud relief. No board type, hourly wall rating, mandatory rated door or approved screwed-cover detail is assumed. Record the remaining decision or specific unknowns within the provisional 30-minute allowance.",
+          "deliverable": "Sourced wall/cover separation-detail decision or clearly scoped remaining question; supplied field facts retained.",
           "task_ids": [
             "survey"
           ],
@@ -1011,7 +1572,23 @@
           "remaining_minutes": 30,
           "planned_date": null,
           "status": "proposed",
-          "source": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in. Scope reduced after owner measurements; one-hour estimate remains provisional. Updated after owner reported 5/8 in drywall; thickness measurement removed from remaining work. Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud. Remaining estimate revised to 30 min after receiving additional facts; original 60 min estimate retained. No elapsed time inferred. Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center. The two reference questions are now answered and removed from remaining work. Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left. Support-location question removed from remaining work; original estimate and actual-time log unchanged."
+          "source": "Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported. New one-hour provisional field scope; original deferred-plan estimates and actual-time records retained. Owner field report, 2026-11-17: beyond the repair wall is a laundry room; existing garage-side drywall is a single layer of 5/8 inch with no visible markings. Owner sees no others besides right-edge stud and bottom footer; this is treated as installed support confirmation, not an explicit count of loose stock. Right block wall remains perpendicular, stud relief remains rejected. No purchase, installed backing, successful access trial, dryness check or actual time reported. Remaining allowance reduced provisionally to 30 minutes after supplied adjacency/layer facts; original 60-minute estimate retained, no actual time inferred. Owner field report, 2026-11-17: cavity is fully dried. This establishes owner-reported current cavity dryness; no repaired-joint leak observation with water in service, pressure-test result or resolved handle interference is explicitly supplied. Remaining allowance stays 30 minutes; no actual time or task completion inferred. Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported. Original and remaining estimates retained; actual effort not inferred."
+        },
+        {
+          "id": "confirm-patch-essentials",
+          "title": "Review interference options and handle-conversion feasibility",
+          "scope": "Use the recorded Everbilt branding, 1/2 inch size and existing interference evidence to compare next steps. No documented Everbilt lever-to-T conversion kit has been located; pause further field model hunting unless a supported kit or manufacturer compatibility route makes it useful. A possible manufacturer inquiry can ask whether a compatible compact handle exists using the current photo and markings; no contact is made or authorized here. Retain handle conversion, suitable wood relief and plumbing arrangement review as unresolved alternatives. Keep the intact stud in the reference model, do not repeat loaded contact, and do not open more wall solely for this review. This provisional 30-minute scope is option review, not installation or structural cutting; no actual time inferred.",
+          "deliverable": "Evidence-based next-step comparison: conversion remains unverified until a supported parts path exists; any further identification is conditional. No selected cut, valve replacement, compatible part or fit claim inferred.",
+          "task_ids": [
+            "survey"
+          ],
+          "depends_on": [],
+          "resolves_issue_ids": [],
+          "estimate_minutes": 60,
+          "remaining_minutes": 30,
+          "planned_date": null,
+          "status": "deferred",
+          "source": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in. Scope reduced after owner measurements; one-hour estimate remains provisional. Updated after owner reported 5/8 in drywall; thickness measurement removed from remaining work. Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud. Remaining estimate revised to 30 min after receiving additional facts; original 60 min estimate retained. No elapsed time inferred. Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center. The two reference questions are now answered and removed from remaining work. Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left. Support-location question removed from remaining work; original estimate and actual-time log unchanged. Owner field report, 2026-11-16: handle touches the right-side stud in the closed position. Approximate hand dimensions are 1-1/2 in thick and 3-1/2 in wide. Hand orientation, gripping envelope, and whether contact interferes with full travel or usable grip are not yet established. Hand measurements and closed-position contact recorded; the remaining operation question is narrowed, not reset to a full survey. No elapsed time inferred. Owner field report/proposed option, 2026-11-16: pipe is pushed slightly left while turning off flow; owner will probably remove material from the right-side stud, considering it only framing with the block wall directly beside it. Relief has not been performed or dimensioned; wood member role and suitability of removal have not been verified. Scope shifted from repeated operating measurements to review of the observed interference; estimates and actual time remain unchanged. Owner clarification, 2026-11-16: the member is an interior stud and proposed relief would be across its 1.5 in dimension. This describes the cut direction/cross-section dimension, not 1.5 in of proposed removal. Bearing status, other cross-section dimension, required relief depth/height and applicable side-cut detail remain unconfirmed. Owner clarification, 2026-11-16: bearing role is unconfirmed. Interior location and side relief across 1.5 in do not establish nonbearing status or a permitted notch. Owner observation/estimate, 2026-11-16: ceiling joists run parallel with this wall; localized relief is estimated at about 1/4 to 1/2 in at most across the previously identified 1.5 in stud dimension. Bearing role remains unconfirmed; this is not a report of cutting or an exact established removal depth. Owner additional context, 2026-11-16: viewing the stud top connection would require opening more wall. This wood wall is not present on the second level; the upper-level exterior wall sits at the edge of the block wall so the exterior envelope is flush. Previously reported ceiling joists run parallel. No additional demolition or confirmed bearing assessment is supplied. Work scope redirected to planning from available evidence; original estimate, remaining allowance and actual-time log unchanged. Owner asks about converting the installed valve to a T handle, 2026-11-16. Manufacturer research confirms series/size-specific tee-handle kits exist (Apollo 77FLF kit listing and Watts tee-handle replacement listings); installed valve make/model/size and compatible kit are not identified. No handle removal, valve modification, purchase, installation or operating fit is claimed. Owner close-up photo, 2026-11-16: existing handle visibly marked EVERBILT, LEAD FREE, MSS SP-110, cUPC, NSF/ANSI/CAN 61 and NSF/ANSI/CAN 372. Brand marking is identified from the handle; exact installed valve body model/series and nominal size are not visible. No handle removal or compatibility trial reported. Everbilt complete tee-handle valve listing 107-824TEB demonstrates an available configuration, not a verified retrofit kit for this valve. Owner reads right-side valve body markings, 2026-11-17: 1/2 inch, 250, and CWP (possibly GWP; lettering hard to read). Nominal size recorded as 1/2 inch. If CWP, 250 denotes a cold-working-pressure rating, not the model number or measured supply pressure. Exact model and compatible handle remain unverified. Owner asks whether Everbilt conversion kits exist before spending more time identifying the model, 2026-11-17. Targeted search found no documented Everbilt lever-to-T-handle conversion kit. Everbilt Expert replies for 116-2-1-EB confirm replaceable handles and warranty replacement for that example, not T-handle compatibility for this installed valve. Complete 1/2 inch tee-handle valve 107-823TEB is not a conversion kit. Absence from this search is not proof none exists; further field model hunting is paused pending a supported parts path. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported. Owner pauses further interference investigation; no completed physical trial or actual minutes inferred."
         },
         {
           "id": "measure-wall",
@@ -1046,22 +1623,6 @@
           "planned_date": null,
           "status": "deferred",
           "source": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in. Superseded by confirm-patch-essentials; unmeasured essentials consolidated into one provisional hour. Original estimate retained; not marked complete and no actual time invented."
-        },
-        {
-          "id": "inventory-stock",
-          "title": "Inventory usable materials and outstanding orders",
-          "scope": "Use the shortened worksheet materials section to count available board/offcuts, backing, hardware and finish supplies. Note dimensions, type, condition and outstanding orders. Leave uncounted stock unknown. Include recording and cleanup.",
-          "deliverable": "Inventory with sources, usable offcut dimensions, and items still unknown.",
-          "task_ids": [
-            "inventory"
-          ],
-          "depends_on": [],
-          "resolves_issue_ids": [],
-          "estimate_minutes": 60,
-          "remaining_minutes": 60,
-          "planned_date": null,
-          "status": "proposed",
-          "source": "Owner scheduling preference, 2026-11-15: provisional plans about one hour; attempt about two hours each morning; non-emergency; assess estimate accuracy later."
         }
       ],
       "time_log": []
@@ -1120,14 +1681,14 @@
       },
       {
         "id": "stud-front-to-right-pipe",
-        "subject": "Right-side pipe widest/frontmost point forward of exposed stud plane",
+        "subject": "Clear gap from exposed stud face to nearest tangent plane of widest right-pipe fitting",
         "value": 4.5,
         "unit": "in",
         "status": "measured",
         "approximate": true,
-        "source": "Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud. Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center. Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left.",
+        "source": "Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud. Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center. Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported.",
         "reference_from": "Exposed stud/front plane, 5/8 in behind finished drywall face",
-        "reference_to": "Right-side pipe widest/frontmost point",
+        "reference_to": "Nearest tangential plane of the widest right-pipe fitting",
         "axis": "depth_out_into_garage"
       },
       {
@@ -1165,6 +1726,80 @@
         "reference_from": "Left edge of full repair hole",
         "reference_to": "Existing stud to the left; face/center reference not specified",
         "axis": "horizontal_left"
+      },
+      {
+        "id": "hand-thickness",
+        "subject": "Approximate hand thickness",
+        "value": 1.5,
+        "unit": "in",
+        "status": "measured",
+        "approximate": true,
+        "source": "Owner field report, 2026-11-16: handle touches the right-side stud in the closed position. Approximate hand dimensions are 1-1/2 in thick and 3-1/2 in wide. Hand orientation, gripping envelope, and whether contact interferes with full travel or usable grip are not yet established.",
+        "reference_from": "One hand surface",
+        "reference_to": "Opposite hand surface across thickness",
+        "axis": "hand_local_thickness_not_assigned_to_wall_axes"
+      },
+      {
+        "id": "hand-width",
+        "subject": "Approximate hand width",
+        "value": 3.5,
+        "unit": "in",
+        "status": "measured",
+        "approximate": true,
+        "source": "Owner field report, 2026-11-16: handle touches the right-side stud in the closed position. Approximate hand dimensions are 1-1/2 in thick and 3-1/2 in wide. Hand orientation, gripping envelope, and whether contact interferes with full travel or usable grip are not yet established.",
+        "reference_from": "One side of hand",
+        "reference_to": "Opposite side across width",
+        "axis": "hand_local_width_not_assigned_to_wall_axes"
+      },
+      {
+        "id": "stud-side-relief-dimension",
+        "subject": "Stud cross-section dimension across proposed side relief",
+        "value": 1.5,
+        "unit": "in",
+        "status": "measured",
+        "approximate": true,
+        "source": "Owner clarification, 2026-11-16: the member is an interior stud and proposed relief would be across its 1.5 in dimension. This describes the cut direction/cross-section dimension, not 1.5 in of proposed removal. Bearing status, other cross-section dimension, required relief depth/height and applicable side-cut detail remain unconfirmed.",
+        "reference_from": "One side of the wood member across its thickness",
+        "reference_to": "Opposite side across the 1.5 in dimension",
+        "axis": "proposed_side_cut_across_thickness_not_removal_depth"
+      },
+      {
+        "id": "stud-relief-estimate-low",
+        "subject": "Historical rejected option: Estimated relief-depth range, lower end (proposed)",
+        "value": 0.25,
+        "unit": "in",
+        "status": "proposed",
+        "approximate": true,
+        "source": "Owner observation/estimate, 2026-11-16: ceiling joists run parallel with this wall; localized relief is estimated at about 1/4 to 1/2 in at most across the previously identified 1.5 in stud dimension. Bearing role remains unconfirmed; this is not a report of cutting or an exact established removal depth. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported.",
+        "reference_from": "Existing side surface of right stud",
+        "reference_to": "Estimated deepest point of candidate relief",
+        "axis": "across_1.5_in_thickness",
+        "decision_status": "rejected"
+      },
+      {
+        "id": "stud-relief-estimate-high",
+        "subject": "Historical rejected option: Estimated relief-depth range, upper end (proposed)",
+        "value": 0.5,
+        "unit": "in",
+        "status": "proposed",
+        "approximate": true,
+        "source": "Owner observation/estimate, 2026-11-16: ceiling joists run parallel with this wall; localized relief is estimated at about 1/4 to 1/2 in at most across the previously identified 1.5 in stud dimension. Bearing role remains unconfirmed; this is not a report of cutting or an exact established removal depth. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported.",
+        "reference_from": "Existing side surface of right stud",
+        "reference_to": "Estimated deepest point of candidate relief",
+        "axis": "across_1.5_in_thickness",
+        "decision_status": "rejected"
+      },
+      {
+        "id": "handle-pivot-to-tip",
+        "subject": "Existing reversed handle, pivot to farthest tip",
+        "value": 3.5,
+        "unit": "in",
+        "status": "measured",
+        "approximate": true,
+        "source": "Owner measurement, 2026-11-17: existing reversed handle is 3.5 inches from pivot, answering the requested pivot-to-farthest-tip measurement. No additional endpoint directions, handle width, swept hand/tool envelope or opening dimensions supplied.",
+        "reference_from": "Handle pivot/stem center",
+        "reference_to": "Farthest handle tip",
+        "axis": "radial_length_in_handle_rotation_plane"
       }
     ],
     "site_conditions": [
@@ -1177,14 +1812,14 @@
       {
         "id": "right-stud-block",
         "subject": "Right boundary support/context",
-        "value": "Stud on the right is against a block wall. This establishes adjacent context, not the full wall assembly or the use of the space beyond it.",
-        "source": "Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud."
+        "value": "Right stud is beside a block wall that runs PERPENDICULAR to the repair wall, at its right side. There is no block wall behind this repair, per owner correction. The space beyond the repair wall is now identified as a laundry room; rear wall materials remain unrecorded; do not model the right block wall as its rear cavity face.",
+        "source": "Owner field measurements, 2026-11-15: cavity 4 3/16 in deep from drywall face; full-hole edge to left-side slop sink edge 2.25 in; stud front face to right-side pipe clearance 4.5 in; valve 16 in from top of full rough opening; right stud against block wall; pipe center 3 in from side surface of right stud. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported. Owner field report, 2026-11-17: beyond the repair wall is a laundry room; existing garage-side drywall is a single layer of 5/8 inch with no visible markings. Owner sees no others besides right-edge stud and bottom footer; this is treated as installed support confirmation, not an explicit count of loose stock. Right block wall remains perpendicular, stud relief remains rejected. No purchase, installed backing, successful access trial, dryness check or actual time reported."
       },
       {
         "id": "depth-datums",
         "subject": "Depth planes and pipe position",
-        "value": "Finished drywall face is z=0. Exposed stud/valve plane is z=-0.625 in. The right-side pipe widest/frontmost point is z=+3.875 in, derived as 4.5 - 0.625 in. The reported cavity depth limit is z=-4.1875 in. Positive z points toward the garage. The 4.5 in projection is not a free hand/tool clearance or a complete obstacle shape.",
-        "source": "Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center. Pipe position transformed between the two supplied planes; cavity depth retains its drywall-face reference."
+        "value": "Right-pipe nearest tangent plane is 4.5 in outward from exposed stud face, or z=+3.875 in from finished drywall face. This is the clear wall-to-fitting gap. Pipe center is this near plane plus the actual fitting radius; the farthest face is not located by this measurement alone. Cavity depth reference remains z=-4.1875 in and the exposed stud/valve plane remains z=-0.625 in. Fitting diameter/profile and X remain schematic in the viewer; earlier frontmost-plane interpretations are superseded.",
+        "source": "Owner reference clarification, 2026-11-15: removing 5/8 in drywall moves the finished-wall plane back to the stud/valve plane. The right-side pipe at its widest part is 4.5 in forward of that exposed stud plane. The 16 in down from the full hole top locates the handle pivot/stem center. Pipe position transformed between the two supplied planes; cavity depth retains its drywall-face reference. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported."
       },
       {
         "id": "valve-pivot-height",
@@ -1195,15 +1830,211 @@
       {
         "id": "patch-edge-support",
         "subject": "Existing patch-edge support and backing needed",
-        "value": "Right: existing stud against block wall. Bottom: existing horizontal member, described by owner as footer. Top: no header/crossmember. Left cut edge: no stud; another stud is 6 in farther left. Current plan calls for backing strips at top and left. These strips are planned, not installed; stock dimensions, cut lengths and attachment details are pending. Retained-opening/cover support is a separate detail still to design.",
-        "source": "Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left."
+        "value": "Right: existing stud against block wall. Bottom: existing horizontal member, described by owner as footer. Top: no header/crossmember. Left cut edge: no stud; another stud is 6 in farther left. Current plan calls for backing strips at top and left. These strips are planned, not installed; stock dimensions, cut lengths and attachment details are pending. Retained-opening/cover support is a separate detail still to design. Owner reconfirms visible installed support as right-edge stud and bottom footer; no additional support identified. Loose stock inventory is still unknown.",
+        "source": "Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left. Owner field report, 2026-11-17: beyond the repair wall is a laundry room; existing garage-side drywall is a single layer of 5/8 inch with no visible markings. Owner sees no others besides right-edge stud and bottom footer; this is treated as installed support confirmation, not an explicit count of loose stock. Right block wall remains perpendicular, stud relief remains rejected. No purchase, installed backing, successful access trial, dryness check or actual time reported."
       },
       {
         "id": "right-pipe-governing-obstruction",
         "subject": "Right-side obstruction measurement priority",
-        "value": "Owner confirms the previously measured widest right-pipe point is the relevant nearest obstruction at valve height. Keep the recorded 4.5 in projection from the exposed stud plane (3.875 in from finished drywall face). A typical-pipe measurement is optional later if a more detailed profile is useful; it is not requested again for the current pass.",
-        "source": "Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left."
+        "value": "Right-pipe nearest tangent plane is 4.5 in outward from exposed stud face, or z=+3.875 in from finished drywall face. This is the clear wall-to-fitting gap. Pipe center is this near plane plus the actual fitting radius; the farthest face is not located by this measurement alone. Cavity depth reference remains z=-4.1875 in and the exposed stud/valve plane remains z=-0.625 in. Fitting diameter/profile and X remain schematic in the viewer; earlier frontmost-plane interpretations are superseded.",
+        "source": "Owner clarification, 2026-11-15: the previously measured widest part of the right-side pipe is the nearest obstruction at valve height; typical pipe measurement offered but not needed for this preliminary pass. No header/top support and no stud at the left repair-hole edge; a stud exists 6 in to the left of the rough opening. A bottom horizontal member (owner calls it footer) exists. Backing strips are needed at the top and left. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported."
+      },
+      {
+        "id": "closed-handle-stud-contact",
+        "subject": "Closed-position handle contact with right stud",
+        "value": "HISTORICAL CONTACT \u2014 resolved by owner-reported 180 degree reversal of the existing handle on 2026-11-17, with no more clash. Earlier handle-to-right-stud contact is retained as prior evidence; do not report it as the current operating arrangement.",
+        "source": "Owner field report, 2026-11-16: handle touches the right-side stud in the closed position. Approximate hand dimensions are 1-1/2 in thick and 3-1/2 in wide. Hand orientation, gripping envelope, and whether contact interferes with full travel or usable grip are not yet established. Owner field report/proposed option, 2026-11-16: pipe is pushed slightly left while turning off flow; owner will probably remove material from the right-side stud, considering it only framing with the block wall directly beside it. Relief has not been performed or dimensioned; wood member role and suitability of removal have not been verified. Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported.",
+        "status": "resolved"
+      },
+      {
+        "id": "hand-size-basis",
+        "subject": "Hand dimensions for access design",
+        "value": "Approximate hand thickness 1.5 in and width 3.5 in. These are hand dimensions, not an oriented gripping/swept envelope, an opening specification or a clearance allowance. Hand length, approach orientation and handle grip motion are unrecorded; no access box is fabricated from these two values.",
+        "source": "Owner field report, 2026-11-16: handle touches the right-side stud in the closed position. Approximate hand dimensions are 1-1/2 in thick and 3-1/2 in wide. Hand orientation, gripping envelope, and whether contact interferes with full travel or usable grip are not yet established."
+      },
+      {
+        "id": "pipe-displacement-during-shutoff",
+        "subject": "Observed leftward pipe displacement while shutting off flow",
+        "value": "HISTORICAL OBSERVATION \u2014 earlier shutoff contact pushed the pipe slightly left. Owner now reports the 180 degree handle reversal removes the clash. No displacement magnitude or new swept geometry is invented, and this is not an ongoing-contact claim.",
+        "source": "Owner field report/proposed option, 2026-11-16: pipe is pushed slightly left while turning off flow; owner will probably remove material from the right-side stud, considering it only framing with the block wall directly beside it. Relief has not been performed or dimensioned; wood member role and suitability of removal have not been verified. Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported.",
+        "status": "historical"
+      },
+      {
+        "id": "proposed-right-stud-relief",
+        "subject": "Proposed localized removal from right-side wood member",
+        "value": "HISTORICAL OPTION \u2014 stud relief rejected by owner on 2026-11-17. No further relief investigation is required for the current project route. Prior context: Owner proposes localized side relief across the 1.5 in stud dimension, now estimated at about 0.25\u20130.5 in at most. Ceiling joists are reported parallel to the wall. The role remains unconfirmed; relief height/extent, attachments, remaining board support and applicability of a suitable detail have not been established. Proposal only; no cutting or permissible notch dimension is claimed. Additional upper-wall alignment evidence supports the finish-framing working hypothesis; top connection remains concealed, so alteration suitability is still unresolved.",
+        "source": "Owner field report/proposed option, 2026-11-16: pipe is pushed slightly left while turning off flow; owner will probably remove material from the right-side stud, considering it only framing with the block wall directly beside it. Relief has not been performed or dimensioned; wood member role and suitability of removal have not been verified. Owner clarification, 2026-11-16: the member is an interior stud and proposed relief would be across its 1.5 in dimension. This describes the cut direction/cross-section dimension, not 1.5 in of proposed removal. Bearing status, other cross-section dimension, required relief depth/height and applicable side-cut detail remain unconfirmed. Owner observation/estimate, 2026-11-16: ceiling joists run parallel with this wall; localized relief is estimated at about 1/4 to 1/2 in at most across the previously identified 1.5 in stud dimension. Bearing role remains unconfirmed; this is not a report of cutting or an exact established removal depth. Owner additional context, 2026-11-16: viewing the stud top connection would require opening more wall. This wood wall is not present on the second level; the upper-level exterior wall sits at the edge of the block wall so the exterior envelope is flush. Previously reported ceiling joists run parallel. No additional demolition or confirmed bearing assessment is supplied. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported.",
+        "status": "rejected"
+      },
+      {
+        "id": "interior-stud-side-cut",
+        "subject": "Interior member and proposed side-cut direction",
+        "value": "HISTORICAL OPTION \u2014 stud relief rejected by owner on 2026-11-17. No further relief investigation is required for the current project route. Prior context: Owner confirms interior location and side relief across the 1.5 in thickness; estimated removal is now about 0.25\u20130.5 in. Other cross-section dimension, relief height/extent and bearing role remain unconfirmed. Parallel ceiling joists are reported as an additional clue; no approved side-cut allowance follows from that clue or simple percentage arithmetic.",
+        "source": "Owner clarification, 2026-11-16: the member is an interior stud and proposed relief would be across its 1.5 in dimension. This describes the cut direction/cross-section dimension, not 1.5 in of proposed removal. Bearing status, other cross-section dimension, required relief depth/height and applicable side-cut detail remain unconfirmed. Owner clarification, 2026-11-16: bearing role is unconfirmed. Interior location and side relief across 1.5 in do not establish nonbearing status or a permitted notch. Owner observation/estimate, 2026-11-16: ceiling joists run parallel with this wall; localized relief is estimated at about 1/4 to 1/2 in at most across the previously identified 1.5 in stud dimension. Bearing role remains unconfirmed; this is not a report of cutting or an exact established removal depth. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported.",
+        "status": "rejected"
+      },
+      {
+        "id": "ceiling-joist-direction",
+        "subject": "Ceiling joist orientation",
+        "value": "Owner reports ceiling joists parallel to this wall. This is a clue consistent with the proposed nonbearing interpretation, not a verified load-path classification; top connections and other supported loads remain unrecorded.",
+        "source": "Owner observation/estimate, 2026-11-16: ceiling joists run parallel with this wall; localized relief is estimated at about 1/4 to 1/2 in at most across the previously identified 1.5 in stud dimension. Bearing role remains unconfirmed; this is not a report of cutting or an exact established removal depth."
+      },
+      {
+        "id": "stud-relief-geometric-comparison",
+        "subject": "Candidate relief size compared with reported thickness",
+        "value": "HISTORICAL OPTION \u2014 stud relief rejected by owner on 2026-11-17. No further relief investigation is required for the current project route. Prior context: Estimated relief range 0.25\u20130.5 in across a reported 1.5 in thickness. Arithmetic only: 0.25 / 1.5 = 16.7%, leaving 1.25 in in that direction at the deepest point; 0.5 / 1.5 = 33.3%, leaving 1.0 in. These are geometric comparisons, not strength calculations, allowable side-notch limits or a selected removal amount. Relief height and extent across the other face remain unrecorded.",
+        "source": "Owner observation/estimate, 2026-11-16: ceiling joists run parallel with this wall; localized relief is estimated at about 1/4 to 1/2 in at most across the previously identified 1.5 in stud dimension. Bearing role remains unconfirmed; this is not a report of cutting or an exact established removal depth. Calculated from the owner-provided dimensions; no code acceptance inferred. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported.",
+        "status": "rejected"
+      },
+      {
+        "id": "upper-level-wall-alignment",
+        "subject": "Upper-level wall and masonry alignment",
+        "value": "Owner reports no continuation of this wood wall on the second level. The upper exterior wall is located at the edge of the block wall for a flush exterior envelope. This is sourced geometry/context, not confirmation of concealed connections, reactions or the complete load path.",
+        "source": "Owner additional context, 2026-11-16: viewing the stud top connection would require opening more wall. This wood wall is not present on the second level; the upper-level exterior wall sits at the edge of the block wall so the exterior envelope is flush. Previously reported ceiling joists run parallel. No additional demolition or confirmed bearing assessment is supplied."
+      },
+      {
+        "id": "stud-top-visibility",
+        "subject": "Stud top connection not currently accessible",
+        "value": "Owner would need to open more wall to view the top connection. Leave it unobserved; no additional demolition is requested just to continue project planning. Existing drawings, accessible evidence or an appropriate local review may inform the alteration decision separately.",
+        "source": "Owner additional context, 2026-11-16: viewing the stud top connection would require opening more wall. This wood wall is not present on the second level; the upper-level exterior wall sits at the edge of the block wall so the exterior envelope is flush. Previously reported ceiling joists run parallel. No additional demolition or confirmed bearing assessment is supplied."
+      },
+      {
+        "id": "wood-member-working-hypothesis",
+        "subject": "Working interpretation of wood member role",
+        "value": "HISTORICAL OPTION \u2014 stud relief rejected by owner on 2026-11-17. No further relief investigation is required for the current project route. Prior context: Taken together, the parallel joists, absent continuation upstairs and upper exterior-wall alignment with the block strengthen the owner's finish/nonbearing-framing hypothesis. This is an inference from reported context, not a verified bearing classification or a permitted side-notch dimension. Keep the original member intact in the reference model and the 0.25\u20130.5 in relief range as a separate candidate.",
+        "source": "Owner additional context, 2026-11-16: viewing the stud top connection would require opening more wall. This wood wall is not present on the second level; the upper-level exterior wall sits at the edge of the block wall so the exterior envelope is flush. Previously reported ceiling joists run parallel. No additional demolition or confirmed bearing assessment is supplied. Assistant synthesis of owner observations; no concealed connection verified. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported.",
+        "status": "rejected"
+      },
+      {
+        "id": "compact-handle-conversion-candidate",
+        "subject": "Manufacturer-compatible compact/T-handle conversion candidate",
+        "value": "Alternative not needed for the current solution: owner reversed the existing lever 180 degrees and reports no clash. Retain prior compact/donor-handle research as historical fallback only; no part identification, purchase or conversion trial is required now. Stud relief remains rejected.",
+        "source": "Owner asks about converting the installed valve to a T handle, 2026-11-16. Manufacturer research confirms series/size-specific tee-handle kits exist (Apollo 77FLF kit listing and Watts tee-handle replacement listings); installed valve make/model/size and compatible kit are not identified. No handle removal, valve modification, purchase, installation or operating fit is claimed. Owner close-up photo, 2026-11-16: existing handle visibly marked EVERBILT, LEAD FREE, MSS SP-110, cUPC, NSF/ANSI/CAN 61 and NSF/ANSI/CAN 372. Brand marking is identified from the handle; exact installed valve body model/series and nominal size are not visible. No handle removal or compatibility trial reported. Everbilt complete tee-handle valve listing 107-824TEB demonstrates an available configuration, not a verified retrofit kit for this valve. Owner reads right-side valve body markings, 2026-11-17: 1/2 inch, 250, and CWP (possibly GWP; lettering hard to read). Nominal size recorded as 1/2 inch. If CWP, 250 denotes a cold-working-pressure rating, not the model number or measured supply pressure. Exact model and compatible handle remain unverified. Owner asks whether Everbilt conversion kits exist before spending more time identifying the model, 2026-11-17. Targeted search found no documented Everbilt lever-to-T-handle conversion kit. Everbilt Expert replies for 116-2-1-EB confirm replaceable handles and warranty replacement for that example, not T-handle compatibility for this installed valve. Complete 1/2 inch tee-handle valve 107-823TEB is not a conversion kit. Absence from this search is not proof none exists; further field model hunting is paused pending a supported parts path. Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported. Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported.",
+        "status": "not_required"
+      },
+      {
+        "id": "valve-handle-identification",
+        "subject": "Existing valve handle identification from close-up photo",
+        "value": "Handle brand marking reads Everbilt. Visible compliance markings: LEAD FREE, MSS SP-110, cUPC, NSF/ANSI/CAN 61 and NSF/ANSI/CAN 372. These are not the valve model or nominal size. Owner now reports a 1/2 inch size marking on the body; exact body model/series remains unknown; do not infer an interchangeable stem or replacement handle from the branding or retaining nut. Original owner-supplied photo is conversation evidence, not a locally archived image.",
+        "source": "Owner close-up photo, 2026-11-16: existing handle visibly marked EVERBILT, LEAD FREE, MSS SP-110, cUPC, NSF/ANSI/CAN 61 and NSF/ANSI/CAN 372. Brand marking is identified from the handle; exact installed valve body model/series and nominal size are not visible. No handle removal or compatibility trial reported. Everbilt complete tee-handle valve listing 107-824TEB demonstrates an available configuration, not a verified retrofit kit for this valve. Owner reads right-side valve body markings, 2026-11-17: 1/2 inch, 250, and CWP (possibly GWP; lettering hard to read). Nominal size recorded as 1/2 inch. If CWP, 250 denotes a cold-working-pressure rating, not the model number or measured supply pressure. Exact model and compatible handle remain unverified."
+      },
+      {
+        "id": "valve-body-size-pressure-markings",
+        "subject": "Right-side valve body size and pressure markings",
+        "value": "Owner-reported 1/2 inch nominal size; markings 250 and CWP or GWP (uncertain transcription). Likely interpretation if CWP: 250 psi cold working pressure. Preserve lettering uncertainty; this is not measured system pressure, a temperature rating or a model identification. Nominal size is not an actual pipe outside diameter or handle/stem interface dimension. Exact valve model/series and compatible compact-handle kit remain unknown.",
+        "source": "Owner reads right-side valve body markings, 2026-11-17: 1/2 inch, 250, and CWP (possibly GWP; lettering hard to read). Nominal size recorded as 1/2 inch. If CWP, 250 denotes a cold-working-pressure rating, not the model number or measured supply pressure. Exact model and compatible handle remain unverified."
+      },
+      {
+        "id": "non-relief-project-direction",
+        "subject": "Current decision: retain stud; proceed with preliminary model",
+        "value": "Stud relief remains rejected; existing stud stays intact. Owner-performed 180 degree reversal of existing lever now resolves the observed clash. Proceed with opening/backing/cover design and materials planning; no replacement-handle research is active.",
+        "source": "Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported. Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported.",
+        "status": "selected"
+      },
+      {
+        "id": "repair-wall-assembly-observation",
+        "subject": "Repair wall adjacency and existing garage-side lining",
+        "value": "Laundry room lies beyond the repair wall. Existing garage-side lining is one layer of 5/8 inch drywall, with no visible markings. Board brand/type (including Type X status) is unidentified. Laundry-side lining and complete assembly are unrecorded. Existing layer count is not itself a determination of the required repaired assembly.",
+        "source": "Owner field report, 2026-11-17: beyond the repair wall is a laundry room; existing garage-side drywall is a single layer of 5/8 inch with no visible markings. Owner sees no others besides right-edge stud and bottom footer; this is treated as installed support confirmation, not an explicit count of loose stock. Right block wall remains perpendicular, stud relief remains rejected. No purchase, installed backing, successful access trial, dryness check or actual time reported.",
+        "status": "measured"
+      },
+      {
+        "id": "garage-laundry-separation-review",
+        "subject": "Garage/laundry boundary and removable-cover design",
+        "value": "Treat the shared garage/laundry boundary as a separation-detail review for board, access opening/cover, joints and penetrations before final selection. IRC model-code guidance addresses dwelling/garage separation and openings, but jurisdiction, adopted edition, full assembly and suitable access detail are not determined here. Do not infer Type X, an hourly rated wall, a mandatory rated access door or acceptance of an ordinary screwed cover solely from existing thickness and adjacency. Preliminary gross geometry can continue.",
+        "source": "New owner-reported laundry adjacency, 2026-11-17. Reference: ICC 2021 IRC Chapter 3, R302.5/R302.6 (https://codes.iccsafe.org/content/IRC2021P1/chapter-3-building-planning); general model-code guidance only, not the locally adopted rule or an access-detail approval.",
+        "status": "open"
+      },
+      {
+        "id": "cavity-dryness",
+        "subject": "Current cavity dryness",
+        "value": "Owner reports cavity fully dried and now reports no leaks from the new system. Baseline dryness/leak observations are recorded; no repeated survey or formal test result inferred.",
+        "source": "Owner field report, 2026-11-17: cavity is fully dried. This establishes owner-reported current cavity dryness; no repaired-joint leak observation with water in service, pressure-test result or resolved handle interference is explicitly supplied. Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported.",
+        "status": "measured"
+      },
+      {
+        "id": "plumbing-check-scope",
+        "subject": "Meaning of the remaining plumbing repair check",
+        "value": "Requested baseline observational check is now supplied: cavity fully dry and no leaks from new system per owner. Existing lever reversed 180 degrees with no clash. A later installed-cover trial remains in task trial to assess access and operation after the wall/cover work; it is not an uncompleted baseline leak check.",
+        "source": "Scope clarification, 2026-11-17. General manufacturer reference: Boshart ball-valve support/alignment guidance (https://support.boshart.com/how-do-i-properly-install-a-compression-ball-valve); actual installed valve model/connection-specific procedure remains unconfirmed. Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported."
+      },
+      {
+        "id": "handle-reversal-resolution",
+        "subject": "Installed handle reversed 180 degrees; clash resolved",
+        "value": "Owner reports rotating the existing valve handle 180 degrees after observing a symmetrical bolt-and-washer assembly. No more clash is reported. Record the existing reversed lever as the current solution, retaining the stud intact. No replacement handle/donor valve is needed for this solution. New operating orientation/sweep coordinates and future opening/cover/hand/tool fit are not yet modeled; no general reversibility claim or final access-fit approval follows.",
+        "source": "Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported.",
+        "status": "measured"
+      },
+      {
+        "id": "plumbing-leak-observation",
+        "subject": "Owner reports no leaks from new system",
+        "value": "Owner reports no leaks from the new plumbing system. Along with previously reported fully dry cavity, this supplies the requested baseline observational check. No formal pressure-test result, duration, inspection certificate or independent installation verification is claimed.",
+        "source": "Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported.",
+        "status": "measured"
+      },
+      {
+        "id": "handle-reach-basis",
+        "subject": "Handle reach for retained-opening study",
+        "value": "Measured pivot-to-tip reach is approximately 3.5 in. Viewed facing the wall, the reversed lever is open at 6 oclock (down), closed at 9 oclock (left), closing clockwise 90 degrees. Idealized radial-segment reach occupies the lower-left quadrant relative to the pivot: x=-3.5 to 0 in and y=-3.5 to 0 in. Actual handle width/shape, gripping, depth and approach still need allowance; these local bounds are not a 3D clearance envelope or selected opening.",
+        "source": "Owner measurement, 2026-11-17: existing reversed handle is 3.5 inches from pivot, answering the requested pivot-to-farthest-tip measurement. No additional endpoint directions, handle width, swept hand/tool envelope or opening dimensions supplied. Owner clarification, 2026-11-17: viewed facing the wall, reversed handle is ON at 6 oclock and closed at 9 oclock, closing clockwise. Previously measured pivot-to-tip reach is 3.5 in. This locates a 90-degree lower-left local radial reach study, not an actual clearance-inclusive hand/tool envelope or final opening."
+      },
+      {
+        "id": "handle-tip-current-hole-elevation",
+        "subject": "Derived handle tip elevations from current hole top",
+        "value": "Using the owner-reported pivot 16 in below current hole top and 3.5 in radial reach, idealized open tip (down) is 19.5 in below that top; closed tip (left) remains 16 in below it. With current hole height 35 in, corresponding elevations above current bottom are 15.5 in and 19 in. These are derived references, not final cutback offsets or allowance for handle width/hand clearance. Absolute horizontal stem-pivot position is not inferred from the separate pipe-center offset.",
+        "source": "Owner clarification, 2026-11-17: viewed facing the wall, reversed handle is ON at 6 oclock and closed at 9 oclock, closing clockwise. Previously measured pivot-to-tip reach is 3.5 in. This locates a 90-degree lower-left local radial reach study, not an actual clearance-inclusive hand/tool envelope or final opening. Derived arithmetic uses the earlier current-hole measurements, not assumed final cut edges."
+      },
+      {
+        "id": "threejs-viewer-assumptions",
+        "subject": "Interactive spatial-study assumptions",
+        "value": "Initial board solids are full-width rectangles above and below the opening. Side infill is previewed only as a later stage. Candidate height 8 in, bottom 14 in and overlap 1 in remain browser examples; later opening width 7 in and left offset 1 in are separate examples. Stem X=6 and handle Z=-0.625 remain editable assumptions. Right fitting radius defaults to 2 in as a schematic assumption; its NEAREST tangent stays at z=+3.875 in, giving center z=+5.875 in for that radius. Right stud and shared left backer support the cover; section/fastener details remain unselected. No canonical opening is selected and no full access fit is certified.",
+        "source": "Owner requests a Three.js model, 2026-11-17. Added a local interactive spatial viewer using the canonical report snapshot, measured handle clock motion and editable candidate geometry. Inferred stem X, handle depth registration, pipe/object profiles, member sections and context extents are explicitly identified as working assumptions. Candidate settings never write to canonical measurements or certify access fit. No physical progress, time or purchases inferred. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported.",
+        "status": "proposed"
+      },
+      {
+        "id": "initial-repair-stage",
+        "subject": "Initial three-panel repair strategy",
+        "value": "Two rectangular detachable boards above and below the full-width provisional opening; no side returns or notches in the initial boards. Add separate side infill later, potentially from suitable initial-repair offcuts. Third temporary cover spans the full opening and attaches to the existing right stud and shared left backer. Leave screw heads exposed; tape, compound, paint and permanent access are deferred. Initial opening height/elevation, cover overlap and actual fastener detail remain unselected. Future opening width/left offset do not determine the initial boards or cover. Three initial cut pieces do not mean three purchased sheets.",
+        "status": "proposed",
+        "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported."
+      },
+      {
+        "id": "cardboard-study-accepted",
+        "subject": "Layout accepted for cardboard mock-up",
+        "value": "Owner accepts rectangular upper/lower repair boards, deferred side infill, corrected nearest-tangent pipe gap and cover using existing right stud/shared left backer for the cardboard study. Proceed with a provisional one-hour template session. Opening height/elevation and cover overlap remain trial values; no physical result or installation is reported.",
+        "source": "Owner acceptance, 2026-11-18: corrected layout is acceptable and the cardboard mock-up study can proceed. Authorizes the physical template study; does not report performing it, approve final drywall cuts or confirm elapsed time.",
+        "status": "accepted_for_study"
+      },
+      {
+        "id": "cardboard-tape-margins",
+        "subject": "Cardboard-only tape overlap",
+        "value": "Add 1 inch at the left and right edges of both initial repair-board cardboard templates; add 1 inch at lower panel bottom and upper panel top, where they meet existing drywall. Do not add tape allowance at access-facing edges. Leave the cover at its design size, including its own cover overlap. Draw the actual drywall outline inside each enlarged cardboard blank. Use saved design dimensions when known; otherwise show the accepted study sizes as proposed. Final drywall dimensions, stock and purchases remain unchanged.",
+        "source": "Owner cut-list request, 2026-11-18: add a viewer tab for cut lists derived from the current canonical design and move BOM information there. For cardboard repair-panel templates, add 1 inch overlap onto existing drywall for temporary taping; owner will draw the actual drywall boundary. This extra tape margin is cardboard-only and does not change actual drywall cuts or the access opening.",
+        "status": "proposed"
+      },
+      {
+        "id": "cut-package-delivery",
+        "subject": "Saved-design cut-list and drawing package",
+        "value": "Viewer has Model and Cut lists & BOM tabs. Canonical drywall cuts and BOM come from the saved revision; the cardboard study uses sourced provisional settings only where field dimensions remain unset. Cardboard margins remain separate from drywall cuts. Package contains inch DXFs, dimensioned SVG previews, CSV lists, BOM, project snapshot and hash manifest; unresolved pieces are omitted from drawings and listed explicitly. Uses the enclosure pilot Sheet renderer with optional garage sheet settings.",
+        "source": "Owner follow-up, 2026-11-18: cut lists should leverage existing DXF generation capabilities from the other project and deliver cut drawings as a package. Reuse enclosure.drawings.Sheet for inch DXF and SVG outputs; package known cut drawings with canonical source, cut lists, BOM and artifact hashes. Missing canonical drywall dimensions are listed as unresolved, not substituted with study defaults.",
+        "status": "proposed"
       }
-    ]
+    ],
+    "repair_strategy": {
+      "layout": "top_bottom_deferred_sides",
+      "cover_supports": {
+        "left": "shared_left_backer",
+        "right": "existing_right_stud"
+      },
+      "source": "Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported."
+    },
+    "mockup_study": {
+      "status": "proposed",
+      "opening_height": 8,
+      "opening_y": 14,
+      "cover_overlap": 1,
+      "tape_overlap": 1,
+      "source": "Provisional starting layout from the accepted November 18 cardboard work card: 8 inch opening height, bottom 14 inches above repair bottom, 1 inch cover overlap. Retained as a sourced study layout, not measured field geometry. Owner cut-list request, 2026-11-18: add a viewer tab for cut lists derived from the current canonical design and move BOM information there. For cardboard repair-panel templates, add 1 inch overlap onto existing drywall for temporary taping; owner will draw the actual drywall boundary. This extra tape margin is cardboard-only and does not change actual drywall cuts or the access opening."
+    }
   }
 }

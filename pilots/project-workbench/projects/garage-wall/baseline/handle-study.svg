@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc">
+<title id="title">Local handle motion study</title>
+<desc id="desc">Clock positions and pivot-to-tip reach; no hand clearance or opening dimensions.</desc>
+<rect width="1000" height="650" fill="#f5f3ec"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#875319"/></marker></defs>
+<path d="M110 310H470 M290 130V490" stroke="#b9c4c0" stroke-width="1"/>
+<path d="M 290 310 L 290.0 480.0 A 170 170 0 0 1 120.0 310.0 Z" fill="#f3dfb3"/>
+<rect x="120.0" y="310.0" width="170.0" height="170.0" fill="none" stroke="#637d8e" stroke-dasharray="6 5"/>
+<path d="M290.0 480.0L290 310L120.0 310.0" fill="none" stroke="#355d53" stroke-width="4"/>
+<path d="M 290.0 480.0 A 170 170 0 0 1 120.0 310.0" fill="none" stroke="#875319" stroke-width="3" marker-end="url(#arrow)"/>
+<circle cx="290" cy="310" r="6" fill="#223b38"/>
+<text x="40" y="42" font-family="sans-serif" font-size="25" fill="#223b38">EXISTING HANDLE / LOCAL REACH STUDY</text>
+<text x="40" y="72" font-family="sans-serif" font-size="14" fill="#223b38">Revision 28 · source 4cc880da0d5d4169</text>
+<text x="278" y="120" font-family="sans-serif" font-size="16" fill="#223b38">12</text>
+<text x="490" y="316" font-family="sans-serif" font-size="16" fill="#223b38">3</text>
+<text x="284" y="512" font-family="sans-serif" font-size="16" fill="#223b38">6</text>
+<text x="80" y="316" font-family="sans-serif" font-size="16" fill="#223b38">9</text>
+<text x="540" y="150" font-family="sans-serif" font-size="22" fill="#223b38">Pivot to tip: 3.5 in</text>
+<text x="540" y="194" font-family="sans-serif" font-size="19" fill="#223b38">Open: 6 o&#x27;clock</text>
+<text x="540" y="227" font-family="sans-serif" font-size="19" fill="#223b38">Closed: 9 o&#x27;clock</text>
+<text x="540" y="260" font-family="sans-serif" font-size="18" fill="#223b38">Closing: clockwise · 90 degrees</text>
+<text x="540" y="330" font-family="sans-serif" font-size="17" fill="#223b38">Reach x: -3.5 to 0 in</text>
+<text x="540" y="360" font-family="sans-serif" font-size="17" fill="#223b38">Reach y: -3.5 to 0 in</text>
+<text x="540" y="410" font-family="sans-serif" font-size="17" fill="#223b38">Shaded: idealized radial lever travel</text>
+<text x="540" y="439" font-family="sans-serif" font-size="17" fill="#223b38">Dashed: local reach bounds</text>
+<text x="40" y="556" font-family="sans-serif" font-size="16" fill="#223b38">Local origin at handle pivot · x right, y up · facing the wall</text>
+<text x="40" y="586" font-family="sans-serif" font-size="16" fill="#223b38">Handle width, hand/tool clearance and depth remain to establish.</text>
+<text x="40" y="616" font-family="sans-serif" font-size="16" fill="#223b38">Reference study only; no rough-opening size or access-fit approval inferred.</text>
+</svg>

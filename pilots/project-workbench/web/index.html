@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#162926" />
+  <title>Garage repair · spatial study</title>
+</head>
+<body>
+  <header class="masthead">
+    <div><span class="eyebrow">PROJECT WORKBENCH / FIELD STUDY 01</span><h1>Garage wall repair<span class="dot">.</span></h1></div>
+    <div class="source"><span id="source">Loading field record…</span><span class="pill">All dimensions in inches</span></div>
+  </header>
+  <nav class="page-tabs" role="tablist" aria-label="Project views">
+    <button id="tab-model" role="tab" aria-selected="true" aria-controls="panel-model" tabindex="0">Model</button>
+    <button id="tab-cuts" role="tab" aria-selected="false" aria-controls="panel-cuts" tabindex="-1">Cut lists &amp; BOM</button>
+  </nav>
+  <main id="panel-model" role="tabpanel" aria-labelledby="tab-model">
+    <section class="workspace" aria-label="Interactive repair model">
+      <nav class="viewbar" aria-label="Model views">
+        <div class="segmented"><button data-view="perspective" aria-pressed="true">3D view</button><button data-view="front" aria-pressed="false">Front</button><button data-view="side" aria-pressed="false">Side</button></div>
+        <span id="mode-label">Existing opening</span>
+      </nav>
+      <div id="viewport"><p id="loading" role="status">Preparing the model…</p><div id="labels" aria-hidden="true"></div></div>
+      <div class="view-footer"><span>Drag to orbit · scroll to zoom · right-drag to pan</span><span>+X right · +Y up · +Z into garage</span></div>
+      <div class="legend"><span><i class="key measured"></i>Reported / derived dimensions</span><span><i class="key proposed"></i>Proposed repair / candidate parts</span><span><i class="key assumed"></i>Schematic context</span></div>
+      <p class="model-note">Initial stage: rectangular boards above and below a full-width opening, plus a removable cover secured to the shared left backer and right stud. Side infill can follow using suitable offcuts. Leave screw heads accessible; finishing and permanent access come later.</p>
+    </section>
+    <aside class="controls">
+      <section class="control-section">
+        <span class="eyebrow">01 / OPERATE</span><h2>Existing valve</h2>
+        <div class="range-heading"><label for="angle">Handle position</label><output id="angle-output">Open · 6 o’clock</output></div>
+        <input id="angle" type="range" min="0" max="90" step="1" value="0" />
+        <div class="endpoints"><span>Open / down</span><span>Closed / left</span></div>
+        <label class="check"><input id="sweep" type="checkbox" checked /> Show 3½″ radial travel</label>
+        <p class="hint">3½″ pivot to tip · clockwise quarter-turn. Hand and tool clearance is additional.</p>
+      </section>
+      <section class="control-section">
+        <span class="eyebrow">02 / EXPLORE</span><h2>Repair & access</h2>
+        <label class="check prominent"><input id="candidate" type="checkbox" /> Try a candidate opening</label>
+        <div id="candidate-controls" hidden>
+          <p class="hint candidate-note">Initial opening spans the repair width. Height, position and cover overlap are illustrative; no field cuts are selected.</p>
+          <div class="input-grid">
+            <label>Height (in)<input id="opening-height" type="number" min="1" max="35" step="0.25" value="8" /></label>
+            <label>Bottom offset (in)<input id="opening-y" type="number" min="0" max="35" step="0.25" value="14" /></label>
+            <label>Cover overlap (in)<input id="overlap" type="number" min="0" max="4" step="0.25" value="1" /></label>
+          </div>
+          <label class="check"><input id="boards" type="checkbox" checked /> Show two repair boards</label>
+          <p class="hint">No side returns or notches in these two boards. Screw symbols show detachability; sections, spacing and quantities remain to detail. No tape, compound or paint in this stage.</p>
+          <details class="later-controls"><summary>Later side infill</summary>
+            <label class="check"><input id="infill" type="checkbox" /> Preview later side infill</label>
+            <div class="input-grid">
+              <label>Later opening width (in)<input id="opening-width" type="number" min="1" max="9" step="0.25" value="7" /></label>
+              <label>Later left offset (in)<input id="opening-x" type="number" min="0" max="9" step="0.25" value="1" /></label>
+            </div>
+            <p class="hint">These settings narrow the later opening and do not change the initial boards or cover. Offcut reuse depends on the actual cutting layout and usable stock.</p>
+          </details>
+          <label class="check"><input id="cover" type="checkbox" /> Show removable cover</label>
+          <div class="range-heading"><label for="pull">Pull cover outward</label><output id="pull-output">0″</output></div>
+          <input id="pull" type="range" min="0" max="12" step="0.25" value="0" />
+          <p id="candidate-status" role="status"></p>
+        </div>
+      </section>
+      <details class="control-section assumptions" open>
+        <summary>Measurements & working assumptions</summary>
+        <dl class="facts"><div><dt>Proposed repair</dt><dd id="repair-size">—</dd></div><div><dt>Existing drywall</dt><dd>One ⅝″ layer, unmarked</dd></div><div><dt>Behind repair wall</dt><dd>Laundry room</dd></div><div><dt>Cavity depth from finished face</dt><dd>4 3/16″</dd></div><div><dt>Valve pivot below current hole top</dt><dd>16″</dd></div><div><dt>Right pipe nearest tangent</dt><dd>4½″ clear from stud face; +3⅞″ from finished face</dd></div></dl>
+        <label class="check"><input id="context" type="checkbox" checked /> Show schematic sink / right pipe / corner</label>
+        <p class="hint">The block wall is perpendicular on the right. Sink gap is 2¼″ from the current hole. Object sizes, profiles and other positions are schematic.</p>
+        <div class="input-grid">
+          <label>Assumed stem X (in)<input id="pivot-x" type="number" step="0.25" value="6" /></label>
+          <label>Assumed handle Z (in)<input id="pivot-z" type="number" step="0.125" value="-0.625" /></label>
+          <label>Assumed fitting radius (in)<input id="pipe-radius" type="number" min="0.125" max="12" step="0.125" value="2" /></label>
+        </div>
+        <p class="hint">Stem X initially follows the reported pipe center 3″ left of the right stud; their alignment is unconfirmed. Z follows the reported stud/valve plane. Pipe center is the measured near tangent plus the assumed fitting radius; changing radius preserves the 4½″ gap. Pipe profiles/X, stud depth, handle width and backing sections remain schematic. Candidate settings stay in this browser session.</p>
+      </details>
+    </aside>
+  </main>
+  <section id="panel-cuts" class="cut-page" role="tabpanel" aria-labelledby="tab-cuts" hidden>
+    <div class="cut-heading"><div><span class="eyebrow">SAVED DESIGN / MATERIAL PLANNING</span><h2>Cut lists &amp; materials</h2><p id="cut-source" class="hint"></p></div>
+      <div class="download-tools"><a href="./data/cut-list.csv" download>Cut list CSV ↓</a><a href="./data/bom.csv" download>BOM CSV ↓</a><a id="package-download" hidden download>Drawing package ZIP ↓</a><button id="print-cuts" type="button">Print lists</button></div>
+    </div>
+    <p class="cut-intro">Lists use the saved project snapshot. Model controls update the separate candidate estimate below. Cut sizes are in inches; three cut pieces do not determine sheet purchases.</p>
+    <p id="package-status" class="hint" role="status">Preparing drawing package…</p>
+    <section class="cut-section" aria-labelledby="drywall-heading"><h3 id="drywall-heading">Drywall · canonical design</h3><p class="hint">TBD dimensions await field layout. Cardboard tape margins do not enlarge these drywall cuts.</p><div id="drywall-cuts" class="table-scroll"></div></section>
+    <section class="cut-section" aria-labelledby="cardboard-heading"><h3 id="cardboard-heading">Cardboard mock-up · provisional</h3><p class="hint">Repair panels add 1″ at existing-wall edges for taping: left/right on both, bottom on the lower panel and top on the upper. Access-facing edges stay unchanged. Mark the actual drywall outline inside each enlarged template. Cover overlap is already included in the cover size.</p><div id="cardboard-cuts" class="table-scroll"></div></section>
+    <details class="cut-section"><summary>Later side infill</summary><p class="hint">Separate later pieces; reuse suitable offcuts if available.</p><div id="later-cuts" class="table-scroll"></div></details>
+    <section class="cut-section" aria-labelledby="bom-heading"><h3 id="bom-heading">Bill of materials</h3><p class="hint">TBD means unknown. To buy uses required quantity, consumed material, available stock and outstanding orders; missing inputs stay unknown. Net areas exclude waste and sheet nesting.</p><h4>Initial repair</h4><div id="bom-now" class="table-scroll"></div><details><summary>Later materials</summary><div id="bom-later" class="table-scroll"></div></details></section>
+    <details class="candidate-estimate"><summary>Unsaved candidate estimate</summary>
+      <section class="control-section takeoff-section">
+        <span class="eyebrow">MODEL STUDY</span><h2>Unsaved candidate estimate</h2>
+        <dl class="takeoff"><div><dt>Initial cut pieces</dt><dd>2 repair + 1 cover</dd></div><div><dt>Initial access opening</dt><dd id="initial-opening">TBD</dd></div><div><dt>Gross repair · one layer</dt><dd id="gross-area">—</dd></div><div><dt>Initial repair boards · net</dt><dd id="fixed-area">TBD</dd></div><div><dt>Full-width cover · net</dt><dd id="cover-area">TBD</dd></div><div><dt>Initial blanks · total</dt><dd id="blank-area">TBD</dd></div><div><dt>Later side infill · net</dt><dd id="infill-area">TBD</dd></div><div><dt>Top + left edge runs</dt><dd id="backing-run">—</dd></div></dl>
+        <p id="panel-blanks" class="hint">Enable a candidate to explore the two repair-board blanks and third cover.</p>
+        <p class="hint">Three cut pieces do not mean three purchased sheets. Initial blanks exclude later side infill, kerf and cutting waste. Edge runs are reference lengths; support details, stock cuts and purchases remain to confirm.</p>
+      </section>
+    </details>
+  </section>
+  <footer class="page-footer"><span>Dry cavity · no leaks reported · existing handle reversed · stud retained</span><a href="./data/preliminary.md" target="_blank" rel="noopener">Source takeoff ↗</a></footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
