@@ -12,7 +12,7 @@ import pytest
 from ifcopenshell.util.unit import convert_file_length_units
 
 from enclosure.audit import alignment, compare, extract
-from enclosure.drawings import generate
+from enclosure.drawings import Sheet, generate
 from enclosure.fixtures import INCH, make_model, revise
 
 
@@ -184,6 +184,33 @@ def test_ambiguous_material_prevents_package_generation(model):
     )
     with pytest.raises(ValueError, match="Resolve unsupported"):
         generate(s)
+
+
+def test_sheet_custom_page_annotations_and_colors_preserve_enclosure_defaults():
+    default = Sheet("Default", "S-TEST", "A", "a" * 64)
+    assert default.doc.units == ezdxf.units.IN
+    assert default.doc.dimstyles.get("ENCLOSURE").dxf.dimtxt == 2
+    default_svg = ET.fromstring(default.export()["svg"])
+    assert default_svg.attrib["viewBox"] == "0 0 260 190"
+    assert "ENCLOSURE SUPPORTS" in "".join(default_svg.itertext())
+
+    custom = Sheet(
+        "Cardboard", "C-01", "1", "b" * 64, width=40, height=35,
+        subtitle="GARAGE CUT STUDY", annotation_scale=0.25,
+        colors={"S-TEXT": "#243b33", "S-DIMS": "#4c6560", "S-BORDER": "#a5b1a8"},
+    )
+    custom.dimension((8, 8), (19, 8), (8, 5.5))
+    assert custom.doc.dimstyles.get("ENCLOSURE").dxf.dimtxt == 0.5
+    assert custom.doc.dimstyles.get("ENCLOSURE").dxf.dimasz == 0.2
+    assert custom.doc.layers.get("S-TEXT").rgb == (36, 59, 51)
+    assert not custom.doc.audit().has_errors
+    custom_svg = ET.fromstring(custom.export()["svg"])
+    assert custom_svg.attrib["viewBox"] == "0 0 40 35"
+    assert "GARAGE CUT STUDY" in "".join(custom_svg.itertext())
+    assert "ENCLOSURE SUPPORTS" not in "".join(custom_svg.itertext())
+    measured_text = [node for node in custom_svg.iter() if node.text == "11"]
+    assert len(measured_text) == 1
+    assert measured_text[0].attrib["font-size"] == "0.5"
 
 
 def test_dxf_svg_schedule_and_artifact_hashes_agree(model):

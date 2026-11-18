@@ -39,17 +39,26 @@ def fmt(value):
 
 
 class Sheet:
-    def __init__(self, title, sheet_id, revision, source):
+    def __init__(self, title, sheet_id, revision, source, *, width=WIDTH, height=HEIGHT,
+                 subtitle="ENCLOSURE SUPPORTS / ILLUSTRATIVE DETAILING EXAMPLE",
+                 annotation_scale=1, colors=None):
+        self.width, self.height = width, height
+        self.colors = COLORS if colors is None else colors
+        s = annotation_scale
+        self.annotation_scale = s
         self.doc = ezdxf.new("R2010")
         self.doc.units = ezdxf.units.IN
         self.doc.header["$MEASUREMENT"] = 0
-        for index, layer in enumerate(COLORS, 1):
-            self.doc.layers.add(layer, color=index + 1)
+        for index, layer in enumerate(self.colors, 1):
+            definition = self.doc.layers.add(layer, color=index + 1)
+            if colors is not None:
+                value = self.colors[layer].lstrip("#")
+                definition.rgb = tuple(int(value[i:i + 2], 16) for i in (0, 2, 4))
         self.doc.dimstyles.new(
             "ENCLOSURE",
             dxfattribs={
-                "dimtxt": 2.0,
-                "dimasz": 0.8,
+                "dimtxt": 2.0 * s,
+                "dimasz": 0.8 * s,
                 "dimtad": 1,
                 "dimdec": 3,
                 "dimzin": 8,
@@ -57,27 +66,27 @@ class Sheet:
         )
         self.space = self.doc.modelspace()
         self.svg = [
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" '
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
             f'width="1560" height="1140" role="img" aria-label="{escape(title)}">',
             '<rect width="100%" height="100%" fill="#fffef9"/>',
         ]
-        self.rect(2, 2, WIDTH - 4, HEIGHT - 4, "S-BORDER")
-        self.text(8, HEIGHT - 11, title, 4)
-        self.text(8, HEIGHT - 17, "ENCLOSURE SUPPORTS / ILLUSTRATIVE DETAILING EXAMPLE", 2)
-        self.line(2, 15, WIDTH - 2, 15, "S-BORDER")
+        self.rect(2 * s, 2 * s, width - 4 * s, height - 4 * s, "S-BORDER")
+        self.text(8 * s, height - 11 * s, title, 4 * s)
+        self.text(8 * s, height - 17 * s, subtitle, 2 * s)
+        self.line(2 * s, 15 * s, width - 2 * s, 15 * s, "S-BORDER")
         self.text(
-            8,
-            10,
+            8 * s,
+            10 * s,
             f"{sheet_id}  |  ISSUE {revision}  |  REVIEW DRAFT  |  ALL DIMENSIONS IN INCHES",
-            2,
+            2 * s,
         )
-        self.text(8, 5, f"SOURCE SHA-256 {source[:24]}  |  FULL HASH IN ISSUE MANIFEST", 1.7)
+        self.text(8 * s, 5 * s, f"SOURCE SHA-256 {source[:24]}  |  FULL HASH IN ISSUE MANIFEST", 1.7 * s)
 
     def line(self, x1, y1, x2, y2, layer="S-DIMS"):
         self.space.add_line((x1, y1), (x2, y2), dxfattribs={"layer": layer})
         self.svg.append(
-            f'<line x1="{x1}" y1="{HEIGHT - y1}" x2="{x2}" y2="{HEIGHT - y2}" '
-            f'stroke="{COLORS[layer]}" stroke-width="0.2"/>'
+            f'<line x1="{x1}" y1="{self.height - y1}" x2="{x2}" y2="{self.height - y2}" '
+            f'stroke="{self.colors[layer]}" stroke-width="0.2"/>'
         )
 
     def rect(self, x, y, width, height, layer):
@@ -87,25 +96,26 @@ class Sheet:
             dxfattribs={"layer": layer},
         )
         self.svg.append(
-            f'<rect x="{x}" y="{HEIGHT - y - height}" width="{width}" height="{height}" '
-            f'fill="none" stroke="{COLORS[layer]}" stroke-width="0.3"/>'
+            f'<rect x="{x}" y="{self.height - y - height}" width="{width}" height="{height}" '
+            f'fill="none" stroke="{self.colors[layer]}" stroke-width="0.3"/>'
         )
 
     def circle(self, x, y, radius, layer):
         self.space.add_circle((x, y), radius, dxfattribs={"layer": layer})
         self.svg.append(
-            f'<circle cx="{x}" cy="{HEIGHT - y}" r="{radius}" fill="none" '
-            f'stroke="{COLORS[layer]}" stroke-width="0.3"/>'
+            f'<circle cx="{x}" cy="{self.height - y}" r="{radius}" fill="none" '
+            f'stroke="{self.colors[layer]}" stroke-width="0.3"/>'
         )
 
     def text(self, x, y, value, size=2.2):
         self.space.add_text(value, dxfattribs={"height": size, "layer": "S-TEXT", "insert": (x, y)})
         self.svg.append(
-            f'<text x="{x}" y="{HEIGHT - y}" fill="{COLORS["S-TEXT"]}" '
+            f'<text x="{x}" y="{self.height - y}" fill="{self.colors["S-TEXT"]}" '
             f'font-family="sans-serif" font-size="{size}">{escape(value)}</text>'
         )
 
     def dimension(self, p1, p2, base, vertical=False):
+        s = self.annotation_scale
         self.space.add_linear_dim(
             base=base,
             p1=p1,
@@ -117,25 +127,25 @@ class Sheet:
         # SVG projection of the same measured dimension, without duplicating DXF entities.
         if vertical:
             a, b = (base[0], p1[1]), (base[0], p2[1])
-            tx, ty = base[0] + 1, (p1[1] + p2[1]) / 2
+            tx, ty = base[0] + s, (p1[1] + p2[1]) / 2
             value = abs(p2[1] - p1[1])
         else:
             a, b = (p1[0], base[1]), (p2[0], base[1])
-            tx, ty = (p1[0] + p2[0]) / 2, base[1] + 1
+            tx, ty = (p1[0] + p2[0]) / 2, base[1] + s
             value = abs(p2[0] - p1[0])
         for u, v in ((p1, a), (p2, b), (a, b)):
             self.svg.append(
-                f'<path d="M{u[0]} {HEIGHT - u[1]} L{v[0]} {HEIGHT - v[1]}" '
+                f'<path d="M{u[0]} {self.height - u[1]} L{v[0]} {self.height - v[1]}" '
                 'fill="none" stroke="#4c6560" stroke-width="0.15"/>'
             )
         for x, y in (a, b):
             self.svg.append(
-                f'<path d="M{x - 0.7} {HEIGHT - y + 0.7} l1.4 -1.4" '
+                f'<path d="M{x - 0.7 * s} {self.height - y + 0.7 * s} l{1.4 * s} {-1.4 * s}" '
                 'stroke="#4c6560" stroke-width="0.2"/>'
             )
         self.svg.append(
-            f'<text x="{tx}" y="{HEIGHT - ty}" font-family="sans-serif" '
-            f'font-size="2" fill="#4c6560">{fmt(value)}</text>'
+            f'<text x="{tx}" y="{self.height - ty}" font-family="sans-serif" '
+            f'font-size="{2 * s}" fill="#4c6560">{fmt(value)}</text>'
         )
 
     def export(self):
