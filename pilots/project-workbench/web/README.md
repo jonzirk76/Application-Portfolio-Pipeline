@@ -1,5 +1,12 @@
 # Garage repair in Three.js
 
+November 21 revision 42: **12½″ × 38″ coverage**, two rectangular boards and an
+**8″-high full-width band**. Lower/upper blanks are **12½″ × 16¼″ / 12½″ × 13¾″**.
+Side pieces are omitted now. Temporary cover attaches to the shared left backer
+and right stud, ending at the block wall; overlap and fasteners remain to select.
+Permanent access, additional side backing and small infill pieces are later work.
+See the [repair plan](../projects/garage-wall/repair-plan.md).
+
 A local interactive spatial study of the field project. Uses Three.js 0.187.0
 directly, with OrbitControls and Vite; no IFC conversion, backend, account,
 external model service or runtime CDN is required.
@@ -42,23 +49,22 @@ No deployment or external publication is part of this pilot.
 
 The **Cut lists & BOM** tab reads the saved report's `cut_lists` and `bom`.
 It shows partial canonical drywall dimensions, proposed cardboard blanks and
-their nominal drywall outlines, later side infill, initial/later materials,
+their nominal drywall outlines, opening marks/cut sequence, initial/later materials,
 CSV downloads, printing and a drawing ZIP download. Model candidates update
 only the separately labeled unsaved estimate. Switching tabs preserves the
 model state; keyboard arrows/Home/End navigate tabs. Wide tables scroll within
 the page on mobile.
 
-The current field opening height/elevation and cover overlap remain unset.
-Drywall cut sizes therefore remain TBD where those inputs are needed. The
-saved `mockup_study` supplies the accepted provisional 8 in high opening at
-14 in above the bottom and 1 in cover overlap for the cardboard study. Known
-canonical measurements take precedence as the project develops.
+Canonical drywall has two rectangular repair blanks, **12½″ × 16¼″** and
+**12½″ × 13¾″**, totaling **2.6042 ft²**. Their shop-cut band-facing edges leave an
+8″ height open. Clear width to the right stud is 11″; blanks include its 1½″ landing.
+No side pieces, notches or internal cutout. Actual cover overlap/cut size remains
+unknown and has no drywall drawing. Future side sizes await permanent access design.
 
-Cardboard-only tape margins add 1 in on both sides and the outer top/bottom
-edge of each repair panel, leaving the access-facing edge unchanged. The
-provisional blanks are **11 × 15 in lower**, **11 × 14 in upper**, and
-**11 × 10 in cover**. Nominal drywall outlines stay 9 × 14 and 9 × 13 in.
-No extra tape allowance is added to the cover or actual drywall cut list.
+Cardboard adds 1″ left and the exterior bottom/top only, zero right and at the
+band edges. Blanks are **13½″ × 17¼″ / 13½″ × 14¾″**. The provisional cover example
+is **13½″ × 10″**, using 1″ left/top/bottom overlap and ending flush at the right repair
+edge. It receives no tape margin. This example does not select a drywall cover cut.
 
 `prepare:data` also invokes `workbench package-cuts` with the enclosure pilot's
 existing `.venv/bin/python`. Override the runtime with
@@ -70,9 +76,11 @@ generation errors fail the build and remove any previous archive.
 
 Packages reuse `fluidstack-change-auditor/enclosure/drawings.py:Sheet` and include
 inch DXFs at 1:1 model-space size, SVG review sheets, cut-list/BOM CSVs, the
-source project, cut-list JSON and a SHA-256 manifest. The two repair-template
-drawings have `W-CUT` outer contours and `W-DRYWALL-MARK` inner outlines. Unknown
-drywall parts are omitted from drawings and explicitly listed in the manifest.
+source project, cut-list JSON and a SHA-256 manifest. Two drywall and three
+cardboard drawings have simple W-CUT exterior contours; cardboard repair sheets
+also mark the nominal board outline in W-DRYWALL-MARK. Actual cover and future
+side pieces are unresolved and listed as omitted. No access-cut/guide or rib
+contours are emitted for the current design.
 SVG page scaling is for review, not a full-size paper template. No sheet nesting,
 kerf/waste allowance, purchase count or external CAD round trip is claimed.
 
@@ -82,39 +90,41 @@ build includes the package; serving it requires no Python backend.
 
 ## What to explore
 
-- Orbit, zoom and pan; select front, side or perspective views.
-- Move the handle from open/down (6 o'clock) clockwise to closed/left (9 o'clock).
-- Show its 3.5 in radial travel independently of hand/tool clearance.
-- Enable a candidate opening; edit width, height, offsets and cover overlap.
-- Show rectangular upper/lower repair boards; hide them to inspect the cavity.
-- Show the full-width temporary cover and study outward removal with the pull slider.
-- Preview later side infill independently; its width/offset do not affect initial boards or cover.
-- Compare initial board/cover blanks and separate later infill area.
-- Toggle context, edit assumed stem X/handle Z, and adjust assumed fitting radius.
+The two-rectangle candidate appears by default. Change the band height/bottom
+position or study provisional cover overlap/removal. The cover reaches the right
+repair boundary and shares the left backer; it is not a handling brace. Its example
+is visible with **Show provisional cover (overlap study)**. Keep the panel screws
+exposed; final cover cuts and fastener positions require a field trial.
 
-The default view is the existing hole, approximated as a rectangle aligned to
-the right stud. Initial browser defaults are an 8 in high full-width opening,
-14 in above the bottom, with 1 in cover overlap. Later infill defaults leave a
-7 in opening at x=1 in. These are **illustrative settings**, not field cuts.
-Turning candidate mode off returns quantities to TBD. All settings are local
-and never write back to canonical JSON.
+The registered pivot remains x=8,y=22 when switching strategies. Current width is
+the full band; future narrowed-opening/side-infill controls, internal-cutout stage
+and old rib controls are hidden. Side-infill area remains TBD. All candidate
+changes stay in the browser; cut lists remain the saved design.
 
-The owner-selected initial stage has two **plain rectangular** detachable
-repair boards above/below the access band, without side returns or notches.
-A third temporary full-width cover attaches to the existing right stud and the
-same left backer used by the repair boards. Side infill follows later,
-potentially from suitable scraps; no offcut stock or recovery yield is assumed.
-Exposed screw heads are illustrative symbols, not selected locations, spacing,
-counts, lengths or a verified support detail. Finishing and permanent access
-are deferred.
+## Header and pipe reference
 
-For the illustrative 8 in high opening, initial blanks are 9 × 14 in and
-9 × 13 in; the cover with 1 in overlap is 11 × 10 in. Initial blanks total
-353/144 = 2.4514 ft² before kerf/cutting waste. The illustrative later 7 in
-opening needs two 1 × 8 in side pieces, totaling 16/144 = 0.1111 ft².
-Three initial pieces do not mean three purchased sheets. The initial access
-band stays full width until later infill is previewed. The radial screen uses
-the full initial opening, or the narrowed opening when later infill is shown.
+The cavity study now uses an elbow from the vertical riser into a left-running
+horizontal pipe. Its top tangent reuses the earlier approximate 1″ full-opening
+top gap, provisionally applied to the current panel top. The pipe profile, depth,
+bend radius and continuation inside the left wall remain schematic.
+
+The left backer stops below the pipe crossing. A separate header above it overlaps
+the panel top and extends behind existing drywall; it ends at the right-stud side.
+The header supports the top-left corner, while the right stud supports the
+right corner. Stock sections/gaps and fastener positions are proposed study values,
+not verified construction details. Hide repair boards to inspect this arrangement.
+See the [backing study](../projects/garage-wall/repair-plan.md#upper-pipe-and-backing-study).
+
+Use **Show notes in 3D view** to hide/show all scene labels. The setting survives
+model rebuilds and tab switches during the session, without changing the canonical
+project or hiding the actual model.
+
+## Deferred reinforcement and side backing
+
+The previous offset panel-rib study is superseded for the rectangular repair;
+its controls and drawing rows are absent. Historical L and single-panel records
+remain supported. Later permanent access may trim top/bottom and add left/right
+backing plus small side pieces; those supports and dimensions are still to design.
 
 ## Geometry and evidence
 
@@ -133,16 +143,16 @@ The model includes the following visible working assumptions:
 
 | Feature | Treatment |
 | --- | --- |
-| Stem-pivot X | Initially x=6 in, equating pipe-center offset to stem position; adjustable and unconfirmed |
+| Stem-pivot X | x=8 in from confirmed 3 in valve-to-stud side offset and 1½ in landing; provisional panel datum, editable for study |
 | Handle Z | Initially the reported stud/valve plane; adjustable reference, not surveyed handle depth |
 | Valve/copper profiles | Schematic diameters, body size and pipe depth/routing; 1/2 in nominal valve marking is not an OD survey |
-| Stud/footer | Reported support locations; 1.5 × 3.5 in stud section and 1.5 in footer height are illustrative |
+| Stud/footer | Confirmed 1½ in panel landing places stud side at x=11; landing is owner-reported. Reported support locations; 1.5 × 3.5 in stud section and 1.5 in footer height are illustrative |
 | Proposed top/left backing | Illustrative 0.75 × 2.5 in section; lengths/attachment and cutting detail unselected |
-| Sink | Reported 2.25 in gap from current hole; 10 × 25 × 9 in context proxy |
-| Right pipe | Assumed X=8 in, radius 1.55 in, 2 in coupling radius at valve height; nearest tangent constrained to reported z; fitting radius editable |
+| Sink | Reported 2.25 in gap from the old pre-cutback hole; 10 × 25 × 9 in context proxy |
+| Right pipe | Assumed X=10 in, radius 1.55 in, 2 in coupling radius at valve height; nearest tangent constrained to reported z; fitting radius editable |
 | Corner masonry | Perpendicular context proxy; thickness and extents are not surveyed |
-| Cover | Full-width candidate reaching shared left backer and existing right stud; overlap and removal path remain provisional |
-| Initial repair boards | Full-width rectangles above/below opening; later side infill is independent |
+| Cover | Optional browser example only; canonical material, overlap and attachments remain TBD |
+| Repair boards | Two simple rectangles; no side infill or internal cutout now; cover/support fit still requires trial |
 | Exposed screw heads | Illustrative symbols on each board/cover; no fastening plan or BOM quantity inferred |
 
 The screen can say that the idealized radial lever stays within or crosses a
@@ -155,18 +165,13 @@ resolution evidence are retained.
 
 ## Validation
 
-Domain tests cover datum conversions, clockwise endpoints, the nearest-tangent
-pipe registration with radius changes, initial board/cover versus later infill
-areas, independence from future opening width, rectangular board footprints,
-invalid candidates and radial checks for each displayed stage. Inputs are
-synthetic and independent of the live field record.
+Twelve synthetic JS cases cover motion/depth datums, historical strategies,
+registered pivot preservation, current rectangle/band quantities, absent side pieces
+and a cover stopping at the right boundary. Playwright checks WebGL rendering,
+valve motion, board/cover visibility and removal, notes toggle, mobile layout,
+canonical/candidate isolation, five-drawing download hashes and stale rejection.
 
-Playwright checks real WebGL rendering, handle/camera controls, board hide,
-later-infill preview, initial versus later quantities, cover removal, radius
-adjustment preserving the measured gap, mobile layout, no page errors and
-unchanged canonical JSON. Generated screenshots/traces are ignored. The executed
-validation record lives in [`../docs/validation.md`](../docs/validation.md).
-It also checks saved-cut/candidate isolation, cardboard edge allowances, BOM
-relocation, tab keyboard navigation, the downloaded ZIP's hash, stale-package
-rejection and mobile cut-list layout. Core tests audit DXF units/contours/mark
-offsets/dimensions, SVG parsing, package/member hashes and deterministic archives.
+Core checks verify geometry, deferred unknown dimensions, actual/cardboard cover
+sizes, simple audited DXF contours, deterministic packages and historical IFC
+profiles/voids. Physical hand fit, support details, materials and installation
+remain outstanding. See [executed validation](../docs/validation.md).

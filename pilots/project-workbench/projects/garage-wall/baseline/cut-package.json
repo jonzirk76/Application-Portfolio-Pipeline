@@ -1,15 +1,50 @@
 {
   "project_id": "garage-wall-repair",
-  "revision": 28,
-  "source_sha256": "4cc880da0d5d4169a16919f5e90d3167fe6c7a54f74fc3b5fd9009e49b400df5",
+  "revision": 42,
+  "source_sha256": "965bf05cdf84021d67b5a0d8a4fcc76ce9b966cb590393bc9ea523fa8f6ba4d8",
   "units": "in",
   "status": "proposed",
   "drawings": [
     {
+      "stage": "drywall",
+      "id": "repair-bottom",
+      "width": 12.5,
+      "height": 16.25,
+      "shape": "rectangle",
+      "outline": null,
+      "opening": null,
+      "cut_guide": null,
+      "cut_sequence": null,
+      "files": {
+        "dxf": "drawings/drywall-repair-bottom.dxf",
+        "svg": "drawings/drywall-repair-bottom.svg"
+      }
+    },
+    {
+      "stage": "drywall",
+      "id": "repair-top",
+      "width": 12.5,
+      "height": 13.75,
+      "shape": "rectangle",
+      "outline": null,
+      "opening": null,
+      "cut_guide": null,
+      "cut_sequence": null,
+      "files": {
+        "dxf": "drawings/drywall-repair-top.dxf",
+        "svg": "drawings/drywall-repair-top.svg"
+      }
+    },
+    {
       "stage": "cardboard",
       "id": "repair-bottom",
-      "width": 11,
-      "height": 15,
+      "width": 13.5,
+      "height": 17.25,
+      "shape": "rectangle",
+      "outline": null,
+      "opening": null,
+      "cut_guide": null,
+      "cut_sequence": null,
       "files": {
         "dxf": "drawings/cardboard-repair-bottom.dxf",
         "svg": "drawings/cardboard-repair-bottom.svg"
@@ -18,8 +53,13 @@
     {
       "stage": "cardboard",
       "id": "repair-top",
-      "width": 11,
-      "height": 14,
+      "width": 13.5,
+      "height": 14.75,
+      "shape": "rectangle",
+      "outline": null,
+      "opening": null,
+      "cut_guide": null,
+      "cut_sequence": null,
       "files": {
         "dxf": "drawings/cardboard-repair-top.dxf",
         "svg": "drawings/cardboard-repair-top.svg"
@@ -28,8 +68,13 @@
     {
       "stage": "cardboard",
       "id": "temporary-cover",
-      "width": 11,
+      "width": 13.5,
       "height": 10,
+      "shape": "rectangle",
+      "outline": null,
+      "opening": null,
+      "cut_guide": null,
+      "cut_sequence": null,
       "files": {
         "dxf": "drawings/cardboard-temporary-cover.dxf",
         "svg": "drawings/cardboard-temporary-cover.svg"
@@ -39,27 +84,9 @@
   "omitted": [
     {
       "stage": "drywall",
-      "id": "repair-bottom",
-      "status": "unknown",
-      "missing": [
-        "opening_y"
-      ]
-    },
-    {
-      "stage": "drywall",
-      "id": "repair-top",
-      "status": "unknown",
-      "missing": [
-        "opening_y",
-        "opening_height"
-      ]
-    },
-    {
-      "stage": "drywall",
       "id": "temporary-cover",
       "status": "unknown",
       "missing": [
-        "opening_height",
         "cover_overlap"
       ]
     },
@@ -67,29 +94,39 @@
       "stage": "later",
       "id": "infill-left",
       "status": "unknown",
-      "missing": []
+      "missing": [
+        "permanent_access_design"
+      ]
     },
     {
       "stage": "later",
       "id": "infill-right",
       "status": "unknown",
-      "missing": []
+      "missing": [
+        "permanent_access_design"
+      ]
     }
   ],
   "renderer": "fluidstack-change-auditor/enclosure/drawings.py:Sheet",
   "artifacts": {
-    "README.md": "b9f007d2eb38d2cb47014b636ccb923165bdb6db2435b4aec7fecce1a43859ed",
-    "bom.csv": "f47795a87147d65b2a271dd42dcb841e20f13796ed6550dd2713c03c3a619a61",
-    "cut-list.csv": "f5d62303bf2ec060142cd32907192edd460373a73c32e0d6b223bbecd9e7a2ea",
-    "cut-lists.json": "cac2eb15e0e8eb9865b71f5499020a0332d67a98d2b87c3606ef7fce344a1746",
-    "drawings/cardboard-repair-bottom.dxf": "aa1e272259f2f38e12783918540cdb6141a6e08615f718167817ab33d68ed8cd",
-    "drawings/cardboard-repair-bottom.svg": "85e2b4b1a9d148e6f43abdf92ee8656e146e42ae96baac5834cf5872ff375e35",
-    "drawings/cardboard-repair-top.dxf": "12b8079ee530a792b0eedb92382136e8272acf393667f2b59cb584287e8fe3b4",
-    "drawings/cardboard-repair-top.svg": "448dd76cca482fe76e62e105d6c3e36093442f321e2b27482d506115e002c5e1",
-    "drawings/cardboard-temporary-cover.dxf": "f9a8e58ffca6502d02cab3b86e64792589a902ae71962c583c6255009c50d15d",
-    "drawings/cardboard-temporary-cover.svg": "f556ff2175d40b2f8abd04c07fc194225f4db85c57b941bfa43a0b1dbdef2bc9",
-    "project.json": "f769ea029929353ff35937fe7a96bc97dbd7abc2daa4e86630b7aa29fb8c8871"
+    "README.md": "d664926b4df3f55a88c2187e365499f4dd23627ebe5363af112c1a92e1d450be",
+    "bom.csv": "70ef5df6c88f85bdbcb3cd04ee4f6a727b0c9167512c529ef06934bcd7eaf3c8",
+    "cut-list.csv": "f31f6bdc5e9bd7eacefa99f7bcc60e8acf6223c6cf295e5f5e36096c8c5d2733",
+    "cut-lists.json": "85cbc2d6f698b7389705d6977a0e574f5e04e8af8ae6db8bbbb291d4a433e47d",
+    "drawings/cardboard-repair-bottom.dxf": "4b48172ecf4160cba46a9ba0485d30db25a2c4c4a433debd9a4210b95a706ecf",
+    "drawings/cardboard-repair-bottom.svg": "9e4e61c07087446e97439682d15e7955ba32dc2ed0d008f97c13f48e5b5830f1",
+    "drawings/cardboard-repair-top.dxf": "3894ab5e75b161cb4ab1a06f7a4ad34d2c7fbf72477ed6e615627c75b32bbe24",
+    "drawings/cardboard-repair-top.svg": "41500478a777f4d030869bb15c6e42f4bb11dc4793656bddf0494c02eba6a391",
+    "drawings/cardboard-temporary-cover.dxf": "4ff3bbc22d94790432324ff1d1e0220d98d45429a75a30f2002e9c05461b390b",
+    "drawings/cardboard-temporary-cover.svg": "8a469dbb449205cbbdca9828d8f31422bc2ea7ef3320b067b650537f5416602f",
+    "drawings/drywall-repair-bottom.dxf": "0158a43538f886d752013b983495d32ae2c128b4b84c6e8a0c1577f7cc183a67",
+    "drawings/drywall-repair-bottom.svg": "61d2039db76126bf13ce146bab0c6002e6dd633fa477d5d490ebbc13f86c3726",
+    "drawings/drywall-repair-top.dxf": "3bd7c122fa077408c22d1fc8fa44e293dc449a640e29e798c98167dfb5f7901b",
+    "drawings/drywall-repair-top.svg": "b6eaab119270bde3d6fd2edb33afdfa522070258c4ae2241e1ed14d6a51429e9",
+    "inventory.csv": "596e8cfe63296b00a21888ced9782d99fde208ab25a9459fb14476f4743f32fc",
+    "inventory.md": "dc3eb74de9ecc484421741010800ad7ee0b7247d760b9747b9a6d911e2b766b8",
+    "project.json": "fdad2380f9f605c7c6b27b8a7c595c146d3bce5fccaf007518eb3df34756f2b2"
   },
-  "archive_sha256": "b7fd7091a9e789450cce83210c4d4bc5bdf68032c030e0daa7576ba6b4e80e45",
+  "archive_sha256": "473bf0594702d6b81817e6e5f9d258e98231fcea405bf0c467f64150c6496a6c",
   "file": "cut-package.zip"
 }

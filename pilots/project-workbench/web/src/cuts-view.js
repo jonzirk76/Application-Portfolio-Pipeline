@@ -28,6 +28,16 @@ function cutsTable(id, rows, material) {
     const name = element('td', row.title);
     const size = element('td', dimensions(row.width, row.height), 'cut-size');
     const notes = element('td');
+    if (row.shape === 'L') {
+      notes.append(element('div', 'L-shaped panel · dimensions are rectangular blank bounds'));
+      if (row.notch) notes.append(element('div', `Drywall notch: ${dimensions(row.notch.width, row.notch.height)} · ${row.notch.corner.replaceAll('_', ' ')}`));
+    }
+    if (row.opening) {
+      notes.append(element('div', `Finished opening: ${dimensions(row.opening.width, row.opening.height)} · ${row.opening.action === 'cut_template' ? 'cut cardboard' : 'mark only before attachment'}`));
+      notes.append(element('div', `Left ${length(row.opening.x-(row.margins?.left ?? 0))} / bottom ${length(row.opening.y-(row.margins?.bottom ?? 0))} from drywall edges`));
+      if (row.cut_guide) notes.append(element('div', `Cut after attachment: ${dimensions(row.cut_guide.width, row.cut_guide.height)} · rasp ${length(row.cut_guide.allowance_per_edge)} per edge`));
+    }
+    if (row.notes) notes.append(element('small', row.notes));
     if (material === 'cardboard') {
       notes.append(element('div', `Drywall outline: ${dimensions(row.nominal_width, row.nominal_height)}`));
       if (row.id !== 'temporary-cover') {
@@ -51,6 +61,7 @@ function bomTable(id, rows) {
     const detail = element('details');
     detail.append(element('summary', 'Specification & notes'), element('p', row.specification || 'Specification TBD'), element('p', row.notes || ''));
     title.append(detail);
+    if (row.inventory_review) title.append(element('p', row.inventory_review));
     tr.append(title, ...[row.unit, row.required, row.on_hand, row.ordered, row.consumed, row.to_buy].map((value, i) => element('td', i === 0 ? value : quantity(value))));
     return tr;
   });
@@ -81,9 +92,19 @@ export function setupCutView(report) {
   const cuts = report.cut_lists;
   if (!cuts) throw new Error('Saved cut lists are missing. Refresh the project report.');
   $('cut-source').textContent = `Canonical revision ${cuts.revision} · ${cuts.source_sha256.slice(0, 10)} · dimensions in inches`;
+  if (report.project.site_conditions?.some(c => c.id === 'post-cutback-survey' && c.status !== 'superseded')) {
+    $('cut-source').textContent += ' · New opening measurements await rasping; retained sizes are earlier planning dimensions.';
+  }
+  if (report.project.repair_strategy?.layout && ['two_l_panels', 'single_panel'].includes(report.project.repair_strategy.layout)) {
+    const m = report.project.measurements;
+    $('cut-source').textContent += ` · ${dimensions(m.patch_width.value, m.patch_height.value)} coverage / ${dimensions(m.opening_width.value, m.opening_height.value)} access target. Placement requires a field trial; final cover TBD.`;
+  }
+  if (report.project.repair_strategy?.defer_side_infill_dimensions) $('cut-source').textContent += ' · Two rectangular boards around an 8-inch-high full-width band. Side infill waits for permanent access design; actual cover overlap TBD.';
   cutsTable('drywall-cuts', cuts.drywall, 'drywall');
   cutsTable('cardboard-cuts', cuts.cardboard, 'cardboard');
   cutsTable('later-cuts', cuts.later, 'later');
+  cutsTable('stiffener-cuts', cuts.stiffeners ?? [], 'stiffeners');
+  $('stiffener-section').hidden = !(cuts.stiffeners?.length);
   bomTable('bom-now', report.bom.filter(row => row.phase === 'now'));
   bomTable('bom-later', report.bom.filter(row => row.phase === 'later'));
   fetch('./data/cut-package.json', { cache: 'no-store' }).then(response => {
@@ -97,6 +118,7 @@ export function setupCutView(report) {
     $('package-download').hidden = false;
     const cardboard = metadata.drawings.filter(row => row.stage === 'cardboard').length;
     const drywall = metadata.drawings.filter(row => row.stage === 'drywall').length;
-    $('package-status').textContent = `Package r${metadata.revision}: ${cardboard} cardboard and ${drywall} initial drywall drawings, DXF + SVG, cut list, BOM, source and hash manifest. Unresolved parts are listed in the package manifest.`;
+    const stiffeners = metadata.drawings.filter(row => row.stage === 'stiffeners').length;
+    $('package-status').textContent = `Package r${metadata.revision}: ${cardboard} cardboard, ${drywall} drywall${stiffeners ? ` and ${stiffeners} provisional stiffener` : ''} drawings, DXF + SVG, cut list, BOM, source and hash manifest. Unresolved parts are listed in the package manifest.`;
   }).catch(error => { $('package-status').textContent = error.message; });
 }

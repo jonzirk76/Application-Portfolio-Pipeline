@@ -8,27 +8,33 @@ This is a non-emergency project. These are provisional scopes, not deadlines. In
 
 Proposed work: 120 min. Recorded on this date: not evaluated for an undated proposal. Unallocated budget: 0 min.
 
-## 1. Mock up rectangular upper/lower boards and full-width cover — 60 min
+## 1. Trial rectangular panels, full-width band and provisional cover supports — 60 min
 
-Plan `mock-up-two-board-layout` · original estimate 60 min.
+Plan `confirm-widened-boundary` · original estimate 60 min.
 
-Scope: Follow mock-up-study.md for one provisional hour: prepare rectangular upper/lower cardboard templates, trial the full-width opening and separate cover at intended face positions, allow for 5/8 inch cover thickness, check hand/driver approach and cover removal, and mark actual right-stud/shared-left-backer attachment regions. Start with browser examples only: 9x14 lower board, 9x13 upper board and 11x10 cover around a 9x8 opening, bottom 14 in above proposed repair bottom. Adjust and record the candidate; no final drywall cutting or installation in this session. Include setup, notes and cleanup; stop with partial results if needed. Cut cardboard templates with 1 inch tape margins on existing-wall edges only: provisional lower 11x15, upper 11x14, cover 11x10. Mark nominal drywall outlines 9x14 and 9x13 inside; do not narrow the opening with tape allowance. Review the canonical cut-list tab; unsaved viewer settings do not change its lists.
+Scope: Within one provisional hour: retain the 16.25-inch bottom offset unless fit calls for change; trial two rectangular templates around an 8-inch-high full-width band. Check full valve operation, shared left backer/right stud cover landings, overlap, driver reach and upper pipe/header clearance. Mark straight shop-cut band-facing edges. No side pieces, internal cutout or handling brace. Record partial findings and cover dimensions before cutting actual cover.
 
-Deliverable: Dated candidate sketch/photo with opening height/elevation, two rectangular board sizes, cover size/overlaps, support/driver approach findings, normal valve/replacement trial results and actual minutes. Record remaining issues rather than inferring success.
+Deliverable: Panel/band fit findings and measured or explicitly provisional cover landings/overlap; final side backing and infill remain deferred.
 
-## 2. Inventory usable materials and outstanding orders — 60 min
+## 2. Finish stock audit and confirm vacuum consumables — 60 min
 
 Plan `inventory-stock` · original estimate 60 min.
 
-Scope: Inventory usable 5/8 inch board/offcuts for two repair boards and one temporary cover, backing stock and screws. Record dimensions, condition and orders; leave uncounted items unknown. Finishing supplies are deferred. Include recording and cleanup in the provisional hour.
+Scope: Use the recorded inventory before buying more tools. Check compatible DXV08SA bag/filter part numbers, remaining supplies, and usable drywall/backing/fastener stock. Rasping is complete and its tool availability is recorded.
 
-Deliverable: Inventory with sources, usable offcut dimensions, and items still unknown.
+Deliverable: Compatibility notes and remaining stock counts or explicit unknowns.
 
 ## Other proposed work
 
 - Review garage/laundry repair and access-cover detail (`confirm-wall-condition`): Outside remaining morning budget; carry forward or split scope.
 
-Tasks still needing a future scoped work plan: wall, layout, materials, patch, cover, trial, finish, access-design, side-infill.
+Tasks still needing a future scoped work plan: cleanup-prep, wall, layout, materials, patch, cover, trial, finish, access-design.
+
+## Reported work without a matched plan estimate
+
+- Work date unconfirmed (reported 2026-11-21): initial-cutback, 20 min — Owner inventory and field update received 2026-11-21; ownership, purchases and use are owner-reported, not independently audited. Exact work/purchase dates and receipts not supplied. Initial drywall cutback completed: cut is straighter, no major rear Sawzall damage remains, and rear paper reaches an edge where it is attached to the board. Final rasping and new rough-opening measurements deferred until a drywall rasp is acquired. Owner reports 20 minutes for the demolition operation; shopping, setup and other work time were not supplied.
+
+These actuals do not establish estimate accuracy. Undated work does not consume an assumed morning's budget.
 
 ## Session notes
 
