@@ -55,12 +55,23 @@ def export_ifc(p, path):
         )
         element.Tag = identifier
         spatial.assign_container(model, products=[element], relating_structure=storey)
-        profile = model.create_entity(
-            "IfcRectangleProfileDef",
-            ProfileType="AREA",
-            XDim=b["width"] * inch,
-            YDim=b["height"] * inch,
-        )
+        if b.get("points"):
+            points = [model.create_entity("IfcCartesianPoint", Coordinates=(
+                (px - b["x"]) * inch, (py - b["y"]) * inch)) for px, py in b["points"]]
+            curve = model.create_entity("IfcPolyline", Points=points + points[:1])
+            holes = []
+            for outline in b.get("holes", []):
+                inner = [model.create_entity("IfcCartesianPoint", Coordinates=(
+                    (px-b["x"])*inch, (py-b["y"])*inch)) for px, py in outline]
+                holes.append(model.create_entity("IfcPolyline", Points=inner+inner[:1]))
+            profile = (model.create_entity("IfcArbitraryProfileDefWithVoids", ProfileType="AREA",
+                                           OuterCurve=curve, InnerCurves=holes) if holes else
+                       model.create_entity("IfcArbitraryClosedProfileDef", ProfileType="AREA", OuterCurve=curve))
+        else:
+            profile = model.create_entity(
+                "IfcRectangleProfileDef", ProfileType="AREA",
+                XDim=b["width"] * inch, YDim=b["height"] * inch,
+            )
         representation = geom.add_profile_representation(
             model, context=body, profile=profile, depth=b["depth"] * inch
         )
@@ -68,9 +79,8 @@ def export_ifc(p, path):
         matrix = np.eye(4)
         # Workbench y is elevation; map to IFC Z-up with outward depth along -Y.
         matrix[:3, :3] = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]])
-        matrix[:3, 3] = (
-            np.array([b["x"] + b["width"] / 2, -b["z"], b["y"] + b["height"] / 2]) * inch
-        )
+        offset_x, offset_y = (0, 0) if b.get("points") else (b["width"] / 2, b["height"] / 2)
+        matrix[:3, 3] = np.array([b["x"] + offset_x, -b["z"], b["y"] + offset_y]) * inch
         geom.edit_object_placement(model, product=element, matrix=matrix)
         properties = pset.add_pset(model, product=element, name="Workbench_Record")
         pset.edit_pset(

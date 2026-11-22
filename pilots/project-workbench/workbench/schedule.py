@@ -95,6 +95,14 @@ def validate_schedule(p):
         number(entry["remaining_after_minutes"], "remaining after logging")
         if entry["outcome"] not in {"partial", "done"}:
             raise ValueError("Invalid time log outcome")
+    unique(s.get("unplanned_time_log", []), "unplanned time log")
+    for entry in s.get("unplanned_time_log", []):
+        if entry["task_id"] not in tasks or not entry["evidence"].strip():
+            raise ValueError("Unplanned work needs a task and evidence")
+        if entry["date"] is not None:
+            day_value(entry["date"])
+        day_value(entry["reported_date"])
+        number(entry["minutes"], "unplanned actual minutes", positive=True)
 
 
 def morning(p, day=None):
@@ -106,9 +114,11 @@ def morning(p, day=None):
     if day is not None:
         day_value(day)
     s = scheduling(p)
+    unplanned = s.get("unplanned_time_log", [])
     plans = {plan["id"]: plan for plan in s["plans"]}
     tasks = {t["id"]: t for t in p["tasks"]}
-    actual = sum(e["minutes"] for e in s["time_log"] if e["date"] == day) if day else 0
+    entries = s["time_log"] + unplanned
+    actual = sum(e["minutes"] for e in entries if e["date"] == day) if day else 0
     capacity = max(0, s["policy"]["morning_target_minutes"] - actual)
     selected, waiting = [], []
     selected_ids = set()
@@ -183,11 +193,13 @@ def morning(p, day=None):
         "unallocated_minutes": capacity,
         "plans": selected,
         "waiting": waiting,
-        "actual_minutes_total": sum(e["minutes"] for e in s["time_log"]),
+        "actual_minutes_total": sum(e["minutes"] for e in entries),
+        "undated_actual_minutes": sum(e["minutes"] for e in unplanned if e["date"] is None),
         "unplanned_task_ids": [
             t["id"]
             for t in p["tasks"]
             if t["status"] != "done" and not any(t["id"] in plan["task_ids"] for plan in candidates)
+            and t.get("applicability") != "superseded"
         ],
     }
 
@@ -265,6 +277,16 @@ def morning_markdown(p, day=None):
             f"- {e['date']}: {e['plan_id']}, {e['minutes']:g} min, {e['outcome']} — {text(e['evidence'])}"
             for e in entries
         )
+    unplanned = scheduling(p).get("unplanned_time_log", [])
+    if unplanned:
+        lines += ["", "## Reported work without a matched plan estimate", ""]
+        lines.extend(
+            f"- {e['date'] or 'Work date unconfirmed'} (reported {e['reported_date']}): "
+            f"{e['task_id']}, {e['minutes']:g} min — {text(e['evidence'])}"
+            for e in unplanned
+        )
+        lines += ["", "These actuals do not establish estimate accuracy. Undated work "
+                  "does not consume an assumed morning's budget."]
     lines += [
         "",
         "## Session notes",

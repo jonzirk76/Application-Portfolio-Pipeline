@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .cuts import cut_lists
 from .handle import motion_study, motion_svg
+from .inventory import inventory_artifacts
 from .model import (
     MEASUREMENTS,
     access_check,
@@ -18,6 +19,7 @@ from .model import (
     takeoff,
     task_blockers,
 )
+from .panels import panel_stiffeners
 from .schedule import morning, morning_markdown
 
 
@@ -89,13 +91,18 @@ def layout_svg(p):
     text(40, 45, "GARAGE WALL / REPAIR WORKSPACE", 25)
     text(40, 76, f"Revision {p['revision']} · source {digest(p)[:16]} · geometry in inches", 14)
     text(660, 130, "CURRENT INTENT", 20)
+    l_pair = p.get("repair_strategy", {}).get("layout") == "two_l_panels"
+    single = p.get("repair_strategy", {}).get("layout") == "single_panel"
     for index, line in enumerate(
-        [
+        (["Two L-shaped repair boards.", "Small valve-access opening.",
+          "Access cover / attachments TBD.", "Enlarge access later by cutting."] if l_pair else
+         ["One full-height repair panel.", "Attach intact, then cut access.",
+          "8 in finished opening; cover TBD.", "Verify valve and tool clearance."] if single else [
             "Patch the majority of the opening.",
             "Retain a clear access rough opening.",
             "Temporary screwed-on drywall cover.",
             "Develop the future access assembly later.",
-        ]
+        ])
     ):
         text(660, 165 + index * 28, line)
     text(660, 325, "PHOTO / OWNER CONTEXT", 20)
@@ -120,10 +127,11 @@ def layout_svg(p):
         text(left, bottom - h - 18, f"{fmt(footprint['width'])} in wide", 16)
         text(70, bottom - h / 2, f"{fmt(footprint['height'])} in high", 16)
         text(390, 255, "Access opening:", 17)
-        text(390, 283, "size / position TBD", 16)
+        access_size = p["measurements"]
+        text(390, 283, f"{fmt(access_size['opening_width']['value'])} × {fmt(access_size['opening_height']['value'])} in / position TBD", 16)
         staged = p.get("repair_strategy", {}).get("layout") == "top_bottom_deferred_sides"
-        text(390, 340, "Upper / lower boards" if staged else "No board subdivision", 16)
-        text(390, 368, "Opening height still TBD." if staged else "or cover size selected.", 16)
+        text(390, 340, "Single repair panel" if single else "Two L-shaped boards" if l_pair else "Upper / lower boards" if staged else "No board subdivision", 16)
+        text(390, 368, "Access cover still TBD." if single or l_pair else "Opening height still TBD." if staged else "or cover size selected.", 16)
         text(75, 685, f"Gross area per layer: {fmt(footprint['gross_area_ft2_per_layer'])} ft²")
         text(75, 710, f"Envelope: {footprint['status']} · not the fixed-board net area")
         if g["errors"]:
@@ -142,6 +150,13 @@ def layout_svg(p):
         left, bottom = 75, 650
 
         def project(r, fill, stroke="#526d68", dashed=False):
+            if r.get("points"):
+                points = ' '.join(f"{left+px*scale},{bottom-py*scale}" for px, py in r["points"])
+                parts.append(f'<polygon points="{points}" fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
+                for hole in r.get("holes", []):
+                    points = ' '.join(f"{left+px*scale},{bottom-py*scale}" for px, py in hole)
+                    parts.append(f'<polygon points="{points}" fill="#fff0ce" stroke="#a56c16" stroke-width="2"/>')
+                return
             rect(
                 left + r["x"] * scale,
                 bottom - (r["y"] + r["height"]) * scale,
@@ -157,6 +172,8 @@ def layout_svg(p):
             project(r, "#d1ded8")
         for r in g.get("later_pieces", []):
             project(r, "none", "#8e917d", True)
+        for r in panel_stiffeners(p)["pieces"]:
+            project(r, "none", "#73528b", True)
         if g["cover"]:
             project(g["cover"], "none", "#a56c16", True)
         for obstacle in p["access"]["obstacles"]:
@@ -187,6 +204,121 @@ def layout_svg(p):
 
 
 def preliminary_markdown(p):
+    if p.get("repair_strategy", {}).get("defer_side_infill_dimensions"):
+        g, cuts = geometry(p), cut_lists(p)
+        panels = cuts["drywall"][:2]
+        opening = g.get("opening", {})
+        return "\n".join([
+            f"# Preliminary rectangular repair — {p['title']}", "",
+            f"Revision {p['revision']} · source SHA-256 `{digest(p)}`", "",
+            "Two rectangular repair boards above/below the full-width band; no side pieces now. "
+            "Use straight shop-cut band-facing edges. Keep screws exposed and finishing deferred.", "",
+            "| Panel | Width × height (in) |", "| --- | --- |",
+            *[f"| {r['title']} | {fmt(r['width'])} × {fmt(r['height'])} |" for r in panels], "",
+            f"Clear access band **{fmt(opening.get('width'))} × {fmt(opening.get('height'))} in**, "
+            f"bottom **{fmt(opening.get('y'))} in** above the panel bottom. "
+            "The panel blanks include the right-stud landing; the clear opening ends at its side face.", "",
+            f"Initial repair-board area **{fmt(g.get('fixed_area'))} ft²**. "
+            "No internal cutout, narrow rails, offset reinforcing ribs or handling cover are needed for these rectangles.", "",
+            "A separate removable drywall cover attaches to the shared left backer and right stud. "
+            "Its right edge ends at the repair/block-wall boundary, covering the full stud landing. "
+            "Left/top/bottom overlap o gives width W+o and height h+2o. Overlap, fasteners and actual "
+            "cover cuts remain TBD. The cardboard cover uses a labeled provisional 1-inch example only.", "",
+            "Keep the shortened left backer and above-pipe header study. Confirm support landings, "
+            "pipe clearance, driver access and cover removal in a physical trial. Existing leak/dryness "
+            "and handle reversal evidence is retained; no installed access trial is inferred.", "",
+            "After permanent access is chosen, trim top and/or bottom as needed, add left/right access "
+            "backing and backing for small side drywall pieces. Future widths, heights, cuts and quantities "
+            "remain unknown; the previous 8-inch-square target is superseded.", "",
+            "[Cut list](cut-list.csv) · [BOM](bom.csv) · [Layout](layout.svg) · [Inventory](inventory.md)", "",
+        ])
+    if p.get("repair_strategy", {}).get("layout") == "single_panel":
+        g, cuts = geometry(p), cut_lists(p)
+        row = cuts["drywall"][0]
+        guide = row.get("cut_guide") or {}
+        opening = g.get("opening", {})
+        return "\n".join([
+            f"# Preliminary single-panel repair — {p['title']}", "",
+            f"Revision {p['revision']} · source SHA-256 `{digest(p)}`", "",
+            f"One intact **{fmt(row['width'])} × {fmt(row['height'])} in** drywall blank. "
+            "Finished installed geometry has one internal opening and no internal panel seams.", "",
+            f"Finished opening **{fmt(opening.get('width'))} × {fmt(opening.get('height'))} in**, "
+            f"left **{fmt(opening.get('x'))} in**, bottom **{fmt(opening.get('y'))} in**. "
+            f"After-attachment cut guide **{fmt(guide.get('width'))} × {fmt(guide.get('height'))} in**; "
+            f"provisional rasp allowance **{fmt(guide.get('allowance_per_edge'))} in per edge**.", "",
+            "Cut the finished opening in the cardboard template and trial real valve/grip access. "
+            "Separately check that an intact 5/8-inch board can seat without touching the valve. "
+            "Mark both lines on the actual board while flat; any starter cut must stay within the waste. "
+            "Confirm supports, screw paths and protected cutting access before attaching the intact blank. "
+            "Cut after attachment using controlled depth and outward waste removal; do not lever waste "
+            "against the retained narrow sides or plumbing. Rasp to the finished line. Starter details and "
+            "tool paths remain unverified; do not commit to blind cutting when clearance is unknown.", "",
+            "Alternative under review: cut the opening flat on the floor, then attach the temporary "
+            "removable drywall cover as installation reinforcement. This avoids concealed cuts, but "
+            "cover size, attachment and handling strength are unverified. Do not rely on it as a brace "
+            "until a detail transfers handling loads without damaging the narrow rails or obstructing mounting.", "",
+            f"Gross blank area **{fmt((g.get('width', 0)*g.get('height', 0))/144)} ft²**; "
+            f"net board after opening **{fmt(g.get('fixed_area'))} ft²**. "
+            "Neither establishes sheet count, waste allowance or usable inventory.", "",
+            "Keep the shortened left backer and header above the upper pipe as provisional studies. "
+            "The two offset ribs remain optional study candidates on this one panel; attachment and physical "
+            "clearance are unverified. The narrow side rails still need careful handling on later removal. "
+            "Final cover, overlap and attachments remain TBD; keep screw heads exposed and defer finishing.", "",
+            "[Cut list](cut-list.csv) · [BOM](bom.csv) · [Layout](layout.svg) · [Inventory](inventory.md)", "",
+        ])
+    if p.get("repair_strategy", {}).get("layout") == "two_l_panels":
+        m, g = p["measurements"], geometry(p)
+        backing = p.get("repair_strategy", {}).get("backing_design")
+        backing_note = (
+            "Cavity study: upper elbow turns left into the wall, reusing the earlier approximately "
+            f"{fmt(backing['pipe_top_gap'])} in top-tangent gap below the provisional panel top. "
+            "The shortened left backer stops below that pipe crossing; the header sits above it "
+            "and overlaps the panel top, with the existing stud supporting the right corner. "
+            "Sections, depth, gaps and fastening are provisional study parameters, not selected stock cuts."
+            if backing else "Header/backer geometry remains to register around the horizontal pipe."
+        )
+        ribs = panel_stiffeners(p)
+        rib_note = (
+            f"Panel stiffeners: **two proposed ribs** (placement {ribs['status']}), offset "
+            f"{fmt(p['repair_strategy']['panel_stiffeners']['setback'])} in above/below the opening. "
+            "They attach to the individual panels, leaving a vertical cutting buffer; future access dimensions "
+            "and lateral enlargement remain undecided. See the stiffener cut-list rows for candidate stock cuts. "
+            "Material, attachment, real plumbing clearance and crack performance are unverified. The seam ends "
+            "at the opening corners remain a separate review before finishing."
+            if p.get("repair_strategy", {}).get("panel_stiffeners") else ""
+        )
+        blanks = ["| Panel | Rectangular blank (in) | Corner notch (in) |", "| --- | --- | --- |"]
+        for row in cut_lists(p)["drywall"][:2]:
+            notch = row.get("notch", {})
+            blanks.append(f"| {row['title']} | {fmt(row['width'])} × {fmt(row['height'])} | "
+                          f"{fmt(notch.get('width'))} × {fmt(notch.get('height'))} |")
+        return "\n".join([
+            f"# Preliminary L-panel repair — {p['title']}", "",
+            f"Revision {p['revision']} · source SHA-256 `{digest(p)}`", "",
+            f"Provisional full coverage: **{fmt(m['patch_width']['value'])} × {fmt(m['patch_height']['value'])} in**. "
+            "This includes the right-stud fastening region and bottom support; right edge meets the perpendicular block wall.", "",
+            f"Retained access target: **{fmt(m['opening_width']['value'])} × {fmt(m['opening_height']['value'])} in**. "
+            f"Left offset {fmt(m['opening_x']['value'])} in; bottom offset {fmt(m['opening_y']['value'])} in. "
+            "Locate it from the valve pivot on the new panel outline; include right-side knuckle room and a comfortable full turn.", "",
+            "Use two complementary L-shaped boards: lower-left and upper-right. Their horizontal seams "
+            "meet opposite corners of the opening. The orientation is a provisional layout choice. "
+            "Edge supports, narrow legs, driver approach and final cuts remain to check.", "",
+            *blanks, "",
+            backing_note, "",
+            rib_note, "",
+            f"Net repair area: (W × H − w × h) / 144 = **{fmt(g.get('fixed_area'))} ft²**. "
+            "This is not rectangular blank area or a purchased-sheet quantity. Blank heights and corner notches depend on opening position; "
+            "offcuts, nesting, kerf and waste remain separate.", "",
+            "The final access panel, attachment and overlap remain TBD; no cover quantity or drawing is inferred. "
+            "Keep screws accessible and finishing deferred. Future access will be enlarged by cutting/cleaning the installed repair "
+            "rather than filling the earlier full-width band with new pieces. No later side infill is currently planned.", "",
+            "[Cut list](cut-list.csv) · [BOM](bom.csv) · [Layout](layout.svg) · [Inventory](inventory.md)", "",
+            "The 3.5 in idealized lever travels down to left through 90 degrees. Bare lever fit is only a screen; "
+            "the installed handle/grip and nearby pipe require a physical trial. Valve registration uses the confirmed down-tip "
+            "and stud-landing references, with the current opening top provisionally aligned to panel top. The horizontal pipe "
+            "uses the earlier top-gap reference as a provisional study registration; verify it for header installation. Cardboard may use labeled example offsets "
+            "when unset; drywall diagrams use canonical design values only.", "",
+        ])
     footprint = repair_envelope(p)
     lines = [
         f"# Preliminary model and takeoff — {p['title']}",
@@ -290,13 +422,14 @@ def preliminary_markdown(p):
         lines[start:end] = [
             "## Quantities that depend on the access layout",
             "",
-            "With repair width W and height H, initial full-width opening height h, "
-            "future narrowed opening width w, and cover overlap o (all in inches):",
+            "With total repair-panel width W and height H, stud landing s (zero if "
+            "not modeled), clear initial width C = W − s, opening height h, future "
+            "narrowed opening width w, and cover overlap o (all in inches):",
             "",
             "- Initial upper/lower boards: W × (H − h) / 144 ft². Both blanks are rectangles.",
-            "- Initial full-width cover: (W + 2o) × (h + 2o) / 144 ft².",
+            "- Initial full-width cover: (C + 2o) × (h + 2o) / 144 ft².",
             "- Later side infill: (W − w) × h / 144 ft²; track separately and reuse suitable offcuts if available.",
-            "- Initial board + cover area: [W × (H − h) + (W + 2o) × (h + 2o)] / 144 ft².",
+            "- Initial board + cover area: [W × (H − h) + (C + 2o) × (h + 2o)] / 144 ft².",
             "",
             "Initial quantities do not require selecting the future opening width. "
             "The cover extends across the full initial gap to the shared left backer "
@@ -305,6 +438,16 @@ def preliminary_markdown(p):
             "count or successful physical access trial is assumed.",
             "",
         ]
+        landing = p["repair_strategy"].get("right_stud_landing")
+        if landing and footprint["status"] != "unknown":
+            lines[start + 2:start + 2] = [
+                f"Right-stud landing: **{fmt(landing['value'])} in ({landing['status']})**, "
+                f"included in the {fmt(footprint['width'])} in panel width. "
+                f"Clear width to stud side: **{fmt(footprint['width'] - landing['value'])} in**.",
+                "",
+                f"Source: {landing['source']}",
+                "",
+            ]
     return "\n".join(lines)
 
 
@@ -366,6 +509,8 @@ def write_report(p, out, source):
             "preliminary.md",
             "handle-study.svg",
             "cut-list.csv",
+            "inventory.md",
+            "inventory.csv",
         )
     }:
         raise ValueError("Report output collides with project source")
@@ -383,7 +528,7 @@ def write_report(p, out, source):
         "",
         f"Layout: **{g['status']}**. Access feasibility: **{access['status']}**.",
         "",
-        "[Preliminary model/takeoff](preliminary.md) · [Morning work plan](morning.md) · [Layout](layout.svg) · [Measurement worksheet](worksheet.md) · [Cut list CSV](cut-list.csv) · [BOM CSV](bom.csv) · [Full report](report.json)",
+        "[Preliminary model/takeoff](preliminary.md) · [Morning work plan](morning.md) · [Inventory](inventory.md) · [Inventory CSV](inventory.csv) · [Layout](layout.svg) · [Measurement worksheet](worksheet.md) · [Cut list CSV](cut-list.csv) · [BOM CSV](bom.csv) · [Full report](report.json)",
         "",
         "Scheduling: provisional scopes of about one hour; about two hours of work each "
         "available morning. Actual effort is recorded separately. See the morning work "
@@ -392,9 +537,13 @@ def write_report(p, out, source):
         "## Next available work",
         "",
     ]
-    ready = [t for t in p["tasks"] if t["status"] != "done" and not task_blockers(p, t)]
+    ready = [t for t in p["tasks"] if t["status"] != "done"
+             and t.get("applicability") != "superseded" and not task_blockers(p, t)]
     lines.extend(f"- {t['id']}: {t['title']} ({t['status']})" for t in ready)
     lines += [""] + observation_lines(p)
+    if any(c["id"] == "post-cutback-survey" and c.get("status") != "superseded" for c in p.get("site_conditions", [])):
+        lines += ["Initial cutback is complete. Retained geometry uses pre-cutback references "
+                  "and earlier planning sizes; final opening measurements await rasping.", ""]
     lines += [
         "",
         "## Progress and dependencies",
@@ -418,8 +567,8 @@ def write_report(p, out, source):
         "Remaining = max(required − consumed, 0); to buy = max(remaining − on hand − ordered, 0). "
         "Any missing input keeps the dependent result unknown.",
         "",
-        "| Item | Phase | Required | Unit | Qty basis/status | Available | Ordered | Used | To buy | Specification |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| Item | Phase | Required | Unit | Qty basis/status | Available | Ordered | Used | To buy | Specification | Inventory review |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for b in bom:
         lines.append(
@@ -437,6 +586,7 @@ def write_report(p, out, source):
                     fmt(b["consumed"]),
                     fmt(b["to_buy"]),
                     b["specification"] or "TBD",
+                    b["inventory_review"],
                 )
             )
             + " |"
@@ -478,6 +628,8 @@ def write_report(p, out, source):
         "repair_envelope": repair_envelope(p),
         "access": access,
         "bom": bom,
+        "panel_stiffeners": panel_stiffeners(p),
+        "inventory": p.get("inventory", []),
         "cut_lists": cut_lists(p),
         "morning": morning(p),
         "project": p,
@@ -496,6 +648,7 @@ def write_report(p, out, source):
         "consumed",
         "remaining",
         "to_buy",
+        "inventory_review",
         "specification",
         "source",
         "task_ids",
@@ -513,6 +666,7 @@ def write_report(p, out, source):
                 export[key] = "'" + value
         writer.writerow(export)
     outputs = {
+        **inventory_artifacts(p),
         "summary.md": "\n".join(lines),
         "worksheet.md": worksheet(p),
         "layout.svg": layout_svg(p),
@@ -526,14 +680,18 @@ def write_report(p, out, source):
         "stage", "material", "id", "title", "quantity", "width", "height", "thickness",
         "nominal_width", "nominal_height", "status", "missing", "study_inputs",
         "margin_left", "margin_right", "margin_top", "margin_bottom", "revision", "source_sha256",
+        "shape", "outline", "notch", "net_area_ft2", "opening", "cut_guide", "cut_sequence", "notes",
     ], extrasaction="ignore", lineterminator="\n")
     cut_writer.writeheader()
-    for stage in ("drywall", "cardboard", "later"):
-        for row in report["cut_lists"][stage]:
+    for stage in ("drywall", "cardboard", "later", "stiffeners"):
+        for row in report["cut_lists"].get(stage, []):
             export = {**row, "stage": stage, "revision": p["revision"], "source_sha256": digest(p)}
             export.update({f"margin_{edge}": value for edge, value in row.get("margins", {}).items()})
             for key in ("missing", "study_inputs"):
                 export[key] = ";".join(row.get(key, []))
+            for key in ("outline", "notch", "opening", "cut_guide"):
+                if row.get(key) is not None:
+                    export[key] = json.dumps(row[key], separators=(",", ":"))
             cut_writer.writerow({key: "TBD" if value is None else value for key, value in export.items()})
     outputs["cut-list.csv"] = cut_buffer.getvalue()
     if motion_study(p)["status"] != "unknown":

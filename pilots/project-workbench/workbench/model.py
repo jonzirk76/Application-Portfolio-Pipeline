@@ -59,6 +59,9 @@ def validate_box(box, label):
 
 
 def validate(p):
+    from .inventory import validate_inventory
+
+    validate_inventory(p)
     if p["schema_version"] != 1 or p["units"] != "in":
         raise ValueError("Expected schema_version 1 and inch geometry")
     if not p["id"] or not p["title"]:
@@ -153,12 +156,73 @@ def validate(p):
     strategy = p.get("repair_strategy")
     if strategy is not None:
         if (
-            strategy.get("layout") != "top_bottom_deferred_sides"
-            or strategy.get("cover_supports")
-            != {"left": "shared_left_backer", "right": "existing_right_stud"}
+            strategy.get("layout") not in {"top_bottom_deferred_sides", "two_l_panels", "single_panel"}
+            or (strategy.get("layout") == "top_bottom_deferred_sides" and
+                strategy.get("cover_supports")
+                != {"left": "shared_left_backer", "right": "existing_right_stud"})
             or not strategy.get("source", "").strip()
         ):
             raise ValueError("Repair strategy needs a supported layout, cover supports and source")
+        if "cover_right_edge" in strategy and (
+                strategy["layout"] != "top_bottom_deferred_sides"
+                or strategy["cover_right_edge"] != "repair_boundary"):
+            raise ValueError("A cover ending at the repair boundary needs the staged layout")
+        if "defer_side_infill_dimensions" in strategy and (
+                strategy["layout"] != "top_bottom_deferred_sides"
+                or not isinstance(strategy["defer_side_infill_dimensions"], bool)):
+            raise ValueError("Deferred infill dimensions need a boolean on the staged layout")
+        landing = strategy.get("right_stud_landing")
+        if landing is not None:
+            number(landing["value"], "right_stud_landing")
+            if landing["status"] not in {"proposed", "measured"} or not landing["source"].strip():
+                raise ValueError("Right stud landing needs measured/proposed status and a source")
+            width = p["measurements"]["patch_width"]["value"]
+            if width is not None and landing["value"] >= width:
+                raise ValueError("Right stud landing must leave clear repair width")
+        backing = strategy.get("backing_design")
+        if backing is not None:
+            if backing["status"] != "proposed" or not backing["source"].strip():
+                raise ValueError("Backing study needs proposed status and provenance")
+            for key in ("pipe_top_gap", "pipe_radius", "elbow_radius", "left_run_extension",
+                        "left_pipe_gap", "backer_width", "backer_thickness",
+                        "header_pipe_gap", "header_height"):
+                number(backing[key], key, positive=True)
+            number(backing["pipe_center_z"], "pipe_center_z", minimum=-math.inf)
+            if backing["elbow_radius"] <= backing["pipe_radius"]:
+                raise ValueError("Elbow bend radius must exceed tube radius")
+            if backing["header_pipe_gap"] >= backing["pipe_top_gap"]:
+                raise ValueError("Header must overlap the panel top to support its fastening")
+            if backing["header_height"] <= backing["pipe_top_gap"]-backing["header_pipe_gap"]:
+                raise ValueError("Header study must extend behind existing drywall above the panel")
+            height = p["measurements"]["patch_height"]["value"]
+            if height is None or height <= (backing["pipe_top_gap"] + 2*backing["pipe_radius"]
+                                           + backing["left_pipe_gap"]):
+                raise ValueError("Shortened left backing must have positive length below the pipe")
+        cutting = strategy.get("access_cutting")
+        if cutting is not None:
+            if (strategy["layout"] != "single_panel" or cutting["status"] != "proposed"
+                    or not cutting["source"].strip() or cutting["sequence"] != "after_attachment"):
+                raise ValueError("Access cutting needs a sourced single-panel plan after attachment")
+            allowance = cutting["finish_allowance_per_edge"]
+            number(allowance, "finish_allowance_per_edge", positive=True)
+            for key in ("opening_width", "opening_height"):
+                size = p["measurements"][key]["value"]
+                if size is not None and 2*allowance >= size:
+                    raise ValueError("Rasp allowance must leave a positive undersize cut guide")
+        if strategy["layout"] == "single_panel" and cutting is None:
+            raise ValueError("Single panel needs an explicit access-cutting sequence")
+        stiffeners = strategy.get("panel_stiffeners")
+        if stiffeners is not None:
+            if (strategy["layout"] not in {"two_l_panels", "single_panel"} or stiffeners["status"] != "proposed"
+                    or not stiffeners["source"].strip() or not stiffeners["attachment"].strip()):
+                raise ValueError("Panel stiffeners need a sourced, proposed panel design and attachment state")
+            for key in ("setback", "strip_width", "thickness", "perimeter_gap"):
+                number(stiffeners[key], key, positive=True)
+            from .panels import panel_stiffeners
+
+            study = panel_stiffeners(p)
+            if study["status"] == "invalid":
+                raise ValueError(study["reason"])
     access = p["access"]
     if set(access["envelopes"]) != {"operation", "service", "panel_removal"}:
         raise ValueError("Expected operation, service and panel_removal envelopes")
@@ -259,8 +323,11 @@ def repair_envelope(p):
 
 
 def geometry(p):
+    if p.get("repair_strategy", {}).get("layout") in {"two_l_panels", "single_panel"}:
+        return l_geometry(p)
     m = {key: item["value"] for key, item in p["measurements"].items()}
     staged = p.get("repair_strategy", {}).get("layout") == "top_bottom_deferred_sides"
+    deferred = staged and p["repair_strategy"].get("defer_side_infill_dimensions", False)
     required = (
         {"patch_width", "patch_height", "opening_y", "opening_height"}
         if staged else set(MEASUREMENTS) - {"drywall_thickness", "cover_overlap"}
@@ -269,10 +336,12 @@ def geometry(p):
     if missing:
         return {"status": "unknown", "missing": missing, "errors": []}
     w, h = m["patch_width"], m["patch_height"]
+    landing = p.get("repair_strategy", {}).get("right_stud_landing", {})
+    clear_width = w - landing.get("value", 0) if staged else w
     x, y, ow, oh = (m[k] for k in ("opening_x", "opening_y", "opening_width", "opening_height"))
     errors = []
-    future_known = x is not None and ow is not None
-    if (future_known and x + ow > w) or y + oh > h:
+    future_known = not deferred and x is not None and ow is not None
+    if (future_known and x + ow > clear_width) or y + oh > h:
         errors.append("Access rough opening extends outside the rectangular cutback")
     overlap = m["cover_overlap"]
     if not staged and overlap is not None and (
@@ -287,7 +356,7 @@ def geometry(p):
     opening = future_opening
     later_pieces = []
     if staged:
-        # Initial opening spans the whole repair width. Narrow it with side infill later.
+        # Boards include the stud landing; the clear opening stops at the stud side.
         pieces = [
             {"id": "repair-bottom", "x": 0, "y": 0, "width": w, "height": y},
             {"id": "repair-top", "x": 0, "y": y + oh, "width": w, "height": h - y - oh},
@@ -301,7 +370,7 @@ def geometry(p):
             {"id": "infill-right", "x": x + ow, "y": y, "width": w - x - ow, "height": oh},
         ]
         later_pieces = [r for r in later_pieces if r["width"] > 0]
-        opening = {"x": 0, "y": y, "width": w, "height": oh}
+        opening = {"x": 0, "y": y, "width": clear_width, "height": oh}
     else:
         # Legacy complete repair, partitioned into non-overlapping rectangles.
         pieces = [
@@ -322,13 +391,16 @@ def geometry(p):
             "height": oh + 2 * overlap,
         }
     )
+    if cover is not None and staged and p["repair_strategy"].get("cover_right_edge") == "repair_boundary":
+        # Cover the stud landing completely and stop against the perpendicular wall.
+        cover["width"] = w + overlap
     return {
         "status": "measured"
         if all(
             item["status"] == "measured"
             for item in p["measurements"].values()
             if item["value"] is not None
-        )
+        ) and landing.get("status", "measured") == "measured"
         else "proposed",
         "missing": [],
         "errors": [],
@@ -347,6 +419,44 @@ def geometry(p):
         ),
         "cover_area": None if cover is None else cover["width"] * cover["height"] / 144,
     }
+
+
+def l_geometry(p):
+    """Installed small-opening geometry, distinct from blanks and cutting sequence."""
+    from .panels import l_panels, single_panel
+
+    m = p["measurements"]
+    keys = ("patch_width", "patch_height", "opening_width", "opening_height")
+    missing = [key for key in keys + ("opening_x", "opening_y") if m[key]["value"] is None]
+    result = dict(status="unknown", missing=missing, errors=[], cover=None, cover_area=None,
+                  side_infill_area=0, later_pieces=[], support_status="unverified")
+    if any(m[key]["value"] is None for key in keys):
+        return result
+    W, H, w, h = (m[key]["value"] for key in keys)
+    if w >= W or h >= H:
+        return {**result, "status": "invalid", "errors": ["Opening leaves no surrounding panel material"]}
+    result.update(width=W, height=H, fixed_area=(W * H - w * h) / 144,
+                  area_status="measured" if all(m[k]["status"] == "measured" for k in keys) else "proposed")
+    if missing:
+        return result
+    x, y, overlap = (m[k]["value"] for k in ("opening_x", "opening_y", "cover_overlap"))
+    try:
+        factory = single_panel if p["repair_strategy"]["layout"] == "single_panel" else l_panels
+        pieces = factory(W, H, x, y, w, h)
+        landing = p.get("repair_strategy", {}).get("right_stud_landing", {}).get("value", 0)
+        if x + w > W - landing:
+            raise ValueError("Access opening extends into the modeled right stud landing")
+    except ValueError as error:
+        return {**result, "status": "invalid", "errors": [str(error)], "fixed_area": None}
+    if overlap is not None and (x < overlap or y < overlap or
+                                x + w + overlap > W or y + h + overlap > H):
+        return {**result, "status": "invalid", "fixed_area": None,
+                "errors": ["Cover extends beyond modeled cutback"]}
+    cover = None if overlap is None else dict(id="temporary-cover", x=x-overlap, y=y-overlap,
+                                              width=w+2*overlap, height=h+2*overlap)
+    return {**result, "status": "proposed", "pieces": pieces,
+            "opening": dict(x=x, y=y, width=w, height=h), "future_opening": None,
+            "cover": cover, "cover_area": None if cover is None else cover["width"] * cover["height"] / 144}
 
 
 def overlaps(a, b):
@@ -409,16 +519,19 @@ def access_check(p):
 
 
 def takeoff(p):
+    from .inventory import inventory_review
+
     g = geometry(p)
     result = []
     for item in p["bom"]:
         row = copy.deepcopy(item)
+        row["inventory_review"] = inventory_review(p, row)
         required = row["required"] if row["basis"] == "manual" else g.get(row["basis"])
         row["required"] = required
         row["quantity_status"] = (
             "unknown"
             if required is None
-            else (g["status"] if row["basis"] != "manual" else "recorded")
+            else (g.get("area_status", g["status"]) if row["basis"] != "manual" else "recorded")
         )
         if row["basis"] != "manual":
             row["source"] = (

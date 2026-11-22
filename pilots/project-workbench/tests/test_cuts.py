@@ -14,7 +14,7 @@ import zipfile
 from pathlib import Path
 
 from workbench.cuts import cut_lists
-from workbench.model import load, validate
+from workbench.model import geometry, load, validate
 from workbench.report import write_report
 
 SEED = Path(__file__).parent / 'fixtures/project.json'
@@ -32,7 +32,112 @@ def staged():
     return validate(p)
 
 
+def widened():
+    p = staged()
+    p['measurements']['patch_width']['value'] = 12
+    p['mockup_study']['opening_height'] = 10
+    p['mockup_study']['tape_margins'] = {'left': 1, 'right': 0, 'top': 1, 'bottom': 1}
+    p['repair_strategy']['right_stud_landing'] = {
+        'value': 1, 'status': 'proposed', 'source': 'Synthetic approximate landing',
+    }
+    return validate(p)
+
+
+def rectangular_phase():
+    p = widened()
+    for key, value in dict(patch_width=12.5, patch_height=38, opening_height=8,
+                           opening_y=16.25).items():
+        p['measurements'][key] = dict(value=value, status='proposed', source='Synthetic rectangle phase')
+    p['repair_strategy'].update(cover_right_edge='repair_boundary', defer_side_infill_dimensions=True)
+    p['repair_strategy']['right_stud_landing']['value'] = 1.5
+    return validate(p)
+
+
 class CutTests(unittest.TestCase):
+    def test_rectangles_defer_all_side_sizes_and_cover_stops_at_right_wall(self):
+        p = rectangular_phase()
+        cuts = cut_lists(p)
+        self.assertEqual([(r['width'], r['height']) for r in cuts['drywall'][:2]],
+                         [(12.5, 16.25), (12.5, 13.75)])
+        self.assertEqual(cuts['drywall'][2]['status'], 'unknown')
+        self.assertEqual([(r['width'], r['height']) for r in cuts['cardboard']],
+                         [(13.5, 17.25), (13.5, 14.75), (13.5, 10)])
+        self.assertTrue(all(r['width'] is None and r['height'] is None for r in cuts['later']))
+        self.assertTrue(all(r['status'] == 'unknown' for r in cuts['later']))
+        g = geometry(p)
+        self.assertEqual(g['opening'], dict(x=0, y=16.25, width=11, height=8))
+        self.assertEqual(g['fixed_area'], 375/144)
+        self.assertIsNone(g['side_infill_area'])
+        self.assertEqual(g['later_pieces'], [])
+        p['measurements']['cover_overlap'] = dict(value=1, status='proposed', source='Synthetic cover')
+        # Old future sizes cannot silently become a permanent design in this phase.
+        for key, value in dict(opening_x=2.25, opening_width=8).items():
+            p['measurements'][key] = dict(value=value, status='proposed', source='Old study')
+        g = geometry(validate(p))
+        self.assertIsNone(g['future_opening'])
+        self.assertEqual(g['cover'], dict(id='temporary-cover', x=-1, y=15.25, width=13.5, height=10))
+        self.assertEqual(g['cover']['x']+g['cover']['width'], 12.5)
+        self.assertEqual(cut_lists(p)['drywall'][2]['width'], g['cover']['width'])
+        self.assertEqual(g['cover_area'], 135/144)
+
+    @unittest.skipUnless(importlib.util.find_spec('ezdxf'), 'Optional CAD runtime')
+    def test_rectangular_phase_package_has_only_simple_contours_and_defers_actual_cover(self):
+        import ezdxf
+
+        from workbench.cut_package import build_package
+
+        p = rectangular_phase()
+        archive, manifest = build_package(p)
+        self.assertEqual(len(manifest['drawings']), 5)
+        self.assertEqual(len([r for r in manifest['drawings'] if r['stage'] == 'drywall']), 2)
+        self.assertTrue(all(r['id'] != 'temporary-cover' or r['stage'] == 'cardboard'
+                            for r in manifest['drawings']))
+        self.assertEqual({r['id'] for r in manifest['omitted']}, {'temporary-cover', 'infill-left', 'infill-right'})
+        with zipfile.ZipFile(io.BytesIO(archive)) as package:
+            for row in manifest['drawings']:
+                doc = ezdxf.read(io.StringIO(package.read(row['files']['dxf']).decode()))
+                self.assertFalse(doc.audit().has_errors)
+                self.assertEqual(len(doc.modelspace().query('LWPOLYLINE[layer=="W-CUT"]')), 1)
+                self.assertEqual(len(doc.modelspace().query('LWPOLYLINE[layer=="W-ACCESS-MARK"]')), 0)
+                self.assertEqual(len(doc.modelspace().query('LWPOLYLINE[layer=="W-AFTER-CUT"]')), 0)
+                self.assertEqual(len(doc.modelspace().query('DIMENSION')), 2)
+
+    def test_widened_panels_include_stud_but_opening_and_cover_use_clear_width(self):
+        p = widened()
+        before = copy.deepcopy(p)
+        cuts = cut_lists(p)
+        self.assertEqual([(r['width'], r['height']) for r in cuts['cardboard']],
+                         [(13, 15), (13, 12), (13, 12)])
+        self.assertEqual([(r['nominal_width'], r['nominal_height']) for r in cuts['cardboard']],
+                         [(12, 14), (12, 11), (13, 12)])
+        self.assertTrue(all(r['margins']['right'] == 0 for r in cuts['cardboard']))
+        self.assertEqual(p, before)
+        for key, value in {'opening_y': 14, 'opening_height': 10, 'cover_overlap': 1}.items():
+            p['measurements'][key] = {'value': value, 'status': 'measured', 'source': 'Synthetic field'}
+        g = geometry(p)
+        self.assertEqual(g['opening'], {'x': 0, 'y': 14, 'width': 11, 'height': 10})
+        self.assertEqual([(r['width'], r['height']) for r in g['pieces']], [(12, 14), (12, 11)])
+        self.assertEqual((g['cover']['width'], g['cover']['height']), (13, 12))
+        self.assertEqual(g['fixed_area'], 300 / 144)
+        self.assertEqual(g['cover_area'], 156 / 144)
+        self.assertEqual([(r['width'], r['height']) for r in cut_lists(p)['drywall']],
+                         [(12, 14), (12, 11), (13, 12)])
+        p['measurements']['opening_x'] = {'value': 1, 'status': 'measured', 'source': 'Synthetic field'}
+        p['measurements']['opening_width'] = {'value': 11, 'status': 'measured', 'source': 'Synthetic field'}
+        self.assertEqual(geometry(p)['status'], 'invalid')  # Ends inside the stud.
+
+    def test_invalid_per_edge_margins_and_stud_landing_are_rejected(self):
+        for value in (-1, float('nan'), 12):
+            p = widened()
+            p['repair_strategy']['right_stud_landing']['value'] = value
+            with self.assertRaises(ValueError):
+                validate(p)
+        for margins in ({'right': 0}, {'left': 1, 'right': -1, 'top': 1, 'bottom': 1}):
+            p = widened()
+            p['mockup_study']['tape_margins'] = margins
+            with self.assertRaises(ValueError):
+                validate(p)
+
     @unittest.skipUnless(importlib.util.find_spec('ezdxf') and importlib.util.find_spec('ifcopenshell'), 'Optional drawing runtime')
     def test_package_is_stable_across_process_hash_seeds(self):
         code = (
@@ -110,7 +215,7 @@ class CutTests(unittest.TestCase):
 
         from workbench.cut_package import build_package
 
-        p = staged()
+        p = widened()
         archive, metadata = build_package(p)
         same, same_metadata = build_package(p)
         self.assertEqual(archive, same)
@@ -120,6 +225,8 @@ class CutTests(unittest.TestCase):
         self.assertEqual(len(metadata['drawings']), 3)  # No guessed drywall DXFs.
         with zipfile.ZipFile(io.BytesIO(archive)) as package:
             manifest = json.loads(package.read('manifest.json'))
+            self.assertIn('inventory.csv', manifest['artifacts'])
+            self.assertIn('inventory.md', manifest['artifacts'])
             self.assertEqual(len([r for r in manifest['omitted'] if r['stage'] == 'drywall']), 3)
             for name, expected in manifest['artifacts'].items():
                 self.assertEqual(hashlib.sha256(package.read(name)).hexdigest(), expected)
@@ -137,7 +244,7 @@ class CutTests(unittest.TestCase):
                 if marks:
                     mark = list(marks[0].get_points('xy'))
                     self.assertEqual(min(pt[0] for pt in mark)-min(pt[0] for pt in points), 1)
-                    self.assertEqual(max(pt[0] for pt in points)-max(pt[0] for pt in mark), 1)
+                    self.assertEqual(max(pt[0] for pt in points)-max(pt[0] for pt in mark), 0)
                     if row['id'] == 'repair-bottom':
                         self.assertEqual(max(pt[1] for pt in mark), max(pt[1] for pt in points))
                     else:
