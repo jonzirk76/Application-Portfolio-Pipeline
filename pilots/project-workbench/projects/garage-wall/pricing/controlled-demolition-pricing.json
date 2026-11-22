@@ -1,0 +1,21 @@
+{
+  "file": "controlled-demolition-pricing.xlsx",
+  "project_revision": 33,
+  "project_source_sha256": "be2a92c03984fd8d526f974b1191cb5fbda520bce85ab4c743b9156864b3f776",
+  "quote_facts_sha256": "b6e20ab0712de83bca697580168fed4b57b7fab235348e27a87c7a4bf3c4c133",
+  "xlsx_sha256": "b42311b82a4a4fe53de57f80ccb26da655b0612539a6f8cdf2b972c529ff0f32",
+  "date": "2026-11-19",
+  "zip": "08854",
+  "priced_offers": 79,
+  "retailer_slots": 90,
+  "included_rows": 20,
+  "default_selected_priced_subtotal_usd": 193.42,
+  "default_retailer_priced_subtotals_usd": {
+    "Home Depot": 231.2,
+    "Lowe's": 300.56,
+    "Ace Hardware": 261.19
+  },
+  "tax_shipping_rental": "excluded",
+  "inventory": "unverified",
+  "local_prices_stock": "not confirmed"
+}
