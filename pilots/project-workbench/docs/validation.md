@@ -6,6 +6,347 @@ suitability remain unverified.
 
 ## Executed
 
+November 22 commit preparation:
+
+- Expanded the existing workbench scope in the repository commit policy, with
+  boundaries for reusable code, coupled viewer/field snapshots, historical pricing
+  and deliberate generated evidence. Kept dependencies, environments and captures
+  excluded from commits. Temporary office-document editing locks are ignored;
+  no active workbook lock is committed or removed.
+- All 62 Python tests passed with CAD/IFC, both in the working tree and an isolated
+  copy of the staged engine tree. Ruff passed for workbench, tests and pricing tools.
+  Twelve JS geometry cases, all four Chromium checks and the production build
+  passed. Reviewed the staged viewer and removed stale notch wording from its
+  rectangular cut-list tab; production build passed again after that copy cleanup.
+- Regenerated revision 42 reports and the five-drawing archive in a temporary
+  directory; byte comparisons and source/archive/member hashes matched the saved
+  baseline, generated viewer data and static build. No field revision or physical
+  completion status was advanced during commit preparation.
+- Verified historical workbook/quote hashes, 90 offer rows with 79 prices, five
+  worksheets and cached default subtotals. The builder rejects the newer current
+  project as expected. The original November 19 project was not reconstructed and
+  the workbook was not repriced; those remain historical artifacts.
+- Existing production bundle-size advisory remains. Real support/fastener fit,
+  cover overlap, materials and access ergonomics remain unverified.
+
+November 21 rectangular panels and full-band cover, revision 42:
+
+- Recorded the owner's rejection of the central cutout and narrow side rails.
+  Two rectangles now frame an 8-inch-high full-width band, with no side pieces.
+  At the retained provisional 16.25-inch bottom offset, lower/upper cuts are
+  12.5 x 16.25 and 12.5 x 13.75 inches; net area is 375/144 ft². Clear access is
+  11 x 8 inches to the right stud side. Straight shop-cut band edges are requested.
+- Temporary cover uses the shared left backer and existing right stud, with its
+  right edge ending at the repair/block-wall boundary. Example left/top/bottom
+  overlap of 1 inch gives 13.5 x 10 inches. Actual overlap remains unknown; no
+  actual drywall cover drawing/area or selected fastening detail is inferred.
+- Added explicit staged flags for the right cover boundary and deferred future
+  side dimensions. The older staged behavior remains compatible without these
+  flags. Future opening/side widths, heights, areas and backing quantities are
+  unknown because permanent access may trim current top/bottom edges. Restored
+  the later side-infill task after permanent access design. Superseded ribs and
+  central-cut/handling-brace issues do not block the new rectangle layout.
+- Viewer defaults to two rectangles, hides unsupported current-phase controls
+  and retains registered pivot x=8,y=22 and context when switching strategies.
+  Cover study reaches x=12.5, the current right edge. Canonical cuts remain
+  separate from candidate edits. Package has two drywall rectangles and three
+  cardboard studies; actual cover/future side pieces are explicitly omitted.
+- All 62 Python tests passed with existing CAD/IFC runtime. Two added cases check
+  unknown cover/side sizes, clear band, net area, cover-to-boundary geometry and
+  five audited simple DXF contours with no inner cutout/guide layers. Twelve JS
+  geometry cases, Ruff and production build passed. The existing bundle-size
+  advisory remains. All four Chromium checks passed, including mobile layout,
+  valve/board/cover interaction, notes, canonical isolation and package hashes.
+  Front-view open-band and covered screenshots were inspected.
+- Physical support/fastener fit, cover dimensions, material/assembly suitability,
+  valve/grip access and installation remain unverified. The next template/support
+  trial remains about one hour plus a separate optional inventory hour. No new
+  field time, purchase or construction completion recorded.
+
+November 21 single-panel and installation alternatives, revision 41:
+
+- Replaced the canonical two-L split with one 12.5 x 38 inch handling blank and
+  one installed plate containing the true 8 x 8 void. Opening/valve registration,
+  perimeter backing and net area remain unchanged. Gross blank area is 475/144 ft²,
+  net is 411/144 ft². No sheet count, physical fit or completed installation inferred.
+- Drywall drawings use the intact exterior as W-CUT, finished opening as
+  W-ACCESS-MARK and proposed 7.875-inch guide as W-AFTER-CUT for the conditional
+  attach-then-cut sequence. Rasp allowance is 0.0625 inch per edge, proposed rather
+  than a measured tolerance. Cardboard cuts the final-size void and adds exterior
+  tape margins only. Six dimensions locate the opening and blank on each sheet.
+- Recorded the owner's floor-cut/temporary-cover handling alternative. Cover
+  dimensions, attachment and reinforcing capacity remain unresolved; no brace
+  attachment geometry or hardware quantity is invented. Intact-board valve seating,
+  protected cutting paths and controlled waste removal are explicit open questions.
+  The old internal-corner-seam issue is resolved by the new geometry, not by a
+  strength or finished-wall crack-resistance test. Optional ribs now belong to one
+  panel, with physical clearance and attachment still unverified.
+- All 60 Python tests passed with the existing CAD/IFC runtime. Five new cases
+  cover plate/void coverage and net area, gross blank and template margins,
+  allowance/unknown/invalid geometry, distinct DXF cut/mark layers and actual IFC
+  void tessellation/volume. Ruff, eleven JS geometry cases and production build
+  passed. The existing large-bundle advisory remains.
+- All four Chromium checks passed: one WebGL board with a void, intact-blank marks
+  toggle, motion, backing/ribs, annotations, canonical/candidate isolation, mobile
+  layout, four-drawing download hash and stale-package rejection. The front-view
+  screenshot was inspected. No field strength, clearance or ergonomics test was
+  performed. Current fit/sequence work remains a provisional one-hour scope.
+
+November 21 offset L-panel stiffeners, revision 40:
+
+- Recorded the owner's wish to stiffen the removable panels away from notch
+  corners while preserving future enlargement. Proposed one horizontal rib on
+  each panel, 1 inch above/below the opening; the buffer is vertical only, and
+  future opening dimensions remain undecided. Candidate stock is two 9.25 x 1.5
+  x 0.375 inch strips, ending short of the perimeter backer and right stud.
+- Added sourced configuration, validation and Python/JS placement helpers. The
+  helpers keep ribs on separate panels, reject excessive thickness/band conflicts,
+  and preserve unknown dimensions without emitting invented stock cuts. Positive
+  modeled riser separation is a geometry check, not real measured clearance.
+  Adhesive thickness, attachment and any fastener projection remain unresolved.
+- Viewer shows purple ribs with a visibility toggle, editable setback and dashed
+  vertical buffer. Candidate changes do not alter canonical cuts. BOM records
+  two proposed strips and unresolved attachment materials; cut list/ZIP include
+  two candidate stiffener drawings alongside the four existing notch studies.
+  Neither drywall area nor opening size changed; no purchase is recorded.
+- Consulted USG/CGC's Sheetrock installation guide (official PDF, checked November
+  21) on joint placement at opening corners. Recorded a later finishing review of
+  the existing seam ends. The rib detail is an untested flex-reduction candidate,
+  not manufacturer-approved reinforcement or verified crack prevention.
+- All 55 Python tests passed with CAD/IFC, including three new cases for separate
+  panel ownership/buffers, invalid/unknown fits and audited candidate DXF cuts.
+  Initial exact floating-point assertions were corrected to use numeric tolerance.
+  Expanded JS geometry checks, Ruff, production build and all four Chromium checks
+  passed. Browser checks include rib visibility, changing the setback, six-drawing
+  download, candidate/canonical isolation, mobile layout and the notes toggle.
+  The cavity screenshot was inspected with boards and annotations hidden.
+- Physical attachment strength, reduction of cracking, real pipe clearance and
+  suitability within the final wall/access assembly remain unverified. No added
+  field duration or completion of a physical stiffener trial is inferred.
+
+November 21 upper elbow, shortened backing and notes toggle, revision 39:
+
+- Modeled the vertical riser turning left through an elbow into the wall. The
+  earlier approximate 1-inch top-tangent gap is explicitly reused on the provisional
+  panel-top reference; diameter, bend radius, depth and left continuation are study
+  assumptions. No new pipe survey or installed framing is inferred.
+- Shortened the left strip below the crossing and added a solid flat header above
+  it, extending behind existing board and overlapping the panel top. The header
+  ends at the stud side, with the existing right stud supporting the right corner.
+  Current model gaps and sections remain provisional and are qualified in the BOM
+  and repair plan; they do not establish stock cuts or verified screw clearances.
+- Added **Show notes in 3D view**, hiding all floating labels while preserving
+  geometry and controls. Its state survives geometry rebuilds and tab switches
+  within the session. No persisted project change is made by this checkbox.
+- All 52 Python tests, ten viewer geometry cases, Ruff, production build and all
+  four Chromium checks passed. Checks cover valid/invalid backing parameters,
+  pipe/backer/header separation and top overlap, visible WebGL geometry, notes
+  hide/show across rebuilds, mobile layout and unchanged canonical cut lists.
+  The cavity screenshot with boards/notes hidden was inspected.
+- Revision 39 report, viewer data and four-drawing package sources/hashes agree.
+  The L-panel cuts and 8-inch access target are unchanged; physical fit, header
+  attachment and final fastener locations/lengths remain outstanding.
+
+November 21 post-rasp L-panel design, revisions 36–38:
+
+- Recorded rasping complete and tool availability confirmed by use. Coverage is
+  a provisional 12.5 x 38 inch footprint, including the stud/footer and right edge
+  against the perpendicular block wall. Replaced the rectangular access band and
+  later infill route with two L-shaped boards around an 8 x 8 inch opening.
+- Owner clarified the 19.5-inch measurement ends at the down handle tip, and the
+  panel overlaps the stud side face by 1.5 inches. Derived pivot is x=8, y=22,
+  using the current opening top as the provisional panel-top reference. Proposed
+  opening x=2.25, y=16.25 balances the 3.5-inch ideal lever reach with 2.25-inch
+  margins. Physical knuckle comfort, support and top-reference registration remain
+  unverified. The old horizontal pipe elevation is not mapped onto the new outline.
+- Net area is 411/144 ft². Blank bounds are 12.5 x 24.25 and 12.5 x 21.75 inches,
+  each with a 10.25 x 8 inch corner notch; their total area is 575/144 ft² before
+  nesting/waste. Final access cover remains TBD; no cover drawing is emitted.
+- Added reusable L polygons, placement-independent net takeoff, cut-list outline/
+  notch fields, DXF/SVG polygons with notch dimensions and IFC arbitrary profiles.
+  Historical rectangle-band cases remain supported. The viewer defaults to the
+  L study; editable settings do not change canonical cuts. Example cover geometry
+  is labeled hypothetical and does not invent a stud/backer fastening detail.
+- All 51 Python tests passed with CAD/IFC. Six L-panel tests include exhaustive
+  interior coverage without overlap, preserved voids, blank versus net area,
+  conservative unknown placement, invalid legs/stud intrusion, audited DXFs and
+  IFC tessellation/volume. Ruff and nine viewer geometry cases passed.
+- Production build and all four Chromium checks passed on revision 37, covering
+  two extruded panels, 8-inch access, pending cover, invalid candidates, mobile
+  layout, immutable canonical cut lists and four revision-bound notch drawings.
+  Screenshots were inspected. Revision 38 changes work-card wording only;
+  final data and packages are regenerated from that revision.
+  Desktop/mobile checks also passed again after final reference-label and
+  hypothetical-cover wording updates; revision 38 report/viewer/package hashes
+  and the 120-minute morning proposal were checked for consistency.
+- No installed drywall/header, final cover, physical hand trial, purchased-sheet
+  count or new elapsed effort is inferred. Next scope is a one-hour field trial,
+  followed by the remaining inventory scope within the two-hour morning target.
+
+November 21 field cutback and inventory, revisions 34–35:
+
+- Recorded owner-reported initial cutback as complete; resolved the damaged-board
+  issue. Geometry, header/backing and installation remain open. Earlier edge
+  observations are pre-cutback references; final dimensions await rasping.
+- Added 38 partial inventory records: 26 confirmed, three pending, five explicitly
+  absent and four unaudited. Ownership, purchase and use evidence are distinct.
+  Minimum counts do not become exact counts. Revision 35 preserves the unverified
+  upgraded-filter count as null. Physical ratings, parts and stock remain unverified.
+- Added inventory validation, capabilities, Markdown/CSV exports, linked BOM reviews,
+  viewer links and inventory in drawing packages. Numeric stock/buy calculations
+  retain unknown consumption, stock and orders instead of guessing zero.
+- Recorded 20 demolition minutes without an invented work date or plan estimate.
+  Dated unplanned work consumes that day's budget; undated work contributes only
+  to total actuals. Next conditional scopes are rasp acquisition and remeasurement,
+  60 minutes each. No estimate accuracy or complete setup/shopping time is inferred.
+- All 45 Python tests passed with CAD/IFC; system Python passed with four optional
+  cases skipped. Five new inventory cases exercise count/ownership distinctions,
+  invalid evidence/references, unchanged buy counts, CSV safety and undated actuals.
+  All eight drawing cases passed again after inventory-manifest assertions were added.
+- Ruff, eight viewer geometry cases, production build and all four Chromium checks
+  passed. Browser assertions include the pending-survey label, 24-inch straightedge,
+  unverified HEPA specification, pending rasp and inventory CSV. Browser behavior was
+  exercised on revision 34; revision 35 only adjusts the unverified filter count.
+  Generated data/package were refreshed to revision 35.
+- November 19 prices/workbook remain historical. No paid prices or receipts were
+  inferred. The old shopping checklist points to the current inventory audit.
+
+November 19 provisional online price workbook, revision 33:
+
+- Collected 79 prices in 90 retailer/item slots from Home Depot, Lowe's and Ace
+  product/category pages and retailer search-index excerpts. Thirty comparison
+  rows map to all 28 cleanup BOM entries, splitting the layout kit into three
+  components. Eleven unresolved slots remain blank. Retailer URLs, retrieval
+  date, crawl context, model, package, seller channel and substitutions are kept
+  in `pricing/online-quotes.json`, the quote CSV and workbook Offers sheet.
+- ZIP 08854 was owner-supplied. Local store price/stock was not confirmed; this
+  limitation is explicit on the workbook summary and each offer. Three selected
+  prices were also visible on opened product pages. Indexed price conflicts,
+  sale/reference prices and marketplace offers are noted; credit-card offers,
+  bulk-only discounts and invented missing prices are excluded.
+- Generated five-sheet XLSX with blue inventory/scenario inputs, whole-package
+  rounding, retailer/selected subtotals, missing-price counts, filtered buy list,
+  source hyperlinks, group chart and the original unknown-inventory BOM snapshot.
+  Default 20-row replacement scenario assumes included inventory is missing:
+  HD $231.20, Lowe's $300.56, Ace $261.19, mixed lowest listings $193.42.
+  These are candidate baskets before tax/shipping/travel; vacuum acquisition,
+  conditional PPE, wardrobe, scrap protection and optional tools are excluded
+  by default, without claiming their needs resolved or rent/borrow costs zero.
+- Offline builder uses temporary XlsxWriter 3.3.1; core dependencies are
+  unchanged. openpyxl 3.1.5 inspected formulas, cached values, hyperlinks and
+  metadata. Ruff passed; all four stale/invalid quote-source cases were rejected
+  (negative price, wrong retailer domain, missing slot, stale project hash).
+- Headless LibreOffice recalculation matched all four default subtotals, with
+  no formula errors. Six independently edited scenarios passed: all included
+  items owned, three lights requiring two full two-packs, selected unavailable
+  price, included borrow/rent vacuum, skipped item and retailer switch. Cached
+  missing-price and borrow defaults were additionally checked. No macros or
+  external workbook links are present; HTTP retailer hyperlinks are intentional.
+- A second offline build produced byte-identical XLSX bytes. Workbook/quote
+  hashes and 90 slots/28 original BOM rows/blank ownership inputs were checked.
+  The rendered summary page was inspected. Native Excel/Google Sheets round
+  trips and live local checkout/stock verification remain unperformed.
+- Associated the workbook with the project and shopping entries. Regenerated
+  reports, drawing package and viewer snapshot; the production build passed
+  with the existing Three.js size advisory. Dimensions, actual inventory,
+  schedule and time log are preserved. No purchases or physical work inferred.
+  Earlier core/JS/browser suites were not repeated for this standalone workbook
+  and source-data update; its generation/recalculation checks are recorded here.
+
+November 19 controlled-cleanup shopping, revision 32:
+
+- Added a source-bound Markdown shopping checklist and CSV inventory worksheet,
+  registered as an associated project document. The same 28 core/conditional
+  PPE, containment/cleanup and tool entries are in the canonical BOM. Proposed
+  targets describe availability for one worker, not actual purchases. On-hand,
+  ordered, consumed and exact buy/borrow counts remain unknown; conditional
+  entries have no numeric required quantity. Vacuum acquisition includes
+  checking/borrowing/renting before buying.
+- Checked primary EPA DIY lead-safe guidance, EPA drywall/asbestos guidance,
+  CPSC asbestos-in-the-home guidance and NIOSH respirator/filter guidance on
+  November 19. Paint/material history remains unrecorded; conditional notes
+  distinguish ordinary cleanup equipment from asbestos assessment/removal.
+  Pack/roll counts and hand-tool choices are explicit planning judgments,
+  not agency-specified quantities or established hazardous-material procedures.
+- Added a separate cleanup-preparation task and 60-minute inventory/staging
+  plan with no final-layout dependency. The next undated proposal selects it
+  before the existing 60-minute cutback/header confirmation; original plans,
+  estimates, time log and physical completion states are retained.
+- Targeted assertions passed: 28 CSV targets/IDs match canonical BOM, all
+  inventory and buy quantities stay unknown, source revision/hash matches,
+  conditional quantities remain unset, dimensions/cut sizes and time log are
+  unchanged, and the morning proposal totals 120 minutes. Project validation,
+  baseline report/package generation, report artifact hashes and identical
+  baseline/viewer ZIPs passed.
+- Production build passed with the existing Three.js size advisory. This is a
+  data/document update; no Python or browser implementation changed. Earlier
+  40-core/eight-JS/four-browser records below were not rerun for this list.
+  No purchase, cleanup, demolition, installation or actual duration is claimed.
+
+November 19 top-header addition, revisions 30–31:
+
+- Added one planned horizontal top header backer as a separate manual BOM line;
+  the former combined backing line now describes the shared left backer only.
+  Header stock dimensions, inventory, attachments and quantity to buy remain
+  unknown. Its purpose is drywall backing; no load-bearing function is assigned.
+- Recorded the owner's approximately 1 in vertical offset to the horizontal
+  pipe TOP tangent, then explicit clarification that the reference is the full
+  CURRENT 35 in repair-hole top. Approximate tangent elevation is y=34 above
+  current bottom. Depth, diameter, span and centerline remain unmeasured.
+- Added an open header/pipe-clearance issue linked to layout/patch, field-note
+  prompts for pipe depth and actual header/end-landing space, and the same
+  60-minute follow-up scope. Any upward cutback is unsized. Targeted assertions
+  verify unchanged design dimensions/cardboard sizes/time log, original study
+  completion state, one header requirement and 120-minute morning proposal.
+- The viewer shows a pipe-tangent elevation projection and a header reference
+  marked size/position TBD, replacing the arbitrary top backing solid. Current
+  hole height now anchors valve/pipe elevations independently of future repair
+  cutback height. Eight JS tests passed, including a synthetic upward extension
+  that leaves pipe tangent y=34 and valve pivot y=19, and rejection of an
+  unconfirmed pipe reference as a located elevation.
+- Four Chromium checks passed, including the y=34 pipe reference and the
+  separate header BOM line, existing desktop/mobile behavior and package hashes.
+  The updated front-view screenshot was inspected.
+- Project validation, report/package regeneration, matching baseline/viewer
+  ZIPs, source/member report hashes and production build passed. The existing
+  Three.js size advisory remains. No header stock drawing or new cut dimension
+  is supplied while the support/cutback detail remains unselected. Core Python
+  behavior is unchanged; its previous 40-test record below remains applicable
+  and was not rerun for this data/viewer update.
+
+November 19 mock-up feedback, revision 29:
+
+- Recorded the owner's performed study, 2.5 in left cleanup from the current
+  ragged edge, about 12 in total panel width including stud, and comfortable
+  approximately 10 in opening height pending double-check. Damage type/extent,
+  final supported cut width, opening elevation and cover overlap remain open.
+- The completed study plan retains its original 60-minute estimate; actual
+  minutes remain unreported and the time log is unchanged. Survey/layout and
+  installed-board/cover trial remain incomplete. The next provisional morning
+  selects 60-minute boundary/driver confirmation and optional 60-minute inventory.
+- Added sourced `right_stud_landing` to distinguish panel width from clear
+  opening width. Current 1 in is proposed arithmetic, not a measured landing.
+  Boards span 12 in; clear opening spans 11 in in the study. The viewer keeps the
+  current hole and sink tied to the stud side, so the new left line is x=0,
+  old left edge x=2.5 and adjacent sink edge x=0.25. Pipe near-depth is unchanged.
+- Added per-edge cardboard allowances with a backward-compatible scalar
+  fallback. Current right allowance is zero; left and outer top/bottom remain
+  1 in. At provisional y=14, h=10 and overlap=1, cardboard blanks are 13x15,
+  13x12 and 13x12 in; nominal repair boards are 12x14 and 12x11 in.
+- **40 core tests passed** with the CAD runtime, including actual inch DXF
+  contour/mark coincidence at the right edge, cover sizing from clear width,
+  invalid margins/landings and legacy scalar-margin behavior. Standard-library
+  Python passed with four optional CAD/IFC cases skipped; Ruff passed.
+- **Seven JS geometry tests**, **four Chromium tests** and the production build
+  passed. Browser checks verify new sizes, zero right margin, preserved sink/stud
+  references, unchanged saved lists after candidate edits and drawing-download
+  hashes. Front model and cut-list screenshots were inspected. The existing
+  Three.js bundle-size advisory remains.
+- Regenerated baseline and viewer snapshots/packages from revision 29. Actual
+  drywall drawings remain omitted where elevation/overlap is unknown. Hardware
+  spacing of 16/24 in is recorded only as the owner's approach candidates; no
+  fastening schedule, quantity or construction suitability is inferred.
+
 November 18 commit preparation:
 
 - Exact staged snapshots passed all **38 core tests** in the CAD runtime;
@@ -401,9 +742,10 @@ passed after that output-format fix.
 - No measured garage IFC exists yet. Native Bonsai opening/editing of this
   workbench's export and the actual field fit have not been performed. IFC
   tessellation is verified through IfcOpenShell, not an independent authoring app.
-- Current initial geometry uses two rectangular repair boards around a
-  full-width access band and a separate uniform-overlap cover. Later side
-  infill is separate. Viewer framing, fasteners and pipe profiles are schematic;
+- Historical initial geometry used two rectangular repair boards around a
+  full-width access band and a separate uniform-overlap cover. Revision 42 uses
+  two rectangular boards around a full-width 8-inch band; provisional cover
+  supports are selected but overlap/fasteners and permanent access remain TBD. Viewer framing, fasteners and pipe profiles are schematic;
   no fastening detail, gypsum specification or future access mechanism is
   selected. Core obstacle/envelope screening uses bounding boxes.
 - A `preliminary_fit` is only a screening result. It does not certify service

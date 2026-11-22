@@ -10,7 +10,123 @@ with [one garage project record](../pilots/project-workbench/projects/garage-wal
 Repair stages do not each require a product. Keep program intent here and field
 state, functions, evidence and validation under the pilot.
 
-## Current direction — November 18
+## Current rectangular repair — November 21, revision 42
+
+The [current repair plan](../pilots/project-workbench/projects/garage-wall/repair-plan.md)
+retains a full-width provisional access band. Use the owner-reported 12½″ × 38″
+coverage and two rectangular boards around an 8″-high full-width band. Current
+lower/upper blanks are 12½″ × 16¼″ and 12½″ × 13¾″, retaining the prior band-bottom
+offset. Clear band is 11″ wide to the stud side. The single-panel/internal-cutout
+and two-L routes are superseded by revision 42 because of tooling/handling concerns.
+
+A separate provisional drywall cover attaches to the shared left backer and right
+stud, ending at the block wall. Left/top/bottom overlap and actual cover cuts remain
+unset; the cardboard/browser 1″ example gives 13½″ × 10″. Current repair board area
+is 2.6042 ft²; no sheet purchase count inferred. The package contains two drywall
+rectangles and three cardboard studies, with actual cover and future side pieces
+omitted while unresolved.
+
+Permanent access may trim top/bottom, add left/right backing and support small
+side pieces. Its opening and infill sizes remain TBD. The next hour trials current
+rectangles, cover landings and valve access. Rasping is complete; no installation
+or new physical trial is claimed.
+
+## Earlier panel stiffener study — November 21 (superseded)
+
+The earlier L/single-panel alternatives used two offset rib candidates to reduce
+flex while preserving a future cutting buffer. Strength and crack prevention were
+unverified. Revision 42 removes these ribs and narrow side rails from the current
+rectangular repair. Their historical BOM rows have zero required; permanent side
+backing remains a separate unsized later requirement.
+
+## Cavity routing and backing — November 21
+
+The owner requested an elbowed upper pipe continuing left at the earlier height,
+a shorter left backer and header support above the pipe. The viewer now depicts
+that arrangement with the earlier approximate 1″ top-tangent offset reused as a
+provisional panel-top reference. Profile/depth and member sections/gaps remain
+study assumptions. The [repair plan](../pilots/project-workbench/projects/garage-wall/repair-plan.md#backing-and-upper-plumbing)
+and BOM retain that distinction. A scene-notes toggle hides floating labels while
+preserving geometry and other controls.
+
+## Earlier cutback and inventory update — November 21
+
+The owner reports successful initial cutback: straighter edges, major rear saw
+damage removed and rear paper attached at the remaining edge. The prior damage
+issue is resolved; final opening dimensions await a rasp and edge finishing.
+Existing geometry remains a planning reference until remeasurement.
+
+The [field/inventory update](../pilots/project-workbench/projects/garage-wall/inventory-update.md)
+records confirmed tools, Ace purchases and use evidence, pending rasp/vacuum
+supplies, explicit absences and unaudited categories. Unknown equipment does not
+become a purchase requirement. Reusable inventory records now feed the report,
+CSV and BOM review without inventing exact counts or specification compatibility.
+The reported 20 demolition minutes have no confirmed work date or matched plan
+estimate; scheduling keeps them separate from morning capacity and calibration.
+At that point the next scopes were rasp acquisition and edge measurement. Both
+were subsequently reported complete; current trial scope is described above.
+
+## Controlled-cleanup preparation — November 19
+
+The owner wants area cleanup/controlled demolition preparation to progress
+while first-phase repair details develop. The [shopping/inventory checklist](../pilots/project-workbench/projects/garage-wall/controlled-demolition-shopping.md)
+and companion CSV list proposed one-worker PPE, containment/cleaning supplies,
+hand tools and optional extras. The canonical BOM includes the same 28 entries;
+existing ownership, orders and consumption remain unknown, so exact purchases
+are not invented. Vacuum acquisition explicitly includes borrowing/renting.
+Primary EPA/NIOSH/CPSC sources support the safety/material-context notes;
+quantities and hand-tool selection are practical planning judgments.
+
+A [source-linked pricing workbook](../pilots/project-workbench/projects/garage-wall/pricing/controlled-demolition-pricing.xlsx)
+now compares provisional Home Depot, Lowe's and Ace offers. It has 79 captured
+prices across 90 retailer slots, whole-package costs, editable inventory and
+explicit exclusions. Requested ZIP is 08854; local store price/stock remains
+unconfirmed. See its [scope/source notes](../pilots/project-workbench/projects/garage-wall/pricing/README.md).
+
+A new independent 60-minute inventory/staging plan precedes the existing
+60-minute cutback/header confirmation. This does not mark purchases, demolition,
+installation or actual effort. That historical pricing/source snapshot is revision 33; the current design is revision 42.
+
+## Top-header addition — November 19
+
+Add one horizontal drywall header backer at the full repair-hole top. Record
+it separately from shared left backing. A horizontal pipe TOP tangent is about
+1 in below the CURRENT full 35 in hole top (approximately 34 in above current
+bottom), not below the retained valve-access opening. Pipe depth/diameter/span,
+header section/end attachments and any upward cutback remain to establish.
+The viewer shows an elevation guide and an unresolved header reference instead
+of a guessed fitting/fastener clearance. Template dimensions remain provisional.
+The same one-hour follow-up now includes header/pipe checks; inventory is an
+optional second hour. Header addition was recorded at revision 31 and its next package at revision 32;
+the current design/package is revision 42.
+
+## Current field update — November 19
+
+The cardboard study was performed. Damage at/behind the existing left cut
+requires a 2½ in cleanup extension from the current ragged edge. Total repair
+panels are about 12 in wide including their right-stud portion. Opening height
+was about 10 in and comfortable, pending double-check; bottom elevation and
+cover overlap remain unconfirmed. Actual minutes were not supplied.
+
+The model now separates total panel width from clear width to the stud side.
+A 1 in stud landing is inferred/proposed (12 − 8½ − 2½), not measured; verify it.
+Using prior study y=14 and cover overlap=1, revised cardboard blanks are 13 × 15
+in lower, 13 × 12 in upper and 13 × 12 in cover. Nominal repair-board outlines
+are 12 × 14 and 12 × 11 in. Keep 1 in LEFT/outer TOP/BOTTOM tape margins and
+**zero RIGHT**: panel width already includes the stud landing. Updated
+[DXF/SVG package](../pilots/project-workbench/projects/garage-wall/baseline/cut-package.zip)
+and viewer use the latest saved revision (current header update: 31). Gross envelope area is 2.9167 ft² per layer;
+top+left reference run is 47 in, neither a stock cut nor a purchase quantity.
+
+Work now extends behind the slop sink. The owner expects reachable hardware
+regions near sink-top height and at candidate 16/24 in spacing below. No
+fastening schedule is selected. The next provisional hour confirms the widened
+sound edge, actual panel/stud landing, opening placement and driver reach;
+inventory is optional second-hour work. The original study plan is complete
+with reported findings; survey and installed-cover trial remain open. See the
+[updated work card](../pilots/project-workbench/projects/garage-wall/mock-up-study.md).
+
+## Previous direction — November 18 (superseded where updated above)
 
 The initial repair uses **two detachable rectangular boards above and below a
 full-width provisional access opening**, with a **third temporary screwed-on

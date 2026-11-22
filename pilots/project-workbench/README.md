@@ -1,31 +1,54 @@
 # Physical project workbench
 
-A local project record connecting tasks, issues, materials and spatial models.
-The first real project is the owner's garage drywall repair and tight valve
-access. This is one reusable workbench; repair stages are tasks and BOM entries,
-not separate products.
+A local project record connecting progress, issues, materials, equipment and spatial
+models. The first field project is the garage wall repair. Stages are tasks and BOM
+entries within one workbench, not separate products.
 
-Start with the [field worksheet](projects/garage-wall/field-worksheet.md) and
-[project summary](projects/garage-wall/baseline/summary.md). The accepted next
-session is the [one-hour cardboard study](projects/garage-wall/mock-up-study.md),
-with a field sequence and results sheet; inventory is an optional second hour.
-The record contains
-owner-reported pipe replacement, photo context and quick measurements of the full
-hole: approximately 8.5 in wide by 35 in high, with 9 in width expected after
-straightening. These describe the repair boundary; the retained access opening,
-stock and access feasibility remain unresolved. Existing drywall thickness is
-reported as **one 5/8 in layer**, without visible markings; board type is unidentified.
-A laundry room lies beyond the repair wall. The block wall is perpendicular on
-the right, not behind the repair; the garage/laundry separation detail remains open.
-Field references now also locate the cavity depth, slop sink edge gap, right
-stud/block-wall context, pipe offset/projection and valve pivot. See the summary
-for their distinct reference surfaces and the two derived position conversions.
+The [current repair plan](projects/garage-wall/repair-plan.md) uses a provisional
+**12½″ × 38″ coverage envelope** with two rectangular panels around an **8″-high
+full-width access band**. At the retained 16¼″ bottom offset, lower/upper boards
+are **12½″ × 16¼″** and **12½″ × 13¾″**; the clear band is **11″ × 8″** to the right
+stud side. Leave side pieces out now. A separate removable drywall cover spans
+the shared left backer and right stud, ending at the block wall. Actual cover
+overlap/cuts and support/fastener fit remain to verify. Keep screws exposed and
+finish later. Permanent access may require top/bottom trimming, left/right backing
+and small side infill; its dimensions and quantities remain TBD. The two-L and
+single-panel/internal-cutout routes are superseded.
 
-The initial stage is now two removable, unfinished repair boards around a
-full-width provisional opening and a third cover attached to the existing right
-stud and shared left backer. Side infill is deferred and may reuse suitable offcuts. Screw heads stay accessible.
-Finishing supplies and the permanent access design are in the later phase;
-layout, support details and installed access fit remain to establish.
+Start with the [field worksheet](projects/garage-wall/field-worksheet.md),
+[summary](projects/garage-wall/baseline/summary.md) and
+[current cut package](projects/garage-wall/baseline/cut-package.zip).
+The existing wall has a single unmarked ⅝″ layer; laundry room beyond, block wall
+perpendicular on the right. Board/assembly compatibility remains to establish.
+Rasping is complete. No installed repair board/header or successful physical access
+trial is claimed.
+
+## Inventory and shopping
+
+[Equipment inventory](projects/garage-wall/baseline/inventory.md) and
+[CSV](projects/garage-wall/baseline/inventory.csv) distinguish confirmed availability,
+pending acquisitions, explicit absence and unaudited equipment. Evidence separates
+owner report, purchase and field use; minimum counts remain distinct from exact
+counts and specification fit. The rasp is now confirmed by use. Compatible vacuum
+bags and an upgraded filter remain pending/unverified. Inventory feeds BOM reviews
+and drawing packages without turning unknown equipment into automatic purchases.
+Automatic household-wide inventory synchronization is not implemented.
+
+The [November 19 checklist](projects/garage-wall/controlled-demolition-shopping.md)
+and [price workbook](projects/garage-wall/pricing/controlled-demolition-pricing.xlsx)
+are historical comparisons. Ownership has since changed; those totals are not
+paid amounts or a current shopping budget. Pricing/stock for ZIP 08854 remains
+unconfirmed locally. See the [pricing sources/rebuild notes](projects/garage-wall/pricing/README.md).
+
+The upper cavity pipe is now an elbow and leftward run in the viewer. Its earlier
+1″ top-gap reference is explicitly provisional on the new panel outline. The left
+backer stops below the crossing and an above-pipe header supports the top edge;
+BOM notes distinguish these example dimensions from stock cuts. Hide the repair
+boards to inspect it, and use **Show notes in 3D view** for annotation visibility.
+
+Earlier panel-rib and handling-brace studies are superseded. The current rectangular
+boards require no narrow side rails or internal cutout. Their old BOM rows have
+zero required; future permanent-access backing is a separate unsized later line.
 
 ## Run
 
@@ -50,8 +73,8 @@ and 0 for a valid record that may still have unknowns; inspect the statuses.
 ## Three.js spatial study
 
 The [interactive viewer](web/README.md) adds orbit/front/side views, the sourced
-handle motion, rectangular upper/lower repair boards, optional later side infill, a full-width
-removable cover and separate initial/later material areas. From
+handle motion, two rectangular repair boards, full-width band and provisional
+removable cover (overlap/fasteners TBD). Blank and installed net areas are separate. From
 `pilots/project-workbench/web`, run `npm ci` then `npm run dev`;
 open **http://127.0.0.1:5174/**. Requires Node 22.12+ and the Python core above.
 It is a local geometric study, with editable and labeled position/profile
@@ -59,8 +82,9 @@ assumptions. Candidate settings do not change the canonical project or constitut
 a cutting plan or clearance approval. See its README for build/test commands.
 
 The **Cut lists & BOM** tab reads canonical cut lists and materials from the
-saved revision. The cardboard study adds a 1 in tape margin on existing-wall
-edges only; nominal drywall outlines stay unchanged. Download the cut-list/BOM
+saved revision. Per-edge cardboard margins are 1 in LEFT and outer TOP/BOTTOM,
+zero RIGHT and at access-facing edges. The full panel width already includes
+its right-stud landing; nominal drywall outlines are separate from tape margins. Download the cut-list/BOM
 CSVs or the [current drawing package](projects/garage-wall/baseline/cut-package.zip).
 It contains DXFs/SVGs, lists, source and hash manifest. Unresolved actual drywall
 cuts remain TBD and are omitted from drawings. Unsaved model edits affect only
@@ -80,14 +104,17 @@ inputs separately from field measurements; canonical values override them when
 known. See [viewer package details](web/README.md#cut-lists-bom-and-drawing-package).
 
 The canonical record is [project.json](projects/garage-wall/project.json).
-Its sourced `repair_strategy` selects `top_bottom_deferred_sides`: `fixed_area`
-is the two initial full-width rectangles, `cover_area` covers the full access
-band with overlap, and `side_infill_area` is a separate later BOM basis. Initial
-geometry/takeoff needs opening height/elevation, but can leave future opening
-width/left offset unknown. Core drawings and IFC export use the two initial
-rectangles and separate cover; side infill is excluded from that initial export.
-Without this strategy, the existing complete-repair area partition remains
-available for other records. Backing and fastener suitability are still unverified.
+Its `repair_strategy.layout` is `top_bottom_deferred_sides`, with
+`defer_side_infill_dimensions` true and `cover_right_edge` set to `repair_boundary`.
+The initial boards have **2.6042 ft²** combined area. The cover overlaps left/top/
+bottom and ends at the right repair boundary; actual overlap and cover area are
+unknown. The cardboard/browser example uses 1″, giving a 13½″ × 10″ cover.
+The package has two drywall rectangles and three cardboard studies; actual cover
+and future side pieces are omitted until sized. `opening_x`/`opening_width` remain
+unknown for the future narrowed opening; the current band width derives from the
+panel width minus stud landing. Future side-infill height/area also remains unknown,
+because the permanent design may change top/bottom edges. Historical L/single-panel
+records and their CAD/IFC profiles remain supported. IFC still requires cover overlap.
 
 Commands below illustrate the syntax; **the numbers are examples, not site
 measurements**. Use a copy of the project when trying them out:
@@ -126,17 +153,12 @@ per plan**, including setup, notes and cleanup, and **about two hours each
 available morning**. This is a non-emergency project; the schedule is provisional
 and carries no promised finish date. See the [morning work card](projects/garage-wall/baseline/morning.md).
 
-The current morning proposal is **one hour for the accepted cardboard study**
-and an **optional hour for material inventory**. Garage/laundry repair and
-access-cover separation-detail review retains a 30-minute allowance for
-another session, with its original hour estimate preserved. The original broad surveys and the
-later interference review are deferred. That review retains its original
-60-minute estimate and last 30-minute remaining estimate without claiming
-completion or actual effort. Stud relief is rejected, and further valve model
-hunting is not needed: the owner reversed the existing handle 180 degrees and
-reports no clash. The cavity is fully dry and the new system has no leaks per
-owner; baseline condition evidence is complete. The rest of the repair stays in
-the task backlog until useful one-hour scopes can be defined.
+The current proposal is one hour to trial the rectangular panels, full-width
+access band, cover supports and driver reach, then one hour for remaining stock
+and compatible vacuum supplies. Rasp acquisition is complete by demonstrated availability; no acquisition
+or rasping minutes were supplied. The prior 20 demolition minutes remain undated
+reported effort, without a fabricated matching plan estimate. Undated unplanned
+work contributes to total actuals rather than an assumed morning's budget.
 
 ```bash
 python3 -m workbench morning
@@ -213,10 +235,14 @@ Gross envelope modeling needs only repair width and height. `repair_envelope`
 returns per-layer gross area, perimeter and individual edge reference runs,
 independent of the access layout. These are reported separately from the net BOM;
 they never become backing stock cuts, sheet orders or an access-fit claim.
-The current 9 × 35 in study gives 2.1875 ft² per layer; the reported top/left
-backing need corresponds to 44 in of reference edge run before detailing.
-With an overlapping separate cover, combined board area exceeds the gross
-footprint; a footprint-sized offcut alone is not automatically sufficient.
+The current 12.5 × 38 inch envelope gives 3.2986 ft² gross per layer.
+The two rectangles around an 8-inch-high band total 2.6042 ft². The confirmed
+1.5-inch stud landing is included in both boards; clear band width is 11 inches.
+The current cover ends at the right repair boundary, with left/top/bottom overlap
+still unknown. Historical staged records without that boundary setting retain
+symmetric overlap about the clear band. Net installed area, rectangular blank
+bounds and purchased-sheet area remain distinct; offcut recovery and nesting
+are not assumed.
 
 The model's datum is the bottom-left of a **chosen rectangular cutback**, at
 the finished wall face: x right, y up, z toward the garage. Negative z is inside
@@ -236,10 +262,13 @@ record sourced descriptions such as an identified obstruction or adjacent stud/
 wall context. Derived position conversions are labeled as calculations rather
 than independent measurements. These do not automatically become collision boxes.
 
-Cutback width/height and an offset rough-opening rectangle define non-overlapping
-fixed board strips around a real void. These strips are a geometric partition,
-**not a joint/support/cutting recommendation**. The temporary cover study assumes
-a separate surface-mounted rectangle with uniform overlap on each edge. A cover
+Historical `two_l_panels` records remain supported. That strategy constructs complementary six-vertex L profiles around
+a real access void; the DXF/SVG and optional IFC exports preserve their notches.
+Legacy complete-repair records partition the surrounding board into non-overlapping
+rectangular strips. These strips are a geometric partition,
+**not a joint/support/cutting recommendation**. Legacy complete-repair cover
+studies use a surface-mounted rectangle with uniform overlap on each edge; the
+current staged cover instead stops at the right repair boundary. A cover
 extending beyond the modeled cutback is flagged for a larger wall/support model,
 rather than assumed supported by adjacent wall.
 
