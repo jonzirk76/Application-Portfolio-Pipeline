@@ -29,7 +29,7 @@ Use these stable scopes rather than inventing synonyms:
 | `ans-api` | Enclosure import, drawing package, and audit endpoints |
 | `ans-web` | Enclosure review workspace and browser verification |
 | `ans-demo` | Reproducible enclosure reports and walkthrough capture |
-| `workbench` | Physical project records, progress, BOM, spatial models and validation in `pilots/project-workbench/` |
+| `workbench` | Project workbench: field records, inventory, scheduling, BOM, repair geometry, cut packages, pricing and viewer in `pilots/project-workbench/` |
 
 The pilot root is `pilots/fluidstack-change-auditor/`; the ANS extension currently
 shares that runtime through adjacent `enclosure/`, API, and web modules. For another pilot, establish
@@ -42,7 +42,29 @@ Examples:
 feat(fluidstack-engine): trace IFC revisions to BOM and PO changes
 fix(fluidstack-web): pin Vite for CPUs without BMI2
 docs(fluidstack): record the remaining Bonsai authoring gate
+feat(workbench): track field inventory and deferred repair cuts
 ```
+
+## Project workbench boundaries
+
+Use `workbench` for the physical project pilot at `pilots/project-workbench/`,
+including its garage-repair records. Use `program` for cross-pilot planning in
+`docs/`, and `repo` for this policy or repository-wide guidance.
+
+- Commit reusable model/report/drawing changes with their synthetic tests before
+  viewer and field-record consumers. Keep the existing enclosure renderer's
+  changes under `ans-engine` when it is the primary subsystem affected.
+- Keep a canonical project revision, its generated baseline and viewer tests
+  together when those tests depend on that field snapshot. Include the field
+  plan and worksheet needed to interpret the revision. Do not turn a design
+  change into a claim of completed physical work.
+- Keep pricing tools and dated quote/workbook snapshots separate from repair
+  geometry when they can be reviewed independently. Preserve source links,
+  hashes and historical pricing dates; unknown inventory is not zero stock.
+- Version deliberate review artifacts in `projects/*/baseline/` and dated
+  pricing packages with their source. Keep `.history/`, `build/`, web `dist/`,
+  generated `public/data/`, environments, dependencies and test captures out
+  of commits. Record software checks separately from unresolved field fit.
 
 ## Bodies
 
