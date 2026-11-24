@@ -53,7 +53,69 @@ def rectangular_phase():
     return validate(p)
 
 
+def true_size_case():
+    p = rectangular_phase()
+    p['mockup_study'].update(tape_overlap=0, tape_margins=dict.fromkeys(
+        ('left', 'right', 'top', 'bottom'), 0), include_backing=True)
+    p['repair_strategy']['backing_design'] = dict(
+        status='proposed', source='Synthetic backing', pipe_top_gap=1, pipe_radius=.3125,
+        elbow_radius=1, pipe_center_z=-1.55, left_run_extension=4, left_pipe_gap=1,
+        backer_width=2.5, backer_thickness=.75, header_pipe_gap=.25, header_height=2.5)
+    return validate(p)
+
+
 class CutTests(unittest.TestCase):
+    def test_true_size_templates_include_saved_backing_and_track_design_changes(self):
+        p = true_size_case()
+        before = copy.deepcopy(p)
+        cuts = cut_lists(p)
+        self.assertEqual([(r['width'], r['height']) for r in cuts['cardboard']],
+                         [(12.5, 16.25), (12.5, 13.75), (13.5, 10), (2.5, 35.375), (11, 2.5)])
+        self.assertTrue(all(not any(r['margins'].values()) for r in cuts['cardboard']))
+        self.assertEqual([r['thickness'] for r in cuts['backing']], [.75, .75])
+        self.assertEqual([r['reference_thickness'] for r in cuts['cardboard'][-2:]], [.75, .75])
+        self.assertIsNone(cuts['drywall'][2]['width'])  # Cover example isn't a final cut.
+        self.assertEqual(p, before)
+        p['measurements']['patch_height']['value'] += 1
+        p['repair_strategy']['right_stud_landing']['value'] += .25
+        updated = cut_lists(validate(p))
+        self.assertEqual(updated['backing'][0]['height'], 36.375)
+        self.assertEqual(updated['backing'][1]['width'], 10.75)
+
+    def test_backing_templates_keep_missing_inputs_unknown_and_export_csv(self):
+        p = true_size_case()
+        with tempfile.TemporaryDirectory() as temp:
+            write_report(p, temp, SEED)
+            rows = list(csv.DictReader(io.StringIO((Path(temp)/'cut-list.csv').read_text())))
+            wood = [r for r in rows if r['stage'] == 'backing']
+            self.assertEqual([(r['width'], r['height']) for r in wood], [('2.5', '35.375'), ('11.0', '2.5')])
+            template = next(r for r in rows if r['stage'] == 'cardboard' and r['id'] == 'left-backer')
+            self.assertEqual((template['represents'], template['reference_thickness']), ('wood', '0.75'))
+        del p['repair_strategy']['backing_design']
+        self.assertTrue(all(r['status'] == 'unknown' and r['width'] is None for r in cut_lists(validate(p))['backing']))
+        p['mockup_study']['include_backing'] = 'yes'
+        with self.assertRaises(ValueError):
+            validate(p)
+
+    @unittest.skipUnless(importlib.util.find_spec('ezdxf'), 'Optional CAD runtime')
+    def test_true_size_package_has_no_duplicate_outline_and_includes_backing(self):
+        import ezdxf
+
+        from workbench.cut_package import build_package
+
+        archive, manifest = build_package(true_size_case())
+        self.assertEqual(len(manifest['drawings']), 9)
+        self.assertEqual(len([r for r in manifest['drawings'] if r['stage'] == 'backing']), 2)
+        with zipfile.ZipFile(io.BytesIO(archive)) as package:
+            for row in manifest['drawings']:
+                doc = ezdxf.read(io.StringIO(package.read(row['files']['dxf']).decode()))
+                self.assertEqual(doc.units, ezdxf.units.IN)
+                self.assertFalse(doc.audit().has_errors)
+                self.assertEqual(len(doc.modelspace().query('LWPOLYLINE[layer=="W-DRYWALL-MARK"]')), 0)
+                points = list(doc.modelspace().query('LWPOLYLINE[layer=="W-CUT"]')[0].get_points('xy'))
+                self.assertEqual(max(x for x, y in points)-min(x for x, y in points), row['width'])
+                self.assertEqual(max(y for x, y in points)-min(y for x, y in points), row['height'])
+
     def test_rectangles_defer_all_side_sizes_and_cover_stops_at_right_wall(self):
         p = rectangular_phase()
         cuts = cut_lists(p)

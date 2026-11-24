@@ -11,6 +11,8 @@ def validate_mockup(p):
         raise ValueError("Mock-up study needs proposed status and a source")
     for key in ("opening_height", "opening_y", "cover_overlap", "tape_overlap"):
         number(study[key], f"mockup_study.{key}", positive=key == "opening_height")
+    if not isinstance(study.get("include_backing", False), bool):
+        raise ValueError("Mock-up include_backing must be a boolean")
     margins = study.get("tape_margins")
     if margins is not None:
         if set(margins) != {"left", "right", "top", "bottom"}:
@@ -25,6 +27,51 @@ def validate_mockup(p):
 
 
 def cut_lists(p):
+    result = panel_cut_lists(p)
+    if p.get("mockup_study", {}).get("include_backing"):
+        result["backing"] = backing_cut_rows(p)
+        for row in result["backing"]:
+            result["cardboard"].append({
+                **row, "title": row["title"] + " template", "material": "cardboard",
+                "represents": "wood", "reference_thickness": row["thickness"], "thickness": None,
+            })
+    return result
+
+
+def backing_cut_rows(p):
+    """Full-size faces derived from the saved backing study, not stock allowances."""
+    design = p.get("repair_strategy", {}).get("backing_design")
+    W, H = (p["measurements"][key]["value"] for key in ("patch_width", "patch_height"))
+    landing = p.get("repair_strategy", {}).get("right_stud_landing", {}).get("value")
+    missing = []
+    for key, value in (("backing_design", design), ("patch_width", W),
+                       ("patch_height", H), ("right_stud_landing", landing)):
+        if value is None:
+            missing.append(key)
+    sizes = [(None, None), (None, None)]
+    if not missing:
+        sizes = [(design["backer_width"], H-design["pipe_top_gap"]
+                  -2*design["pipe_radius"]-design["left_pipe_gap"]),
+                 (W-landing, design["header_height"])]
+    rows = []
+    for (identifier, title), (width, height) in zip(
+        (("left-backer", "Shared left backer"), ("top-header-backer", "Top header backer")), sizes
+    ):
+        invalid = any(value is not None and value <= 0 for value in (width, height))
+        rows.append(dict(
+            id=identifier, title=title, quantity=1, material="wood", shape="rectangle",
+            width=None if invalid else width, height=None if invalid else height,
+            nominal_width=None if invalid else width, nominal_height=None if invalid else height,
+            thickness=design["backer_thickness"] if design else None,
+            margins=dict.fromkeys(("left", "right", "top", "bottom"), 0),
+            missing=missing, study_inputs=["backing_design"],
+            status="invalid" if invalid else "unknown" if missing else "proposed",
+            notes="Full-size face template / proposed wood cut. Verify actual section, pipe clearance and support fit before final wood cuts. Cardboard does not reproduce wood thickness.",
+        ))
+    return rows
+
+
+def panel_cut_lists(p):
     """Return partial cut sizes without substituting study sizes for drywall.
 
     The cardboard study uses canonical measurements where present, otherwise

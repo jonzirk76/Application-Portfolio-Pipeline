@@ -681,9 +681,10 @@ def write_report(p, out, source):
         "nominal_width", "nominal_height", "status", "missing", "study_inputs",
         "margin_left", "margin_right", "margin_top", "margin_bottom", "revision", "source_sha256",
         "shape", "outline", "notch", "net_area_ft2", "opening", "cut_guide", "cut_sequence", "notes",
+        "represents", "reference_thickness",
     ], extrasaction="ignore", lineterminator="\n")
     cut_writer.writeheader()
-    for stage in ("drywall", "cardboard", "later", "stiffeners"):
+    for stage in ("drywall", "cardboard", "backing", "later", "stiffeners"):
         for row in report["cut_lists"].get(stage, []):
             export = {**row, "stage": stage, "revision": p["revision"], "source_sha256": digest(p)}
             export.update({f"margin_{edge}": value for edge, value in row.get("margins", {}).items()})

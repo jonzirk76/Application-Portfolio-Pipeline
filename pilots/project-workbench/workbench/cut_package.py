@@ -37,7 +37,7 @@ def build_package(p):
         vertices = ' '.join(f'{px},{sheet.height-py}' for px, py in placed)
         sheet.svg.append(f'<polygon points="{vertices}" fill="none" '
                          f'stroke="{sheet.colors[layer]}" stroke-width="0.3"/>')
-    for stage in ('drywall', 'cardboard', 'later', 'stiffeners'):
+    for stage in ('drywall', 'cardboard', 'backing', 'later', 'stiffeners'):
         for row in cuts.get(stage, []):
             if row['status'] in ('unknown', 'invalid', 'not_required') or None in (row['width'], row['height']):
                 omitted.append({'stage': stage, 'id': row['id'], 'status': row['status'],
@@ -57,7 +57,7 @@ def build_package(p):
                 sheet.rect(x, y, w, h, 'W-CUT')
             sheet.dimension((x, y), (x+w, y), (x, y-2.5))
             sheet.dimension((x, y), (x, y+h), (x-2.5, y), True)
-            if stage == 'cardboard' and row['id'] != 'temporary-cover':
+            if stage == 'cardboard' and row['id'] != 'temporary-cover' and any(row['margins'].values()):
                 margins = row['margins']
                 if row.get('nominal_outline'):
                     polygon(sheet, row['nominal_outline'], x, y, 'W-DRYWALL-MARK')
@@ -89,6 +89,9 @@ def build_package(p):
                     sheet.text(x, y+h+3, 'CUT FINISHED-SIZE TEMPLATE OPENING / ALSO CHECK INTACT-PANEL CLEARANCE', 0.45)
             if stage == 'stiffeners':
                 sheet.text(x, y+h+2, f"PLYWOOD CANDIDATE / {row['thickness']:g} IN THICK / ATTACHMENT TBD", 0.55)
+            if stage == 'backing' or row.get('represents') == 'wood':
+                thickness = row.get('reference_thickness', row['thickness'])
+                sheet.text(x, y+h+2, f"WOOD FACE / {thickness:g} IN STOCK THICKNESS / FIELD FIT BEFORE FINAL CUT", 0.45)
             if row.get('notch'):
                 notch = row['notch']
                 sheet.text(x, y+h+3, f"L PANEL / {notch['corner'].upper()} DRYWALL NOTCH "
@@ -147,8 +150,9 @@ def build_package(p):
         "DXF model space uses inches at 1:1. SVGs are dimensioned review previews; "
         "their page scaling is not a full-size cutting template.\n\n"
         "Cardboard sheets use the per-edge tape margins in cut-lists.json/CSV. "
-        "W-CUT is the outer cardboard cut; W-DRYWALL-MARK is the actual drywall outline "
-        "to draw inside it. Access-facing edges have no added tape margin. The right "
+        "W-CUT is the outer cardboard cut. When all saved margins are zero, this is "
+        "the true-size part face; no duplicate outline is drawn. When margins are added, "
+        "W-DRYWALL-MARK is the actual drywall outline to draw inside it. Access-facing edges have no added tape margin. The right "
         "repair edge has no extra margin when its saved allowance is zero; panel width "
         "already includes its stud landing. Cover size "
         "already includes its design overlap and gets no extra tape allowance.\n\n"
@@ -157,6 +161,10 @@ def build_package(p):
         "drawings use canonical design dimensions only. Omitted/unresolved parts are "
         "listed in manifest.json; no missing dimension is substituted into a drywall drawing.\n\n"
         + sequence_note
+        + "Backing sheets and their cardboard templates, when present, derive from the "
+        "saved backing study. They are proposed true-size faces for field checking before "
+        "final wood cuts, not stock purchase lengths or confirmed fit. Cardboard does not "
+        "reproduce the wood thickness.\n\n"
         + "Stiffener sheets, when present, are candidate plywood rib cuts with attachment and "
         "material selection unresolved. Their setbacks reserve only the labeled vertical buffer; "
         "future opening size and crack resistance are unverified.\n\n"
