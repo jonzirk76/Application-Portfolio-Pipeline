@@ -10,7 +10,7 @@ with [one garage project record](../pilots/project-workbench/projects/garage-wal
 Repair stages do not each require a product. Keep program intent here and field
 state, functions, evidence and validation under the pilot.
 
-## Current rectangular repair — November 21, revision 42
+## Current rectangular repair — November 23, revision 45
 
 The [current repair plan](../pilots/project-workbench/projects/garage-wall/repair-plan.md)
 retains a full-width provisional access band. Use the owner-reported 12½″ × 38″
@@ -22,9 +22,12 @@ and two-L routes are superseded by revision 42 because of tooling/handling conce
 A separate provisional drywall cover attaches to the shared left backer and right
 stud, ending at the block wall. Left/top/bottom overlap and actual cover cuts remain
 unset; the cardboard/browser 1″ example gives 13½″ × 10″. Current repair board area
-is 2.6042 ft²; no sheet purchase count inferred. The package contains two drywall
-rectangles and three cardboard studies, with actual cover and future side pieces
-omitted while unresolved.
+is 2.6042 ft². Stock acquisition is planned separately from final cuts and may
+proceed before mockup completion; no purchase is reported. Revision 45 removes
+all mockup tape margins and includes full-size left-backer/header faces before
+final wood cuts. The package contains two drywall rectangles, five cardboard
+studies and two proposed backing drawings, with actual cover and future side
+pieces omitted while unresolved. Cardboard does not reproduce material thickness.
 
 Permanent access may trim top/bottom, add left/right backing and support small
 side pieces. Its opening and infill sizes remain TBD. The next hour trials current
