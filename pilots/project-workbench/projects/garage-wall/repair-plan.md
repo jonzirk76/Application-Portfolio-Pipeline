@@ -1,6 +1,12 @@
 # Two rectangular repair panels and a full-band cover
 
-November 21, 2026 · revision 42 · provisional design, no drywall installation reported.
+November 23, 2026 · revision 45 · provisional design, no drywall installation reported.
+
+**Next:** [mockup and purchase kit](purchase-and-mockup.md),
+[store-cut card](store-cut-card.md) and [November 23 morning plan](morning-2026-11-23.md).
+Purchase stock at the planned Chester Ace trip even if the mockup is incomplete;
+use oversized blanks for home adjustments. Cutting service, stock and transport
+remain to confirm. The purchase update does not change the geometry below.
 
 Use two **⅝″ rectangular drywall pieces** above and below an **8″-high full-width
 access band**. Leave both side pieces out completely. This supersedes the two-L,
@@ -12,7 +18,7 @@ straight shop-cut edges for the two panel edges bordering the band.
 Retain the **12½″ × 38″** full repair footprint, including the **1½″ right-stud
 landing**, with right edge at the perpendicular block wall. Retain the prior
 provisional opening bottom **16¼″ above the repair bottom**; owner did not request
-a vertical relocation. Confirm fit before ordering/cutting.
+a vertical relocation. Confirm fit before final panel cuts; buying stock can proceed.
 
 | Part/reference | Proposed dimensions or location |
 | --- | --- |
@@ -87,12 +93,16 @@ initial repair. Review the final seams and finishing with that design.
 [Cut list](baseline/cut-list.csv) · [DXF/SVG package](baseline/cut-package.zip)
 · [Layout](baseline/layout.svg) · [BOM](baseline/bom.csv) · [Inventory](baseline/inventory.md)
 
-The package contains **two rectangular drywall drawings** and **three cardboard
-studies**, including the example cover. Actual drywall cover and future side pieces
+The package contains **two rectangular drywall drawings**, **five cardboard
+studies** and **two proposed wood-backing drawings**. Cardboard includes both
+repair panels, the example cover, the shared left backer and header. Actual drywall cover and future side pieces
 are unresolved and omitted. No notches, interior opening contours or rib drawings.
-Cardboard repair templates add 1″ left and outer bottom/top only, zero right and
-at the band-facing edges: lower **13½″ × 17¼″**, upper **13½″ × 14¾″**. The nominal
-drywall outline is marked inside. Cover gets no extra tape margin. DXF model space
+All cardboard templates now have **zero tape margins**: lower **12½″ × 16¼″**,
+upper **12½″ × 13¾″**, cover example **13½″ × 10″**, left backer **2½″ × 35⅜″**
+and header **11″ × 2½″**. The cover retains its design-overlap example; removing
+tape margins does not select final cover overlap. Wood cuts remain provisional:
+check these true-size faces against plumbing/supports, plus actual ¾″ thickness,
+before final material cuts. DXF model space
 is 1:1 inches; SVG page previews are not full-size templates.
 
 The viewer defaults to the two boards and clear band. **Show provisional cover
@@ -100,9 +110,11 @@ The viewer defaults to the two boards and clear band. **Show provisional cover
 boards** and **Show notes in 3D view** remain available. Internal-cutout, side-infill
 and rib controls are hidden for this phase. Candidate changes do not edit saved cuts.
 
-The next provisional morning remains **about one hour** for rectangular template,
-cover/support and valve-access trial, followed by **about one hour** of stock and
-compatible vacuum-consumable inventory. Record partial findings and carry them
-forward. Wall/garage-laundry assembly compatibility remains open. Existing dryness,
+The November 23 provisional morning has **about one hour** for rectangular template,
+cover/support and valve-access trial, plus **about one hour** for purchasing repair
+stock and later-use compound/tape. The trip is independent of mockup completion;
+travel and queues may exceed its estimate. A full inventory audit and compatible
+vacuum-consumable checks remain separate undated work. Record partial findings and
+actual time, carrying unfinished work forward. Wall/garage-laundry assembly compatibility remains open. Existing dryness,
 no-leak and handle-reversal evidence is retained; no new work duration or completed
 physical access trial is inferred.

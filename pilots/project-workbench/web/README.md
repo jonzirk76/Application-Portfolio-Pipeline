@@ -61,8 +61,11 @@ Canonical drywall has two rectangular repair blanks, **12½″ × 16¼″** and
 No side pieces, notches or internal cutout. Actual cover overlap/cut size remains
 unknown and has no drywall drawing. Future side sizes await permanent access design.
 
-Cardboard adds 1″ left and the exterior bottom/top only, zero right and at the
-band edges. Blanks are **13½″ × 17¼″ / 13½″ × 14¾″**. The provisional cover example
+Cardboard has **zero added tape margins**. Panel blanks are the true-size
+**12½″ × 16¼″ / 12½″ × 13¾″** faces. Backing templates are **2½″ × 35⅜″** left
+and **11″ × 2½″** header, derived from the saved backing study. The separate wood
+cut table retains the proposed **¾″ thickness**; cardboard checks only the face.
+The provisional cover example
 is **13½″ × 10″**, using 1″ left/top/bottom overlap and ending flush at the right repair
 edge. It receives no tape margin. This example does not select a drywall cover cut.
 
@@ -169,7 +172,8 @@ Twelve synthetic JS cases cover motion/depth datums, historical strategies,
 registered pivot preservation, current rectangle/band quantities, absent side pieces
 and a cover stopping at the right boundary. Playwright checks WebGL rendering,
 valve motion, board/cover visibility and removal, notes toggle, mobile layout,
-canonical/candidate isolation, five-drawing download hashes and stale rejection.
+canonical/candidate isolation, true-size panel/backing tables, nine-drawing download
+hashes and stale rejection.
 
 Core checks verify geometry, deferred unknown dimensions, actual/cardboard cover
 sizes, simple audited DXF contours, deterministic packages and historical IFC

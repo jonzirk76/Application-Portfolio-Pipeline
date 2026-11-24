@@ -1,6 +1,10 @@
 # Cardboard study — upper/lower boards and temporary cover
 
-**Current November 21 revision 42:** the [repair plan](repair-plan.md) uses two
+**Current November 23 revision 45:** all current mockups use true-size part faces
+with zero added tape margin, including left-backer and header templates. The
+margin instructions in the historical studies below are superseded. Use the [next mockup/purchase kit](purchase-and-mockup.md)
+and [dated morning plan](morning-2026-11-23.md). Purchasing stock need not await
+the trial. The unchanged [repair plan](repair-plan.md) uses two
 rectangular panels around an 8″-high full-width band, with side infill deferred
 until permanent access is selected. Its dimensions and support registration supersede
 the older rectangular study below. The single-panel/two-L routes are also superseded.

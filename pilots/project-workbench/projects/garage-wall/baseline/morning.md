@@ -6,17 +6,9 @@ Target: about 60 minutes per plan; about 120 minutes per morning when available.
 
 This is a non-emergency project. These are provisional scopes, not deadlines. Include setup, recording and cleanup inside each timebox. If a scope does not fit, stop at a sensible point, record partial progress and carry it forward.
 
-Proposed work: 120 min. Recorded on this date: not evaluated for an undated proposal. Unallocated budget: 0 min.
+Proposed work: 90 min. Recorded on this date: not evaluated for an undated proposal. Unallocated budget: 30 min.
 
-## 1. Trial rectangular panels, full-width band and provisional cover supports — 60 min
-
-Plan `confirm-widened-boundary` · original estimate 60 min.
-
-Scope: Within one provisional hour: retain the 16.25-inch bottom offset unless fit calls for change; trial two rectangular templates around an 8-inch-high full-width band. Check full valve operation, shared left backer/right stud cover landings, overlap, driver reach and upper pipe/header clearance. Mark straight shop-cut band-facing edges. No side pieces, internal cutout or handling brace. Record partial findings and cover dimensions before cutting actual cover.
-
-Deliverable: Panel/band fit findings and measured or explicitly provisional cover landings/overlap; final side backing and infill remain deferred.
-
-## 2. Finish stock audit and confirm vacuum consumables — 60 min
+## 1. Finish stock audit and confirm vacuum consumables — 60 min
 
 Plan `inventory-stock` · original estimate 60 min.
 
@@ -24,9 +16,18 @@ Scope: Use the recorded inventory before buying more tools. Check compatible DXV
 
 Deliverable: Compatibility notes and remaining stock counts or explicit unknowns.
 
+## 2. Review garage/laundry repair and access-cover detail — 30 min
+
+Plan `confirm-wall-condition` · original estimate 60 min.
+
+Scope: Reuse confirmed laundry-room adjacency, one existing 5/8 inch garage-side drywall layer without markings, fully dry cavity, no leaks, and clash-free reversed existing handle. Review applicable garage/laundry separation requirements and repair/access-cover detail using local context when available. Do not repeat completed leak/dryness questions, pursue replacement handles or investigate rejected stud relief. No board type, hourly wall rating, mandatory rated door or approved screwed-cover detail is assumed. Record the remaining decision or specific unknowns within the provisional 30-minute allowance.
+
+Deliverable: Sourced wall/cover separation-detail decision or clearly scoped remaining question; supplied field facts retained.
+
 ## Other proposed work
 
-- Review garage/laundry repair and access-cover detail (`confirm-wall-condition`): Outside remaining morning budget; carry forward or split scope.
+- Trial current templates and note home-trim or store-cut changes (`confirm-widened-boundary`): Dated 2026-11-23; request that morning to include it; Outside remaining morning budget; carry forward or split scope.
+- Buy initial repair stock and later-use compound/tape (`purchase-repair-stock`): Dated 2026-11-23; request that morning to include it; Outside remaining morning budget; carry forward or split scope.
 
 Tasks still needing a future scoped work plan: cleanup-prep, wall, layout, materials, patch, cover, trial, finish, access-design.
 

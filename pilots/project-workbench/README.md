@@ -25,6 +25,17 @@ trial is claimed.
 
 ## Inventory and shopping
 
+The [November 23 purchase/mockup kit](projects/garage-wall/purchase-and-mockup.md)
+provides a [stock list CSV](projects/garage-wall/repair-purchase-list.csv),
+[conditional store-cut card](projects/garage-wall/store-cut-card.md) and
+[two-hour morning proposal](projects/garage-wall/morning-2026-11-23.md).
+Buy stock independently of the final mockup; confirmed cuts or oversized blanks
+support home modifications. Planned store is Ace in Chester, with drywall stock,
+cutting and vehicle fit unconfirmed. A rip may need a crosscut for transport.
+Revision 45 adds true-size panel/backing mockups to the purchasing and scheduling work;
+acquisition counts and actual time remain unreported. Compound/tape may be bought
+now while finishing stays deferred.
+
 [Equipment inventory](projects/garage-wall/baseline/inventory.md) and
 [CSV](projects/garage-wall/baseline/inventory.csv) distinguish confirmed availability,
 pending acquisitions, explicit absence and unaudited equipment. Evidence separates
@@ -82,9 +93,9 @@ assumptions. Candidate settings do not change the canonical project or constitut
 a cutting plan or clearance approval. See its README for build/test commands.
 
 The **Cut lists & BOM** tab reads canonical cut lists and materials from the
-saved revision. Per-edge cardboard margins are 1 in LEFT and outer TOP/BOTTOM,
-zero RIGHT and at access-facing edges. The full panel width already includes
-its right-stud landing; nominal drywall outlines are separate from tape margins. Download the cut-list/BOM
+saved revision. All current cardboard tape margins are zero: templates match the
+proposed part faces, including the left backer and header. Check wood thickness
+separately before final cuts. The panel width includes its right-stud landing. Download the cut-list/BOM
 CSVs or the [current drawing package](projects/garage-wall/baseline/cut-package.zip).
 It contains DXFs/SVGs, lists, source and hash manifest. Unresolved actual drywall
 cuts remain TBD and are omitted from drawings. Unsaved model edits affect only
@@ -109,7 +120,8 @@ Its `repair_strategy.layout` is `top_bottom_deferred_sides`, with
 The initial boards have **2.6042 ft²** combined area. The cover overlaps left/top/
 bottom and ends at the right repair boundary; actual overlap and cover area are
 unknown. The cardboard/browser example uses 1″, giving a 13½″ × 10″ cover.
-The package has two drywall rectangles and three cardboard studies; actual cover
+The package has two drywall rectangles, five cardboard studies and two proposed
+wood-backing drawings; actual cover
 and future side pieces are omitted until sized. `opening_x`/`opening_width` remain
 unknown for the future narrowed opening; the current band width derives from the
 panel width minus stud landing. Future side-infill height/area also remains unknown,

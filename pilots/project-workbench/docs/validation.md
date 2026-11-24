@@ -6,6 +6,68 @@ suitability remain unverified.
 
 ## Executed
 
+November 23 true-size mockups and backing cuts, revision 45:
+
+- Removed every current mockup tape margin at the owner's request. Repair templates
+  are now 12.5 x 16.25 and 12.5 x 13.75 inches. The 13.5 x 10 cover example retains
+  its design overlap; actual cover overlap remains unset. This does not change
+  the physical repair geometry or select a final cover.
+- Added opt-in backing rows derived from the saved cavity/backing design, with
+  matching cardboard faces: left 2.5 x 35.375 and header 11 x 2.5 inches, with
+  proposed 0.75-inch wood thickness checked separately. Unknown backing inputs
+  remain unknown. Part cuts are separate from lumber purchase allowances.
+- CSV/report, viewer and DXF/SVG package now include backing cuts/templates.
+  Zero-margin sheets use a single cut outline without a coincident drywall mark.
+  Package has nine drawings: two drywall, five cardboard and two proposed wood.
+  Refreshed field/purchase documents and source hashes to revision 45.
+- All 65 Python tests passed, including three new cases for model-derived backing
+  dimensions, saved-design changes, missing inputs, CSV export and true-size DXF
+  contours. The 13 cut/package tests passed again after closing a test CSV reader.
+  Ruff, JS geometry tests, production build and all four Chromium checks passed.
+  Browser checks cover true-size rows, backing thickness, candidate isolation,
+  mobile layout and the nine-drawing package hash. Existing bundle-size advisory
+  remains.
+- Audited all nine current-project DXFs for inch units and CAD errors, all package
+  member/report hashes and matching baseline/viewer/build archives. Revision 44
+  comparison confirmed unchanged physical geometry, measurements, BOM, inventory
+  and actuals. The two-hour dated proposal is retained. Physical backing/pipe fit,
+  final wood cuts, cover details and installation remain unverified; no new work
+  or purchase is recorded.
+
+November 22 next mockup and November 23 stock trip, revisions 43–44:
+
+- Added an independent stock-acquisition task and dated 60-minute trip alongside
+  the 60-minute template/support/access trial. The dated morning selects both
+  without a conditional dependency; unfinished mockup work does not block buying
+  stock. Final cuts, installation and permanent access retain their open details.
+- Recorded the owner's planned Chester Ace trip and full-sheet transport concern.
+  The likely Chester, NJ branch was identified from its official page and the
+  prior ZIP; stock/cutting service and vehicle capacity remain unconfirmed. No
+  retailer contact or order was made. The store card distinguishes confirmed
+  panel cuts, oversized home-trim blanks and transport cuts; an initial rip may
+  also need a crosscut. Retained material needs transport too.
+- Proposed six stock/package targets: 5/8-inch Type X drywall, shared 1 x 3 backing
+  stock, single-layer repair screws, provisional longer cover screws, small-pail
+  compound and paper tape for later use. Manufacturer sources support board,
+  single-layer screw and compound selections; the cover screw/seating arrangement
+  is a planning candidate. Purchasing compound does not advance finishing.
+- Prepared the purchase/mockup guide, source-bound purchase CSV, conditional
+  store-cut card and dated morning work card. Regenerated the baseline and
+  five-drawing DXF/SVG package plus viewer/build data against revision 44.
+  The two rectangular board cuts and all three cardboard sizes are unchanged.
+- Record validation, 10 scheduling tests, 10 cut/package tests, five inventory
+  tests, JS geometry tests and production build passed. The existing bundle-size
+  advisory remains. An additional field-snapshot audit compared revision 44 with
+  committed revision 42: geometry, measurements, inventory, task completion,
+  stock/on-order/consumption counts and actual time are unchanged. It verified
+  the independent 120-minute morning, six purchase rows, source hashes, all
+  package members and matching baseline/viewer/build archives. No new engine or
+  viewer interaction behavior was introduced; browser tests were not rerun for
+  this data/document update.
+- Physical mockup success, final support/fastener paths, cover dimensions and
+  wall/cover assembly suitability remain unverified. No new purchase, installed
+  work or actual duration is inferred from the plan.
+
 November 22 commit preparation:
 
 - Expanded the existing workbench scope in the repository commit policy, with

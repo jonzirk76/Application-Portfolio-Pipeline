@@ -39,14 +39,19 @@ function cutsTable(id, rows, material) {
     }
     if (row.notes) notes.append(element('small', row.notes));
     if (material === 'cardboard') {
-      notes.append(element('div', `Drywall outline: ${dimensions(row.nominal_width, row.nominal_height)}`));
-      if (row.id !== 'temporary-cover') {
+      notes.append(element('div', `${row.represents === 'wood' ? 'Wood face' : 'Drywall outline'}: ${dimensions(row.nominal_width, row.nominal_height)}`));
+      if (row.represents === 'wood') {
+        notes.append(element('small', `Wood thickness to check separately: ${length(row.reference_thickness)}`));
+      }
+      if (!Object.values(row.margins).some(Boolean)) {
+        notes.append(element('small', 'True-size face · no added tape margin'));
+      } else if (row.id !== 'temporary-cover') {
         notes.append(element('small', `Tape margins L ${length(row.margins.left)} / R ${length(row.margins.right)} / T ${length(row.margins.top)} / B ${length(row.margins.bottom)}`));
       } else notes.append(element('small', 'Design cover size; no extra tape margin'));
       if (row.study_inputs?.length) notes.append(element('small', 'Uses saved provisional study dimensions'));
     } else if (row.missing?.length) {
       notes.append(element('small', `Awaiting: ${row.missing.map(key => key.replaceAll('_', ' ')).join(', ')}`));
-    } else notes.append(element('small', material === 'later' ? 'Later phase · suitable offcuts if available' : `Board thickness: ${length(row.thickness)}`));
+    } else notes.append(element('small', material === 'later' ? 'Later phase · suitable offcuts if available' : `${material === 'backing' ? 'Wood' : 'Board'} thickness: ${length(row.thickness)}`));
     tr.append(name, element('td', String(row.quantity)), size, notes, element('td', statusLabel[row.status] ?? row.status));
     return tr;
   });
@@ -102,6 +107,8 @@ export function setupCutView(report) {
   if (report.project.repair_strategy?.defer_side_infill_dimensions) $('cut-source').textContent += ' · Two rectangular boards around an 8-inch-high full-width band. Side infill waits for permanent access design; actual cover overlap TBD.';
   cutsTable('drywall-cuts', cuts.drywall, 'drywall');
   cutsTable('cardboard-cuts', cuts.cardboard, 'cardboard');
+  cutsTable('backing-cuts', cuts.backing ?? [], 'backing');
+  $('backing-section').hidden = !(cuts.backing?.length);
   cutsTable('later-cuts', cuts.later, 'later');
   cutsTable('stiffener-cuts', cuts.stiffeners ?? [], 'stiffeners');
   $('stiffener-section').hidden = !(cuts.stiffeners?.length);
@@ -119,6 +126,7 @@ export function setupCutView(report) {
     const cardboard = metadata.drawings.filter(row => row.stage === 'cardboard').length;
     const drywall = metadata.drawings.filter(row => row.stage === 'drywall').length;
     const stiffeners = metadata.drawings.filter(row => row.stage === 'stiffeners').length;
-    $('package-status').textContent = `Package r${metadata.revision}: ${cardboard} cardboard, ${drywall} drywall${stiffeners ? ` and ${stiffeners} provisional stiffener` : ''} drawings, DXF + SVG, cut list, BOM, source and hash manifest. Unresolved parts are listed in the package manifest.`;
+    const backing = metadata.drawings.filter(row => row.stage === 'backing').length;
+    $('package-status').textContent = `Package r${metadata.revision}: ${cardboard} cardboard, ${drywall} drywall${backing ? `, ${backing} proposed wood backing` : ''}${stiffeners ? ` and ${stiffeners} provisional stiffener` : ''} drawings, DXF + SVG, cut list, BOM, source and hash manifest. Unresolved parts are listed in the package manifest.`;
   }).catch(error => { $('package-status').textContent = error.message; });
 }

@@ -1,6 +1,6 @@
 # Equipment inventory
 
-Project revision 42
+Project revision 45
 
 CONFIRMED = owner-reported available; PENDING = planned acquisition; NOT_OWNED = explicitly absent; UNKNOWN = not audited. Purchase and field-use evidence are recorded separately. Quantities are minimums unless explicitly counted. No receipts or paid prices were supplied.
 

@@ -72,16 +72,20 @@ test('mobile rectangular controls and cut list fit the viewport', async ({ page 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('canonical rectangle cuts, deferred sides/cover and five-drawing package remain independent of candidates', async ({ page }) => {
+test('true-size panel and backing templates and nine-drawing package remain independent of candidates', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
   await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true');
   await page.getByRole('tab', { name: 'Cut lists & BOM' }).click();
   const lower = page.locator('#cardboard-cuts [data-part="repair-bottom"]');
-  await expect(lower).toContainText('13.5″ × 17.25″');
+  await expect(lower).toContainText('12.5″ × 16.25″');
   await expect(lower).toContainText('Drywall outline: 12.5″ × 16.25″');
-  await expect(page.locator('#cardboard-cuts [data-part="repair-top"]')).toContainText('13.5″ × 14.75″');
+  await expect(lower).toContainText('True-size face · no added tape margin');
+  await expect(page.locator('#cardboard-cuts [data-part="repair-top"]')).toContainText('12.5″ × 13.75″');
+  await expect(page.locator('#cardboard-cuts [data-part="left-backer"]')).toContainText('2.5″ × 35.375″');
+  await expect(page.locator('#cardboard-cuts [data-part="top-header-backer"]')).toContainText('11″ × 2.5″');
+  await expect(page.locator('#backing-cuts [data-part="left-backer"]')).toContainText('Wood thickness: 0.75″');
   await expect(page.locator('#cardboard-cuts [data-part="temporary-cover"]')).toContainText('13.5″ × 10″');
   await expect(page.locator('#drywall-cuts [data-part="repair-top"]')).toContainText('12.5″ × 13.75″');
   await expect(page.locator('#drywall-cuts [data-part="temporary-cover"]')).toContainText('cover overlap');
@@ -109,7 +113,8 @@ test('canonical rectangle cuts, deferred sides/cover and five-drawing package re
   expect(createHash('sha256').update(bytes).digest('hex')).toBe(metadata.archive_sha256);
   expect(metadata.drawings.filter(row => row.shape === 'L').length).toBe(0);
   expect(metadata.drawings.filter(row => row.stage === 'stiffeners').length).toBe(0);
-  expect(metadata.drawings.length).toBe(5);
+  expect(metadata.drawings.filter(row => row.stage === 'backing').length).toBe(2);
+  expect(metadata.drawings.length).toBe(9);
   await page.getByRole('tab', { name: 'Cut lists & BOM' }).focus();
   await page.keyboard.press('Home');
   await expect(page.getByRole('tab', { name: 'Model', exact: true })).toHaveAttribute('aria-selected', 'true');

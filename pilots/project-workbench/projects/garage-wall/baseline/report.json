@@ -1,7 +1,7 @@
 {
   "project_id": "garage-wall-repair",
-  "revision": 42,
-  "source_sha256": "965bf05cdf84021d67b5a0d8a4fcc76ce9b966cb590393bc9ea523fa8f6ba4d8",
+  "revision": 45,
+  "source_sha256": "867d86f85f326c0f017f7cb23ab1c01165fff1db8d11443f54e868e927537984",
   "geometry": {
     "status": "proposed",
     "missing": [],
@@ -127,8 +127,8 @@
       "on_hand": null,
       "ordered": null,
       "consumed": null,
-      "specification": "Single 5/8 inch layer matching the recorded thickness; final gypsum type/assembly compatibility remains to verify.",
-      "source": "fixed_area derived from project SHA-256 965bf05cdf84021d67b5a0d8a4fcc76ce9b966cb590393bc9ea523fa8f6ba4d8; see measurement provenance",
+      "specification": "Selected purchase stock:5/8-inch paper-faced Type X. This is a proposed material selection, not verification of the existing board or approval of the wall/cover assembly.",
+      "source": "fixed_area derived from project SHA-256 867d86f85f326c0f017f7cb23ab1c01165fff1db8d11443f54e868e927537984; see measurement provenance",
       "notes": "Two 12.5-inch-wide rectangles, 16.25 and 13.75 inches high, with an 8-inch gap. Total 375/144 = 2.60417 ft2. Prefer straight shop-cut band-facing edges. No side strips or internal cutout now; stock, kerf and purchases remain separate.",
       "task_ids": [
         "patch"
@@ -153,8 +153,8 @@
       "on_hand": null,
       "ordered": null,
       "consumed": null,
-      "specification": "",
-      "source": "cover_area derived from project SHA-256 965bf05cdf84021d67b5a0d8a4fcc76ce9b966cb590393bc9ea523fa8f6ba4d8; see measurement provenance",
+      "specification": "Use retained5/8-inch Type X stock; cover cut/overlap and installation seating remain provisional.",
+      "source": "cover_area derived from project SHA-256 867d86f85f326c0f017f7cb23ab1c01165fff1db8d11443f54e868e927537984; see measurement provenance",
       "notes": "Attach at shared left backer and existing right stud. Right edge ends at panel/block-wall boundary; left/top/bottom overlap TBD. With uniform left/top/bottom overlap o, cut is (12.5+o) x (8+2o), not a symmetric extension beyond the right wall. No cut size or area selected yet.",
       "task_ids": [
         "cover"
@@ -167,7 +167,7 @@
       "quantity_status": "unknown",
       "remaining": null,
       "to_buy": null,
-      "specification_status": "unresolved"
+      "specification_status": "recorded"
     },
     {
       "id": "drywall-supply",
@@ -175,25 +175,26 @@
       "phase": "now",
       "unit": "sheet",
       "basis": "manual",
-      "required": null,
+      "required": 1,
       "on_hand": null,
       "ordered": null,
       "consumed": null,
-      "specification": "",
-      "source": "Owner field report, 2026-11-17: beyond the repair wall is a laundry room; existing garage-side drywall is a single layer of 5/8 inch with no visible markings. Owner sees no others besides right-edge stud and bottom footer; this is treated as installed support confirmation, not an explicit count of loose stock. Right block wall remains perpendicular, stud relief remains rejected. No purchase, installed backing, successful access trial, dryness check or actual time reported. Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner design request, 2026-11-21: move from two L boards to one full repair panel. Trial a full cardboard template with the finished opening cut out. Proposed drywall sequence is mark the opening while flat, attach the intact panel, then cut an undersize opening and rasp to 8 x 8 inches. A small starter cut within waste may be needed before mounting; no starter location/depth chosen. Owner also proposes floor-cutting the opening and attaching the temporary removable drywall cover as handling reinforcement. Both installation sequences remain candidates; cover attachment and bracing effectiveness, intact-board valve clearance and tool paths are unverified. No installation, new field trial, purchase or actual minutes reported. Owner revision, 2026-11-21: reject the single panel/internal cutout and thin side rails given available tooling and handling concerns. Use two easily installed rectangular repair boards above/below an 8-inch-high full-width provisional opening; omit both side pieces entirely. Use straight shop-cut edges at the band. Temporary removable drywall cover attaches to the right stud and the backer behind existing drywall on the left, providing full provisional coverage. After selecting permanent access, cut back top and/or bottom as needed, add left/right backing and support for small side drywall pieces. No final access width, side-piece sizes, selected cover overlap/fasteners, physical installation or actual minutes reported.",
-      "notes": "Two 5/8-inch rectangular repair blanks plus a separately sized removable drywall cover. Inventory usable stock by actual dimensions; no purchase-sheet count inferred. No L notches, internal cutouts, narrow side rails or reinforcement cover installation required.",
+      "specification": "Procurement target: one5/8-inch paper-faced Type X4x8 sheet, or identified matching stock sufficient for the blanks. Keep offcuts; transport/cutting service to confirm.",
+      "source": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Proposed procurement selections checked 2026-11-22: one 5/8-inch paper-faced Type X sheet, one nominal1x3x8-foot straight board, small boxes of1-1/4-inch Type W repair screws and2-inch Type W cover candidates, one3.5-quart all-purpose ready-mix tub and one small paper joint-tape roll. These are purchase targets rather than installed-use counts. USG J371 supports1-1/4-inch Type W for single-layer5/8 board to wood; the2-inch cover choice is a provisional stack-up allowance, not a manufacturer-approved access assembly. Support sections, cover seating/spacers and screw paths remain to verify. Compound/tape may be bought now but finishing remains deferred. Type X stock selection does not resolve the wall/cover assembly issue. Owner reply, 2026-11-22: planned store is Ace Hardware in Chester. Transporting a full 4 x 8 foot sheet may be challenging; owner will ask whether staff can make an initial rip. Cutting service, actual vehicle capacity and stock are not confirmed. No purchase or field work reported.",
+      "notes": "One sheet is a deliberate stock allowance, not the net-area purchase minimum. A matching24x48 offcut can hold current oversized blanks if available; do not delay buying a full sheet while searching. Preserve board identification and remaining pieces. No purchase/on-hand/consumption recorded. Planned Chester Ace trip; cutting service unconfirmed. Check vehicle dimensions before loading; a rip may also need crosscutting. Keep offcuts and arrange their transport.",
       "task_ids": [
-        "materials"
+        "materials",
+        "procure-initial-stock"
       ],
       "model_ids": [
         "layout",
         "preliminary-takeoff"
       ],
       "inventory_review": "",
-      "quantity_status": "unknown",
+      "quantity_status": "recorded",
       "remaining": null,
       "to_buy": null,
-      "specification_status": "unresolved"
+      "specification_status": "recorded"
     },
     {
       "id": "backing",
@@ -201,27 +202,28 @@
       "phase": "now",
       "unit": "linear_ft",
       "basis": "manual",
-      "required": null,
+      "required": 8,
       "on_hand": null,
       "ordered": null,
       "consumed": null,
-      "specification": "",
-      "source": "Owner viewer/design request, 2026-11-21: depict the horizontal cavity pipe as an elbow turning left into the wall at the previously discussed height; shorten the left backer to preserve access and keep its fastening away from plumbing; add header backing above the pipe for panel top-corner fastening. No installed backers, new pipe survey, selected fasteners or actual work duration reported. Proposed visualization reuses the prior approximately 1-inch pipe TOP-tangent offset below the full repair top, now referred to the provisional 38-inch panel top. This is a requested working registration, not a new field measurement. Tube radius0.3125, elbow centerline radius1, center depth z=-1.55 and left continuation4 inches are schematic. Left backer model is0.75 x2.5 inches and stops1 inch below the horizontal pipe underside; header is0.75 thick by2.5 high, with its lower edge0.25 above the pipe TOP tangent. Header spans to the right-stud side and extends behind existing board above the opening. These modeling gaps/sections are not a selected fastening or stock-cut detail.",
-      "notes": "Proposed shortened left backer stops below the left-running pipe, leaving its crossing accessible. Current viewer example is35.375 inches long with0.75 x2.5 inch section and1 inch to the pipe underside. Actual stock cuts, fastening and remaining stock need verification; required linear feet remain unknown. Shared left strip also supports the provisional cover. Future side backing is separate and unsized.",
+      "specification": "Procurement allowance: one nominal1x3x8-foot straight board, aiming for actual3/4 x2-1/2 inch section; measure stock.",
+      "source": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Proposed procurement selections checked 2026-11-22: one 5/8-inch paper-faced Type X sheet, one nominal1x3x8-foot straight board, small boxes of1-1/4-inch Type W repair screws and2-inch Type W cover candidates, one3.5-quart all-purpose ready-mix tub and one small paper joint-tape roll. These are purchase targets rather than installed-use counts. USG J371 supports1-1/4-inch Type W for single-layer5/8 board to wood; the2-inch cover choice is a provisional stack-up allowance, not a manufacturer-approved access assembly. Support sections, cover seating/spacers and screw paths remain to verify. Compound/tape may be bought now but finishing remains deferred. Type X stock selection does not resolve the wall/cover assembly issue.",
+      "notes": "The eight linear feet are stock to buy, not an installed backing takeoff. Shared stock covers left backer and top header: current examples35.375+11=46.375 inches before kerf. Keep remaining wood for later work; no future backing fit/yield guaranteed. Do not buy a second board just because header has its own component row.",
       "task_ids": [
         "layout",
         "patch",
-        "cover"
+        "cover",
+        "procure-initial-stock"
       ],
       "model_ids": [
         "layout",
         "preliminary-takeoff"
       ],
       "inventory_review": "",
-      "quantity_status": "unknown",
+      "quantity_status": "recorded",
       "remaining": null,
       "to_buy": null,
-      "specification_status": "unresolved"
+      "specification_status": "recorded"
     },
     {
       "id": "top-header-backer",
@@ -235,7 +237,7 @@
       "consumed": null,
       "specification": "Section, material, length and attachment TBD; drywall backing purpose only.",
       "source": "Owner viewer/design request, 2026-11-21: depict the horizontal cavity pipe as an elbow turning left into the wall at the previously discussed height; shorten the left backer to preserve access and keep its fastening away from plumbing; add header backing above the pipe for panel top-corner fastening. No installed backers, new pipe survey, selected fasteners or actual work duration reported. Proposed visualization reuses the prior approximately 1-inch pipe TOP-tangent offset below the full repair top, now referred to the provisional 38-inch panel top. This is a requested working registration, not a new field measurement. Tube radius0.3125, elbow centerline radius1, center depth z=-1.55 and left continuation4 inches are schematic. Left backer model is0.75 x2.5 inches and stops1 inch below the horizontal pipe underside; header is0.75 thick by2.5 high, with its lower edge0.25 above the pipe TOP tangent. Header spans to the right-stud side and extends behind existing board above the opening. These modeling gaps/sections are not a selected fastening or stock-cut detail.",
-      "notes": "One proposed horizontal backer above the pipe, overlapping the panel top for top-left corner fastening; existing right stud supports the top-right corner. Viewer example spans11 inches to stud side, is0.75 x2.5 inch section, starts0.25 inch above pipe top and overlaps panel by0.75 inch while extending above it. Actual length, section, attachment and pipe separation are not selected stock cuts or verified fastener clearances.",
+      "notes": "One proposed horizontal backer above the pipe, overlapping the panel top for top-left corner fastening; existing right stud supports the top-right corner. Viewer example spans11 inches to stud side, is0.75 x2.5 inch section, starts0.25 inch above pipe top and overlaps panel by0.75 inch while extending above it. Actual length, section, attachment and pipe separation are not selected stock cuts or verified fastener clearances. Purchase stock is shared with the backing line; this one-piece component does not add a separate lumber-board purchase.",
       "task_ids": [
         "layout",
         "patch"
@@ -253,101 +255,105 @@
       "id": "fixed-screws",
       "title": "Removable repair-board screws",
       "phase": "now",
-      "unit": "each",
+      "unit": "box",
       "basis": "manual",
-      "required": null,
+      "required": 1,
       "on_hand": null,
       "ordered": null,
       "consumed": null,
-      "specification": "",
-      "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner mock-up report, 2026-11-19: performed the cardboard test. Closer inspection found damage behind/at the drywall cut; cleanup needs to extend 2.5 inches left from the CURRENT ragged edge. Including that cutback and the portion over the right stud, repair drywall panels were about 12 inches wide. Demolition/installation will extend behind the slop sink but owner considers the approach doable. A fastener near sink-top height and candidate 24 inch or 16 inch vertical spacing appear reachable; no fastening schedule, quantity, code suitability or installation is selected. Remove the extra 1 inch RIGHT cardboard tape margin because repair panel width already includes the right-stud section. Owner follow-up: opening seemed about 10 inches high and comfortable, pending double-check; vertical offset and cover overlap were not confirmed. Actual duration not supplied.",
-      "notes": "Type/length/spacing and service clearance unresolved. Leave heads accessible; do not cover with finishing materials. Both repair boards must remain detachable. Viewer screw heads are illustrative symbols, not a quantity or location specification. Owner reports plausible driver reach at sink-top height and candidate 16 or 24 inch spacing below. This is access planning only; no spacing or count selected. Owner viewer/design request, 2026-11-21: depict the horizontal cavity pipe as an elbow turning left into the wall at the previously discussed height; shorten the left backer to preserve access and keep its fastening away from plumbing; add header backing above the pipe for panel top-corner fastening. No installed backers, new pipe survey, selected fasteners or actual work duration reported. Keep left-strip fastening below its new termination; header/top-corner screw paths still need a physical detail. Existing viewer heads are schematic only.",
+      "specification": "Small box of1-1/4-inch coarse-thread Type W bugle-head drywall screws for single-layer5/8-inch panels into wood.",
+      "source": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Proposed procurement selections checked 2026-11-22: one 5/8-inch paper-faced Type X sheet, one nominal1x3x8-foot straight board, small boxes of1-1/4-inch Type W repair screws and2-inch Type W cover candidates, one3.5-quart all-purpose ready-mix tub and one small paper joint-tape roll. These are purchase targets rather than installed-use counts. USG J371 supports1-1/4-inch Type W for single-layer5/8 board to wood; the2-inch cover choice is a provisional stack-up allowance, not a manufacturer-approved access assembly. Support sections, cover seating/spacers and screw paths remain to verify. Compound/tape may be bought now but finishing remains deferred. Type X stock selection does not resolve the wall/cover assembly issue.",
+      "notes": "Box count is a procurement allowance; installed count/spacing remains unselected. Check existing compatible hardware first. Retain exposed heads; do not assume a longer screw is interchangeable beside plumbing.",
       "task_ids": [
-        "patch"
+        "patch",
+        "procure-initial-stock"
       ],
       "model_ids": [
         "layout"
       ],
       "inventory_review": "",
-      "quantity_status": "unknown",
+      "quantity_status": "recorded",
       "remaining": null,
       "to_buy": null,
-      "specification_status": "unresolved"
+      "specification_status": "recorded"
     },
     {
       "id": "cover-screws",
       "title": "Removable cover fasteners",
       "phase": "now",
-      "unit": "each",
+      "unit": "box",
       "basis": "manual",
-      "required": null,
+      "required": 1,
       "on_hand": null,
       "ordered": null,
       "consumed": null,
-      "specification": "",
-      "source": "Owner mock-up report, 2026-11-19: performed the cardboard test. Closer inspection found damage behind/at the drywall cut; cleanup needs to extend 2.5 inches left from the CURRENT ragged edge. Including that cutback and the portion over the right stud, repair drywall panels were about 12 inches wide. Demolition/installation will extend behind the slop sink but owner considers the approach doable. A fastener near sink-top height and candidate 24 inch or 16 inch vertical spacing appear reachable; no fastening schedule, quantity, code suitability or installation is selected. Remove the extra 1 inch RIGHT cardboard tape margin because repair panel width already includes the right-stud section. Owner follow-up: opening seemed about 10 inches high and comfortable, pending double-check; vertical offset and cover overlap were not confirmed. Actual duration not supplied.",
-      "notes": "Retention and repeated removal detail unresolved.",
+      "specification": "Small box of2-inch coarse-thread Type W drywall screws as a surface-cover candidate; confirm actual stack-up, seating and clear paths before use.",
+      "source": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Proposed procurement selections checked 2026-11-22: one 5/8-inch paper-faced Type X sheet, one nominal1x3x8-foot straight board, small boxes of1-1/4-inch Type W repair screws and2-inch Type W cover candidates, one3.5-quart all-purpose ready-mix tub and one small paper joint-tape roll. These are purchase targets rather than installed-use counts. USG J371 supports1-1/4-inch Type W for single-layer5/8 board to wood; the2-inch cover choice is a provisional stack-up allowance, not a manufacturer-approved access assembly. Support sections, cover seating/spacers and screw paths remain to verify. Compound/tape may be bought now but finishing remains deferred. Type X stock selection does not resolve the wall/cover assembly issue.",
+      "notes": "Provisional reserve for cover plus existing5/8-inch lining or equal stand-off before wood. It is not a selected screw map. Check whether5/8-inch seating strips/spacers are needed over the exposed stud/backer and avoid drawing unsupported cover inward. The2-inch screws are not the default for single-layer panels. Repeated-removal hardware can be revised later.",
       "task_ids": [
-        "cover"
+        "cover",
+        "procure-initial-stock"
       ],
       "model_ids": [
         "layout"
       ],
       "inventory_review": "",
-      "quantity_status": "unknown",
+      "quantity_status": "recorded",
       "remaining": null,
       "to_buy": null,
-      "specification_status": "unresolved"
+      "specification_status": "recorded"
     },
     {
       "id": "tape",
       "title": "Joint tape",
-      "phase": "later",
+      "phase": "now",
       "unit": "roll",
       "basis": "manual",
-      "required": null,
+      "required": 1,
       "on_hand": null,
       "ordered": null,
       "consumed": null,
-      "specification": "",
-      "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
-      "notes": "Deferred with finishing until the permanent access arrangement is selected; not part of the initial repair shopping scope. Stock and eventual required quantity remain unknown.",
+      "specification": "One small roll of paper drywall joint tape, unless already available; for later compound/tape finishing.",
+      "source": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Proposed procurement selections checked 2026-11-22: one 5/8-inch paper-faced Type X sheet, one nominal1x3x8-foot straight board, small boxes of1-1/4-inch Type W repair screws and2-inch Type W cover candidates, one3.5-quart all-purpose ready-mix tub and one small paper joint-tape roll. These are purchase targets rather than installed-use counts. USG J371 supports1-1/4-inch Type W for single-layer5/8 board to wood; the2-inch cover choice is a provisional stack-up allowance, not a manufacturer-approved access assembly. Support sections, cover seating/spacers and screw paths remain to verify. Compound/tape may be bought now but finishing remains deferred. Type X stock selection does not resolve the wall/cover assembly issue.",
+      "notes": "Purchase alongside compound if needed; do not tape removable seams or cover screw heads during the provisional repair.",
       "task_ids": [
-        "finish"
+        "finish",
+        "procure-initial-stock"
       ],
       "model_ids": [
         "layout"
       ],
       "inventory_review": "",
-      "quantity_status": "unknown",
+      "quantity_status": "recorded",
       "remaining": null,
       "to_buy": null,
-      "specification_status": "unresolved"
+      "specification_status": "recorded"
     },
     {
       "id": "compound",
       "title": "Joint compound",
-      "phase": "later",
+      "phase": "now",
       "unit": "container",
       "basis": "manual",
-      "required": null,
+      "required": 1,
       "on_hand": null,
       "ordered": null,
       "consumed": null,
-      "specification": "",
-      "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
-      "notes": "Deferred with finishing until the permanent access arrangement is selected; not part of the initial repair shopping scope. Stock and eventual required quantity remain unknown.",
+      "specification": "One resealable3.5-quart pail of all-purpose ready-mixed drywall joint compound; buy now, use after permanent access/finishing is selected.",
+      "source": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Proposed procurement selections checked 2026-11-22: one 5/8-inch paper-faced Type X sheet, one nominal1x3x8-foot straight board, small boxes of1-1/4-inch Type W repair screws and2-inch Type W cover candidates, one3.5-quart all-purpose ready-mix tub and one small paper joint-tape roll. These are purchase targets rather than installed-use counts. USG J371 supports1-1/4-inch Type W for single-layer5/8 board to wood; the2-inch cover choice is a provisional stack-up allowance, not a manufacturer-approved access assembly. Support sections, cover seating/spacers and screw paths remain to verify. Compound/tape may be bought now but finishing remains deferred. Type X stock selection does not resolve the wall/cover assembly issue.",
+      "notes": "Procurement moved earlier at owner request; finishing task stays later. Keep sealed in a dry conditioned space, protected from freezing; USG recommends55-95F storage. Actual usage/remaining quantity unknown.",
       "task_ids": [
-        "finish"
+        "finish",
+        "procure-initial-stock"
       ],
       "model_ids": [
         "layout"
       ],
       "inventory_review": "",
-      "quantity_status": "unknown",
+      "quantity_status": "recorded",
       "remaining": null,
       "to_buy": null,
-      "specification_status": "unresolved"
+      "specification_status": "recorded"
     },
     {
       "id": "finish",
@@ -462,7 +468,7 @@
       "ordered": null,
       "consumed": null,
       "specification": "",
-      "source": "side_infill_area derived from project SHA-256 965bf05cdf84021d67b5a0d8a4fcc76ce9b966cb590393bc9ea523fa8f6ba4d8; see measurement provenance",
+      "source": "side_infill_area derived from project SHA-256 867d86f85f326c0f017f7cb23ab1c01165fff1db8d11443f54e868e927537984; see measurement provenance",
       "notes": "Deferred until permanent access size and required top/bottom trimming are selected. Add left/right access backing and support for small side pieces; widths, heights, stock cuts and net area remain unknown.",
       "task_ids": [
         "side-infill"
@@ -2294,8 +2300,8 @@
     }
   ],
   "cut_lists": {
-    "revision": 42,
-    "source_sha256": "965bf05cdf84021d67b5a0d8a4fcc76ce9b966cb590393bc9ea523fa8f6ba4d8",
+    "revision": 45,
+    "source_sha256": "867d86f85f326c0f017f7cb23ab1c01165fff1db8d11443f54e868e927537984",
     "units": "in",
     "drywall": [
       {
@@ -2367,16 +2373,16 @@
         "title": "Lower repair panel",
         "quantity": 1,
         "material": "cardboard",
-        "width": 13.5,
-        "height": 17.25,
+        "width": 12.5,
+        "height": 16.25,
         "nominal_width": 12.5,
         "nominal_height": 16.25,
         "thickness": null,
         "margins": {
-          "left": 1,
+          "left": 0,
           "right": 0,
           "top": 0,
-          "bottom": 1
+          "bottom": 0
         },
         "missing": [],
         "study_inputs": [],
@@ -2387,15 +2393,15 @@
         "title": "Upper repair panel",
         "quantity": 1,
         "material": "cardboard",
-        "width": 13.5,
-        "height": 14.75,
+        "width": 12.5,
+        "height": 13.75,
         "nominal_width": 12.5,
         "nominal_height": 13.75,
         "thickness": null,
         "margins": {
-          "left": 1,
+          "left": 0,
           "right": 0,
-          "top": 1,
+          "top": 0,
           "bottom": 0
         },
         "missing": [],
@@ -2423,6 +2429,58 @@
           "cover_overlap"
         ],
         "status": "proposed"
+      },
+      {
+        "id": "left-backer",
+        "title": "Shared left backer template",
+        "quantity": 1,
+        "material": "cardboard",
+        "shape": "rectangle",
+        "width": 2.5,
+        "height": 35.375,
+        "nominal_width": 2.5,
+        "nominal_height": 35.375,
+        "thickness": null,
+        "margins": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "missing": [],
+        "study_inputs": [
+          "backing_design"
+        ],
+        "status": "proposed",
+        "notes": "Full-size face template / proposed wood cut. Verify actual section, pipe clearance and support fit before final wood cuts. Cardboard does not reproduce wood thickness.",
+        "represents": "wood",
+        "reference_thickness": 0.75
+      },
+      {
+        "id": "top-header-backer",
+        "title": "Top header backer template",
+        "quantity": 1,
+        "material": "cardboard",
+        "shape": "rectangle",
+        "width": 11.0,
+        "height": 2.5,
+        "nominal_width": 11.0,
+        "nominal_height": 2.5,
+        "thickness": null,
+        "margins": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "missing": [],
+        "study_inputs": [
+          "backing_design"
+        ],
+        "status": "proposed",
+        "notes": "Full-size face template / proposed wood cut. Verify actual section, pipe clearance and support fit before final wood cuts. Cardboard does not reproduce wood thickness.",
+        "represents": "wood",
+        "reference_thickness": 0.75
       }
     ],
     "later": [
@@ -2452,6 +2510,56 @@
         ],
         "status": "unknown"
       }
+    ],
+    "backing": [
+      {
+        "id": "left-backer",
+        "title": "Shared left backer",
+        "quantity": 1,
+        "material": "wood",
+        "shape": "rectangle",
+        "width": 2.5,
+        "height": 35.375,
+        "nominal_width": 2.5,
+        "nominal_height": 35.375,
+        "thickness": 0.75,
+        "margins": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "missing": [],
+        "study_inputs": [
+          "backing_design"
+        ],
+        "status": "proposed",
+        "notes": "Full-size face template / proposed wood cut. Verify actual section, pipe clearance and support fit before final wood cuts. Cardboard does not reproduce wood thickness."
+      },
+      {
+        "id": "top-header-backer",
+        "title": "Top header backer",
+        "quantity": 1,
+        "material": "wood",
+        "shape": "rectangle",
+        "width": 11.0,
+        "height": 2.5,
+        "nominal_width": 11.0,
+        "nominal_height": 2.5,
+        "thickness": 0.75,
+        "margins": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "missing": [],
+        "study_inputs": [
+          "backing_design"
+        ],
+        "status": "proposed",
+        "notes": "Full-size face template / proposed wood cut. Verify actual section, pipe clearance and support fit before final wood cuts. Cardboard does not reproduce wood thickness."
+      }
     ]
   },
   "morning": {
@@ -2465,28 +2573,9 @@
       "estimate_status": "provisional"
     },
     "actual_minutes_today": null,
-    "planned_minutes": 120,
-    "unallocated_minutes": 0,
+    "planned_minutes": 90,
+    "unallocated_minutes": 30,
     "plans": [
-      {
-        "id": "confirm-widened-boundary",
-        "title": "Trial rectangular panels, full-width band and provisional cover supports",
-        "scope": "Within one provisional hour: retain the 16.25-inch bottom offset unless fit calls for change; trial two rectangular templates around an 8-inch-high full-width band. Check full valve operation, shared left backer/right stud cover landings, overlap, driver reach and upper pipe/header clearance. Mark straight shop-cut band-facing edges. No side pieces, internal cutout or handling brace. Record partial findings and cover dimensions before cutting actual cover.",
-        "deliverable": "Panel/band fit findings and measured or explicitly provisional cover landings/overlap; final side backing and infill remain deferred.",
-        "task_ids": [
-          "survey"
-        ],
-        "depends_on": [
-          "acquire-rasp"
-        ],
-        "resolves_issue_ids": [],
-        "estimate_minutes": 60,
-        "remaining_minutes": 60,
-        "planned_date": null,
-        "status": "proposed",
-        "source": "Owner post-rasp reference clarification, 2026-11-21: 19.5 inches is from current opening top to lowest handle tip when pointing down; 3.5-inch pivot-to-tip reach gives fixed pivot 16 inches below that top. Valve is 3 inches left of right-stud side face. Panel extends 1.5 inches over that face to its right edge against block wall. With provisional12.5x38 outline, using current opening top as panel-top reference gives stud side x=11, pivot x=8,y=22; distances from panel right/top are4.5 and16 inches. These derived coordinates inherit provisional outline/top-edge registration; no finished field fit is claimed. Proposed placement balances idealized 3.5-inch down-to-left radial reach within an8x8 square: (8-3.5)/2=2.25-inch bare-lever margin each side. Opening left=x_pivot-3.5-2.25=2.25; bottom=y_pivot-3.5-2.25=16.25. This is a design proposal, not a measured opening or demonstrated hand fit. Owner post-rasp reference clarification, 2026-11-21: 19.5 inches is from current opening top to lowest handle tip when pointing down; 3.5-inch pivot-to-tip reach gives fixed pivot 16 inches below that top. Valve is 3 inches left of right-stud side face. Panel extends 1.5 inches over that face to its right edge against block wall. With provisional12.5x38 outline, using current opening top as panel-top reference gives stud side x=11, pivot x=8,y=22; distances from panel right/top are4.5 and16 inches. These derived coordinates inherit provisional outline/top-edge registration; no finished field fit is claimed. Owner viewer/design request, 2026-11-21: depict the horizontal cavity pipe as an elbow turning left into the wall at the previously discussed height; shorten the left backer to preserve access and keep its fastening away from plumbing; add header backing above the pipe for panel top-corner fastening. No installed backers, new pipe survey, selected fasteners or actual work duration reported. Owner request, 2026-11-21: add backing pieces to the two L-shaped drywall panels to reduce corner cracking risk. Keep them away from the current notch corners because the opening may be enlarged later. No future opening dimensions, selected reinforcement material/attachment, field trial, purchase or elapsed effort reported. Owner design request, 2026-11-21: move from two L boards to one full repair panel. Trial a full cardboard template with the finished opening cut out. Proposed drywall sequence is mark the opening while flat, attach the intact panel, then cut an undersize opening and rasp to 8 x 8 inches. A small starter cut within waste may be needed before mounting; no starter location/depth chosen. Owner also proposes floor-cutting the opening and attaching the temporary removable drywall cover as handling reinforcement. Both installation sequences remain candidates; cover attachment and bracing effectiveness, intact-board valve clearance and tool paths are unverified. No installation, new field trial, purchase or actual minutes reported. Owner revision, 2026-11-21: reject the single panel/internal cutout and thin side rails given available tooling and handling concerns. Use two easily installed rectangular repair boards above/below an 8-inch-high full-width provisional opening; omit both side pieces entirely. Use straight shop-cut edges at the band. Temporary removable drywall cover attaches to the right stud and the backer behind existing drywall on the left, providing full provisional coverage. After selecting permanent access, cut back top and/or bottom as needed, add left/right backing and support for small side drywall pieces. No final access width, side-piece sizes, selected cover overlap/fasteners, physical installation or actual minutes reported.",
-        "conditional_on": []
-      },
       {
         "id": "inventory-stock",
         "title": "Finish stock audit and confirm vacuum consumables",
@@ -2503,13 +2592,39 @@
         "status": "proposed",
         "source": "Owner scheduling preference, 2026-11-15: provisional plans about one hour; attempt about two hours each morning; non-emergency; assess estimate accuracy later. Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner inventory and field update received 2026-11-21; ownership, purchases and use are owner-reported, not independently audited. Exact work/purchase dates and receipts not supplied. Partial inventory complete; no matching-parts verification or stock counts inferred.",
         "conditional_on": []
+      },
+      {
+        "id": "confirm-wall-condition",
+        "title": "Review garage/laundry repair and access-cover detail",
+        "scope": "Reuse confirmed laundry-room adjacency, one existing 5/8 inch garage-side drywall layer without markings, fully dry cavity, no leaks, and clash-free reversed existing handle. Review applicable garage/laundry separation requirements and repair/access-cover detail using local context when available. Do not repeat completed leak/dryness questions, pursue replacement handles or investigate rejected stud relief. No board type, hourly wall rating, mandatory rated door or approved screwed-cover detail is assumed. Record the remaining decision or specific unknowns within the provisional 30-minute allowance.",
+        "deliverable": "Sourced wall/cover separation-detail decision or clearly scoped remaining question; supplied field facts retained.",
+        "task_ids": [
+          "survey"
+        ],
+        "depends_on": [],
+        "resolves_issue_ids": [],
+        "estimate_minutes": 60,
+        "remaining_minutes": 30,
+        "planned_date": null,
+        "status": "proposed",
+        "source": "Owner decision, 2026-11-17: satisfied with handle/interference options for now, expects possible real-world trials, and explicitly rejects stud relief. Proceed with other open questions and preliminary model/takeoff. Owner geometry correction: no block wall behind the repair; the block wall runs perpendicular to the repair wall on its right. Space beyond the repair wall itself remains unknown. No physical trial, cutting, purchase or actual effort reported. New one-hour provisional field scope; original deferred-plan estimates and actual-time records retained. Owner field report, 2026-11-17: beyond the repair wall is a laundry room; existing garage-side drywall is a single layer of 5/8 inch with no visible markings. Owner sees no others besides right-edge stud and bottom footer; this is treated as installed support confirmation, not an explicit count of loose stock. Right block wall remains perpendicular, stud relief remains rejected. No purchase, installed backing, successful access trial, dryness check or actual time reported. Remaining allowance reduced provisionally to 30 minutes after supplied adjacency/layer facts; original 60-minute estimate retained, no actual time inferred. Owner field report, 2026-11-17: cavity is fully dried. This establishes owner-reported current cavity dryness; no repaired-joint leak observation with water in service, pressure-test result or resolved handle interference is explicitly supplied. Remaining allowance stays 30 minutes; no actual time or task completion inferred. Owner field report, 2026-11-17: no leaks from the new system. After inspecting a symmetrical handle assembly retained by a bolt and washer, the owner rotated the existing handle 180 degrees and reports no more clash. This is an owner-performed, observed solution on this installed valve, not a universal reversal instruction. Earlier cavity dryness is confirmed. No new handle, donor valve, stud relief, formal pressure test, final cover trial or actual work duration reported. Original and remaining estimates retained; actual effort not inferred.",
+        "conditional_on": []
       }
     ],
     "waiting": [
       {
-        "id": "confirm-wall-condition",
-        "title": "Review garage/laundry repair and access-cover detail",
+        "id": "confirm-widened-boundary",
+        "title": "Trial current templates and note home-trim or store-cut changes",
         "reasons": [
+          "Dated 2026-11-23; request that morning to include it",
+          "Outside remaining morning budget; carry forward or split scope"
+        ]
+      },
+      {
+        "id": "purchase-repair-stock",
+        "title": "Buy initial repair stock and later-use compound/tape",
+        "reasons": [
+          "Dated 2026-11-23; request that morning to include it",
           "Outside remaining morning budget; carry forward or split scope"
         ]
       }
@@ -2532,7 +2647,7 @@
     "schema_version": 1,
     "id": "garage-wall-repair",
     "title": "Garage wall repair and valve access",
-    "revision": 42,
+    "revision": 45,
     "units": "in",
     "intent": "Repair the provisional 12.5 x 38 inch footprint with two rectangular drywall boards above/below an 8-inch-high full-width access band. Omit side pieces now. A removable drywall cover spans the left shared backer and right stud for full provisional coverage. Keep screws exposed and defer finishing. Later select the permanent opening, trim top/bottom as needed and add left/right backing plus small side infill pieces.",
     "measurements": {
@@ -2685,7 +2800,7 @@
       },
       {
         "id": "materials",
-        "title": "Confirm takeoff, cut layout and supplies",
+        "title": "Confirm final cuts, stock allocation and installation hardware",
         "phase": "now",
         "status": "todo",
         "depends_on": [
@@ -2696,7 +2811,7 @@
         "model_ids": [
           "layout"
         ],
-        "evidence": " Owner post-rasp update, 2026-11-21: edges rasped; provisional 12.5 x 38 inch full-coverage drywall outline fastens to the right stud and bottom footer, meets the perpendicular block wall on the right and aligns with existing board behind the slop sink. Use two L-shaped main boards around a small 8 x 8 inch opening with right-side knuckle room and comfortable valve operation; access-panel design remains TBD. Permanent access should be enlarged later by cutting/cleaning these boards instead of patching side pieces into a large opening. No new elapsed time, purchase receipt, installation or final fit trial supplied. Owner follow-up: 19.5 inches from current opening top to the bottom of the down position of the valve pivot, and 3 inches from the face of the right stud. The 19.5-inch endpoint (down handle tip versus fixed stem) and stud-to-panel-right-edge landing are awaiting clarification. Do not assign final opening offsets from these ambiguous references."
+        "evidence": " Owner post-rasp update, 2026-11-21: edges rasped; provisional 12.5 x 38 inch full-coverage drywall outline fastens to the right stud and bottom footer, meets the perpendicular block wall on the right and aligns with existing board behind the slop sink. Use two L-shaped main boards around a small 8 x 8 inch opening with right-side knuckle room and comfortable valve operation; access-panel design remains TBD. Permanent access should be enlarged later by cutting/cleaning these boards instead of patching side pieces into a large opening. No new elapsed time, purchase receipt, installation or final fit trial supplied. Owner follow-up: 19.5 inches from current opening top to the bottom of the down position of the valve pivot, and 3 inches from the face of the right stud. The 19.5-inch endpoint (down handle tip versus fixed stem) and stud-to-panel-right-edge landing are awaiting clarification. Do not assign final opening offsets from these ambiguous references. Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Stock acquisition is a separate independent task; existing layout/inventory dependencies govern final detailing, not the trip."
       },
       {
         "id": "patch",
@@ -2765,7 +2880,7 @@
         "model_ids": [
           "layout"
         ],
-        "evidence": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time."
+        "evidence": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Buying compound/tape does not authorize or report finishing the removable panels."
       },
       {
         "id": "access-design",
@@ -2827,6 +2942,18 @@
           "equipment-inventory"
         ],
         "evidence": "Owner post-rasp update, 2026-11-21: edges rasped; provisional 12.5 x 38 inch full-coverage drywall outline fastens to the right stud and bottom footer, meets the perpendicular block wall on the right and aligns with existing board behind the slop sink. Use two L-shaped main boards around a small 8 x 8 inch opening with right-side knuckle room and comfortable valve operation; access-panel design remains TBD. Permanent access should be enlarged later by cutting/cleaning these boards instead of patching side pieces into a large opening. No new elapsed time, purchase receipt, installation or final fit trial supplied."
+      },
+      {
+        "id": "procure-initial-stock",
+        "title": "Purchase initial repair stock and finish supplies for later use",
+        "phase": "now",
+        "status": "todo",
+        "depends_on": [],
+        "issue_ids": [],
+        "model_ids": [
+          "repair-purchase-kit"
+        ],
+        "evidence": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed."
       }
     ],
     "issues": [
@@ -2849,7 +2976,7 @@
           "wall",
           "patch"
         ],
-        "evidence": "Laundry room adjacency, one existing garage-side drywall layer and 5/8 inch thickness are owner-confirmed. No visible markings identify board type. Right block wall is perpendicular, not behind the repair. Required board/repair and access-cover separation detail remain to establish under the applicable local rules; existing thickness alone does not establish Type X, an hourly wall rating or a rated-access-door requirement. Owner field report, 2026-11-17: beyond the repair wall is a laundry room; existing garage-side drywall is a single layer of 5/8 inch with no visible markings. Owner sees no others besides right-edge stud and bottom footer; this is treated as installed support confirmation, not an explicit count of loose stock. Right block wall remains perpendicular, stud relief remains rejected. No purchase, installed backing, successful access trial, dryness check or actual time reported.",
+        "evidence": "Laundry room adjacency, one existing garage-side drywall layer and 5/8 inch thickness are owner-confirmed. No visible markings identify board type. Right block wall is perpendicular, not behind the repair. Required board/repair and access-cover separation detail remain to establish under the applicable local rules; existing thickness alone does not establish Type X, an hourly wall rating or a rated-access-door requirement. Owner field report, 2026-11-17: beyond the repair wall is a laundry room; existing garage-side drywall is a single layer of 5/8 inch with no visible markings. Owner sees no others besides right-edge stud and bottom footer; this is treated as installed support confirmation, not an explicit count of loose stock. Right block wall remains perpendicular, stud relief remains rejected. No purchase, installed backing, successful access trial, dryness check or actual time reported. Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Installation detail remains open; it does not block owner-authorized stock purchasing.",
         "resolution": ""
       },
       {
@@ -2861,7 +2988,7 @@
           "patch",
           "side-infill"
         ],
-        "evidence": "Support full-width rectangular upper/lower repair boards at their edges. The cover uses the existing right stud and the same left backer as repair boards. Side infill is deferred; no notched board returns or midpoint board-to-board seam. Backing sections/attachment, screw locations and service clearance remain unresolved. Right stud remains intact. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported. Owner mock-up report, 2026-11-19: performed the cardboard test. Closer inspection found damage behind/at the drywall cut; cleanup needs to extend 2.5 inches left from the CURRENT ragged edge. Including that cutback and the portion over the right stud, repair drywall panels were about 12 inches wide. Demolition/installation will extend behind the slop sink but owner considers the approach doable. A fastener near sink-top height and candidate 24 inch or 16 inch vertical spacing appear reachable; no fastening schedule, quantity, code suitability or installation is selected. Remove the extra 1 inch RIGHT cardboard tape margin because repair panel width already includes the right-stud section. Owner follow-up: opening seemed about 10 inches high and comfortable, pending double-check; vertical offset and cover overlap were not confirmed. Actual duration not supplied. Owner header-backer proposal and pipe observation, 2026-11-19: add a horizontal header backer at the top of the opening. A pipe runs horizontally within the rough opening near its top; its TOP tangent plane is about 1 inch below the current opening top. Owner wants the header arranged so fasteners stay away from the pipe and the backer does not press on it. Some additional opening/cutback at the top may be needed; no cutback amount, header stock/section, attachment, installed work or elapsed time is supplied. Which opening top (full repair hole versus retained valve access) is awaiting clarification. Owner design request, 2026-11-21: move from two L boards to one full repair panel. Trial a full cardboard template with the finished opening cut out. Proposed drywall sequence is mark the opening while flat, attach the intact panel, then cut an undersize opening and rasp to 8 x 8 inches. A small starter cut within waste may be needed before mounting; no starter location/depth chosen. Owner also proposes floor-cutting the opening and attaching the temporary removable drywall cover as handling reinforcement. Both installation sequences remain candidates; cover attachment and bracing effectiveness, intact-board valve clearance and tool paths are unverified. No installation, new field trial, purchase or actual minutes reported. Owner revision, 2026-11-21: reject the single panel/internal cutout and thin side rails given available tooling and handling concerns. Use two easily installed rectangular repair boards above/below an 8-inch-high full-width provisional opening; omit both side pieces entirely. Use straight shop-cut edges at the band. Temporary removable drywall cover attaches to the right stud and the backer behind existing drywall on the left, providing full provisional coverage. After selecting permanent access, cut back top and/or bottom as needed, add left/right backing and support for small side drywall pieces. No final access width, side-piece sizes, selected cover overlap/fasteners, physical installation or actual minutes reported.",
+        "evidence": "Support full-width rectangular upper/lower repair boards at their edges. The cover uses the existing right stud and the same left backer as repair boards. Side infill is deferred; no notched board returns or midpoint board-to-board seam. Backing sections/attachment, screw locations and service clearance remain unresolved. Right stud remains intact. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported. Owner mock-up report, 2026-11-19: performed the cardboard test. Closer inspection found damage behind/at the drywall cut; cleanup needs to extend 2.5 inches left from the CURRENT ragged edge. Including that cutback and the portion over the right stud, repair drywall panels were about 12 inches wide. Demolition/installation will extend behind the slop sink but owner considers the approach doable. A fastener near sink-top height and candidate 24 inch or 16 inch vertical spacing appear reachable; no fastening schedule, quantity, code suitability or installation is selected. Remove the extra 1 inch RIGHT cardboard tape margin because repair panel width already includes the right-stud section. Owner follow-up: opening seemed about 10 inches high and comfortable, pending double-check; vertical offset and cover overlap were not confirmed. Actual duration not supplied. Owner header-backer proposal and pipe observation, 2026-11-19: add a horizontal header backer at the top of the opening. A pipe runs horizontally within the rough opening near its top; its TOP tangent plane is about 1 inch below the current opening top. Owner wants the header arranged so fasteners stay away from the pipe and the backer does not press on it. Some additional opening/cutback at the top may be needed; no cutback amount, header stock/section, attachment, installed work or elapsed time is supplied. Which opening top (full repair hole versus retained valve access) is awaiting clarification. Owner design request, 2026-11-21: move from two L boards to one full repair panel. Trial a full cardboard template with the finished opening cut out. Proposed drywall sequence is mark the opening while flat, attach the intact panel, then cut an undersize opening and rasp to 8 x 8 inches. A small starter cut within waste may be needed before mounting; no starter location/depth chosen. Owner also proposes floor-cutting the opening and attaching the temporary removable drywall cover as handling reinforcement. Both installation sequences remain candidates; cover attachment and bracing effectiveness, intact-board valve clearance and tool paths are unverified. No installation, new field trial, purchase or actual minutes reported. Owner revision, 2026-11-21: reject the single panel/internal cutout and thin side rails given available tooling and handling concerns. Use two easily installed rectangular repair boards above/below an 8-inch-high full-width provisional opening; omit both side pieces entirely. Use straight shop-cut edges at the band. Temporary removable drywall cover attaches to the right stud and the backer behind existing drywall on the left, providing full provisional coverage. After selecting permanent access, cut back top and/or bottom as needed, add left/right backing and support for small side drywall pieces. No final access width, side-piece sizes, selected cover overlap/fasteners, physical installation or actual minutes reported. Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Installation detail remains open; it does not block owner-authorized stock purchasing.",
         "resolution": ""
       },
       {
@@ -2882,7 +3009,7 @@
         "blocks": [
           "cover"
         ],
-        "evidence": "Cover spans the full-width preliminary opening and fastens to existing right stud and shared left backer. Overlap, edge distances, retention, screwdriver approach and removal trial remain unselected. This does not depend on a future narrowed opening. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported. Owner post-rasp update, 2026-11-21: edges rasped; provisional 12.5 x 38 inch full-coverage drywall outline fastens to the right stud and bottom footer, meets the perpendicular block wall on the right and aligns with existing board behind the slop sink. Use two L-shaped main boards around a small 8 x 8 inch opening with right-side knuckle room and comfortable valve operation; access-panel design remains TBD. Permanent access should be enlarged later by cutting/cleaning these boards instead of patching side pieces into a large opening. No new elapsed time, purchase receipt, installation or final fit trial supplied. Owner revision, 2026-11-21: reject the single panel/internal cutout and thin side rails given available tooling and handling concerns. Use two easily installed rectangular repair boards above/below an 8-inch-high full-width provisional opening; omit both side pieces entirely. Use straight shop-cut edges at the band. Temporary removable drywall cover attaches to the right stud and the backer behind existing drywall on the left, providing full provisional coverage. After selecting permanent access, cut back top and/or bottom as needed, add left/right backing and support for small side drywall pieces. No final access width, side-piece sizes, selected cover overlap/fasteners, physical installation or actual minutes reported.",
+        "evidence": "Cover spans the full-width preliminary opening and fastens to existing right stud and shared left backer. Overlap, edge distances, retention, screwdriver approach and removal trial remain unselected. This does not depend on a future narrowed opening. Owner correction and tangent-plane confirmation, 2026-11-18: initial repair boards do not incorporate the sides of the rough opening. Use rectangular boards above and below a full-width preliminary opening; add side infill later, possibly using suitable initial-repair scraps. The 4.5 inch measurement is a clear gap from exposed stud face to the NEAREST tangential plane of the right pipe at its widest fitting, not to its farthest face. Temporary cover attaches to the existing right stud and shares the repair-board backer on the left. No new dimensions, physical installation, verified offcut stock or actual time reported. Owner post-rasp update, 2026-11-21: edges rasped; provisional 12.5 x 38 inch full-coverage drywall outline fastens to the right stud and bottom footer, meets the perpendicular block wall on the right and aligns with existing board behind the slop sink. Use two L-shaped main boards around a small 8 x 8 inch opening with right-side knuckle room and comfortable valve operation; access-panel design remains TBD. Permanent access should be enlarged later by cutting/cleaning these boards instead of patching side pieces into a large opening. No new elapsed time, purchase receipt, installation or final fit trial supplied. Owner revision, 2026-11-21: reject the single panel/internal cutout and thin side rails given available tooling and handling concerns. Use two easily installed rectangular repair boards above/below an 8-inch-high full-width provisional opening; omit both side pieces entirely. Use straight shop-cut edges at the band. Temporary removable drywall cover attaches to the right stud and the backer behind existing drywall on the left, providing full provisional coverage. After selecting permanent access, cut back top and/or bottom as needed, add left/right backing and support for small side drywall pieces. No final access width, side-piece sizes, selected cover overlap/fasteners, physical installation or actual minutes reported. Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Installation detail remains open; it does not block owner-authorized stock purchasing.",
         "resolution": ""
       },
       {
@@ -2973,7 +3100,7 @@
         "on_hand": null,
         "ordered": null,
         "consumed": null,
-        "specification": "Single 5/8 inch layer matching the recorded thickness; final gypsum type/assembly compatibility remains to verify.",
+        "specification": "Selected purchase stock:5/8-inch paper-faced Type X. This is a proposed material selection, not verification of the existing board or approval of the wall/cover assembly.",
         "source": "Owner post-rasp update, 2026-11-21: edges rasped; provisional 12.5 x 38 inch full-coverage drywall outline fastens to the right stud and bottom footer, meets the perpendicular block wall on the right and aligns with existing board behind the slop sink. Use two L-shaped main boards around a small 8 x 8 inch opening with right-side knuckle room and comfortable valve operation; access-panel design remains TBD. Permanent access should be enlarged later by cutting/cleaning these boards instead of patching side pieces into a large opening. No new elapsed time, purchase receipt, installation or final fit trial supplied.",
         "notes": "Two 12.5-inch-wide rectangles, 16.25 and 13.75 inches high, with an 8-inch gap. Total 375/144 = 2.60417 ft2. Prefer straight shop-cut band-facing edges. No side strips or internal cutout now; stock, kerf and purchases remain separate.",
         "task_ids": [
@@ -2994,7 +3121,7 @@
         "on_hand": null,
         "ordered": null,
         "consumed": null,
-        "specification": "",
+        "specification": "Use retained5/8-inch Type X stock; cover cut/overlap and installation seating remain provisional.",
         "source": "Owner post-rasp update, 2026-11-21: edges rasped; provisional 12.5 x 38 inch full-coverage drywall outline fastens to the right stud and bottom footer, meets the perpendicular block wall on the right and aligns with existing board behind the slop sink. Use two L-shaped main boards around a small 8 x 8 inch opening with right-side knuckle room and comfortable valve operation; access-panel design remains TBD. Permanent access should be enlarged later by cutting/cleaning these boards instead of patching side pieces into a large opening. No new elapsed time, purchase receipt, installation or final fit trial supplied.",
         "notes": "Attach at shared left backer and existing right stud. Right edge ends at panel/block-wall boundary; left/top/bottom overlap TBD. With uniform left/top/bottom overlap o, cut is (12.5+o) x (8+2o), not a symmetric extension beyond the right wall. No cut size or area selected yet.",
         "task_ids": [
@@ -3011,15 +3138,16 @@
         "phase": "now",
         "unit": "sheet",
         "basis": "manual",
-        "required": null,
+        "required": 1,
         "on_hand": null,
         "ordered": null,
         "consumed": null,
-        "specification": "",
-        "source": "Owner field report, 2026-11-17: beyond the repair wall is a laundry room; existing garage-side drywall is a single layer of 5/8 inch with no visible markings. Owner sees no others besides right-edge stud and bottom footer; this is treated as installed support confirmation, not an explicit count of loose stock. Right block wall remains perpendicular, stud relief remains rejected. No purchase, installed backing, successful access trial, dryness check or actual time reported. Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner design request, 2026-11-21: move from two L boards to one full repair panel. Trial a full cardboard template with the finished opening cut out. Proposed drywall sequence is mark the opening while flat, attach the intact panel, then cut an undersize opening and rasp to 8 x 8 inches. A small starter cut within waste may be needed before mounting; no starter location/depth chosen. Owner also proposes floor-cutting the opening and attaching the temporary removable drywall cover as handling reinforcement. Both installation sequences remain candidates; cover attachment and bracing effectiveness, intact-board valve clearance and tool paths are unverified. No installation, new field trial, purchase or actual minutes reported. Owner revision, 2026-11-21: reject the single panel/internal cutout and thin side rails given available tooling and handling concerns. Use two easily installed rectangular repair boards above/below an 8-inch-high full-width provisional opening; omit both side pieces entirely. Use straight shop-cut edges at the band. Temporary removable drywall cover attaches to the right stud and the backer behind existing drywall on the left, providing full provisional coverage. After selecting permanent access, cut back top and/or bottom as needed, add left/right backing and support for small side drywall pieces. No final access width, side-piece sizes, selected cover overlap/fasteners, physical installation or actual minutes reported.",
-        "notes": "Two 5/8-inch rectangular repair blanks plus a separately sized removable drywall cover. Inventory usable stock by actual dimensions; no purchase-sheet count inferred. No L notches, internal cutouts, narrow side rails or reinforcement cover installation required.",
+        "specification": "Procurement target: one5/8-inch paper-faced Type X4x8 sheet, or identified matching stock sufficient for the blanks. Keep offcuts; transport/cutting service to confirm.",
+        "source": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Proposed procurement selections checked 2026-11-22: one 5/8-inch paper-faced Type X sheet, one nominal1x3x8-foot straight board, small boxes of1-1/4-inch Type W repair screws and2-inch Type W cover candidates, one3.5-quart all-purpose ready-mix tub and one small paper joint-tape roll. These are purchase targets rather than installed-use counts. USG J371 supports1-1/4-inch Type W for single-layer5/8 board to wood; the2-inch cover choice is a provisional stack-up allowance, not a manufacturer-approved access assembly. Support sections, cover seating/spacers and screw paths remain to verify. Compound/tape may be bought now but finishing remains deferred. Type X stock selection does not resolve the wall/cover assembly issue. Owner reply, 2026-11-22: planned store is Ace Hardware in Chester. Transporting a full 4 x 8 foot sheet may be challenging; owner will ask whether staff can make an initial rip. Cutting service, actual vehicle capacity and stock are not confirmed. No purchase or field work reported.",
+        "notes": "One sheet is a deliberate stock allowance, not the net-area purchase minimum. A matching24x48 offcut can hold current oversized blanks if available; do not delay buying a full sheet while searching. Preserve board identification and remaining pieces. No purchase/on-hand/consumption recorded. Planned Chester Ace trip; cutting service unconfirmed. Check vehicle dimensions before loading; a rip may also need crosscutting. Keep offcuts and arrange their transport.",
         "task_ids": [
-          "materials"
+          "materials",
+          "procure-initial-stock"
         ],
         "model_ids": [
           "layout",
@@ -3032,17 +3160,18 @@
         "phase": "now",
         "unit": "linear_ft",
         "basis": "manual",
-        "required": null,
+        "required": 8,
         "on_hand": null,
         "ordered": null,
         "consumed": null,
-        "specification": "",
-        "source": "Owner viewer/design request, 2026-11-21: depict the horizontal cavity pipe as an elbow turning left into the wall at the previously discussed height; shorten the left backer to preserve access and keep its fastening away from plumbing; add header backing above the pipe for panel top-corner fastening. No installed backers, new pipe survey, selected fasteners or actual work duration reported. Proposed visualization reuses the prior approximately 1-inch pipe TOP-tangent offset below the full repair top, now referred to the provisional 38-inch panel top. This is a requested working registration, not a new field measurement. Tube radius0.3125, elbow centerline radius1, center depth z=-1.55 and left continuation4 inches are schematic. Left backer model is0.75 x2.5 inches and stops1 inch below the horizontal pipe underside; header is0.75 thick by2.5 high, with its lower edge0.25 above the pipe TOP tangent. Header spans to the right-stud side and extends behind existing board above the opening. These modeling gaps/sections are not a selected fastening or stock-cut detail.",
-        "notes": "Proposed shortened left backer stops below the left-running pipe, leaving its crossing accessible. Current viewer example is35.375 inches long with0.75 x2.5 inch section and1 inch to the pipe underside. Actual stock cuts, fastening and remaining stock need verification; required linear feet remain unknown. Shared left strip also supports the provisional cover. Future side backing is separate and unsized.",
+        "specification": "Procurement allowance: one nominal1x3x8-foot straight board, aiming for actual3/4 x2-1/2 inch section; measure stock.",
+        "source": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Proposed procurement selections checked 2026-11-22: one 5/8-inch paper-faced Type X sheet, one nominal1x3x8-foot straight board, small boxes of1-1/4-inch Type W repair screws and2-inch Type W cover candidates, one3.5-quart all-purpose ready-mix tub and one small paper joint-tape roll. These are purchase targets rather than installed-use counts. USG J371 supports1-1/4-inch Type W for single-layer5/8 board to wood; the2-inch cover choice is a provisional stack-up allowance, not a manufacturer-approved access assembly. Support sections, cover seating/spacers and screw paths remain to verify. Compound/tape may be bought now but finishing remains deferred. Type X stock selection does not resolve the wall/cover assembly issue.",
+        "notes": "The eight linear feet are stock to buy, not an installed backing takeoff. Shared stock covers left backer and top header: current examples35.375+11=46.375 inches before kerf. Keep remaining wood for later work; no future backing fit/yield guaranteed. Do not buy a second board just because header has its own component row.",
         "task_ids": [
           "layout",
           "patch",
-          "cover"
+          "cover",
+          "procure-initial-stock"
         ],
         "model_ids": [
           "layout",
@@ -3061,7 +3190,7 @@
         "consumed": null,
         "specification": "Section, material, length and attachment TBD; drywall backing purpose only.",
         "source": "Owner viewer/design request, 2026-11-21: depict the horizontal cavity pipe as an elbow turning left into the wall at the previously discussed height; shorten the left backer to preserve access and keep its fastening away from plumbing; add header backing above the pipe for panel top-corner fastening. No installed backers, new pipe survey, selected fasteners or actual work duration reported. Proposed visualization reuses the prior approximately 1-inch pipe TOP-tangent offset below the full repair top, now referred to the provisional 38-inch panel top. This is a requested working registration, not a new field measurement. Tube radius0.3125, elbow centerline radius1, center depth z=-1.55 and left continuation4 inches are schematic. Left backer model is0.75 x2.5 inches and stops1 inch below the horizontal pipe underside; header is0.75 thick by2.5 high, with its lower edge0.25 above the pipe TOP tangent. Header spans to the right-stud side and extends behind existing board above the opening. These modeling gaps/sections are not a selected fastening or stock-cut detail.",
-        "notes": "One proposed horizontal backer above the pipe, overlapping the panel top for top-left corner fastening; existing right stud supports the top-right corner. Viewer example spans11 inches to stud side, is0.75 x2.5 inch section, starts0.25 inch above pipe top and overlaps panel by0.75 inch while extending above it. Actual length, section, attachment and pipe separation are not selected stock cuts or verified fastener clearances.",
+        "notes": "One proposed horizontal backer above the pipe, overlapping the panel top for top-left corner fastening; existing right stud supports the top-right corner. Viewer example spans11 inches to stud side, is0.75 x2.5 inch section, starts0.25 inch above pipe top and overlaps panel by0.75 inch while extending above it. Actual length, section, attachment and pipe separation are not selected stock cuts or verified fastener clearances. Purchase stock is shared with the backing line; this one-piece component does not add a separate lumber-board purchase.",
         "task_ids": [
           "layout",
           "patch"
@@ -3074,17 +3203,18 @@
         "id": "fixed-screws",
         "title": "Removable repair-board screws",
         "phase": "now",
-        "unit": "each",
+        "unit": "box",
         "basis": "manual",
-        "required": null,
+        "required": 1,
         "on_hand": null,
         "ordered": null,
         "consumed": null,
-        "specification": "",
-        "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time. Owner mock-up report, 2026-11-19: performed the cardboard test. Closer inspection found damage behind/at the drywall cut; cleanup needs to extend 2.5 inches left from the CURRENT ragged edge. Including that cutback and the portion over the right stud, repair drywall panels were about 12 inches wide. Demolition/installation will extend behind the slop sink but owner considers the approach doable. A fastener near sink-top height and candidate 24 inch or 16 inch vertical spacing appear reachable; no fastening schedule, quantity, code suitability or installation is selected. Remove the extra 1 inch RIGHT cardboard tape margin because repair panel width already includes the right-stud section. Owner follow-up: opening seemed about 10 inches high and comfortable, pending double-check; vertical offset and cover overlap were not confirmed. Actual duration not supplied.",
-        "notes": "Type/length/spacing and service clearance unresolved. Leave heads accessible; do not cover with finishing materials. Both repair boards must remain detachable. Viewer screw heads are illustrative symbols, not a quantity or location specification. Owner reports plausible driver reach at sink-top height and candidate 16 or 24 inch spacing below. This is access planning only; no spacing or count selected. Owner viewer/design request, 2026-11-21: depict the horizontal cavity pipe as an elbow turning left into the wall at the previously discussed height; shorten the left backer to preserve access and keep its fastening away from plumbing; add header backing above the pipe for panel top-corner fastening. No installed backers, new pipe survey, selected fasteners or actual work duration reported. Keep left-strip fastening below its new termination; header/top-corner screw paths still need a physical detail. Existing viewer heads are schematic only.",
+        "specification": "Small box of1-1/4-inch coarse-thread Type W bugle-head drywall screws for single-layer5/8-inch panels into wood.",
+        "source": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Proposed procurement selections checked 2026-11-22: one 5/8-inch paper-faced Type X sheet, one nominal1x3x8-foot straight board, small boxes of1-1/4-inch Type W repair screws and2-inch Type W cover candidates, one3.5-quart all-purpose ready-mix tub and one small paper joint-tape roll. These are purchase targets rather than installed-use counts. USG J371 supports1-1/4-inch Type W for single-layer5/8 board to wood; the2-inch cover choice is a provisional stack-up allowance, not a manufacturer-approved access assembly. Support sections, cover seating/spacers and screw paths remain to verify. Compound/tape may be bought now but finishing remains deferred. Type X stock selection does not resolve the wall/cover assembly issue.",
+        "notes": "Box count is a procurement allowance; installed count/spacing remains unselected. Check existing compatible hardware first. Retain exposed heads; do not assume a longer screw is interchangeable beside plumbing.",
         "task_ids": [
-          "patch"
+          "patch",
+          "procure-initial-stock"
         ],
         "model_ids": [
           "layout"
@@ -3094,17 +3224,18 @@
         "id": "cover-screws",
         "title": "Removable cover fasteners",
         "phase": "now",
-        "unit": "each",
+        "unit": "box",
         "basis": "manual",
-        "required": null,
+        "required": 1,
         "on_hand": null,
         "ordered": null,
         "consumed": null,
-        "specification": "",
-        "source": "Owner mock-up report, 2026-11-19: performed the cardboard test. Closer inspection found damage behind/at the drywall cut; cleanup needs to extend 2.5 inches left from the CURRENT ragged edge. Including that cutback and the portion over the right stud, repair drywall panels were about 12 inches wide. Demolition/installation will extend behind the slop sink but owner considers the approach doable. A fastener near sink-top height and candidate 24 inch or 16 inch vertical spacing appear reachable; no fastening schedule, quantity, code suitability or installation is selected. Remove the extra 1 inch RIGHT cardboard tape margin because repair panel width already includes the right-stud section. Owner follow-up: opening seemed about 10 inches high and comfortable, pending double-check; vertical offset and cover overlap were not confirmed. Actual duration not supplied.",
-        "notes": "Retention and repeated removal detail unresolved.",
+        "specification": "Small box of2-inch coarse-thread Type W drywall screws as a surface-cover candidate; confirm actual stack-up, seating and clear paths before use.",
+        "source": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Proposed procurement selections checked 2026-11-22: one 5/8-inch paper-faced Type X sheet, one nominal1x3x8-foot straight board, small boxes of1-1/4-inch Type W repair screws and2-inch Type W cover candidates, one3.5-quart all-purpose ready-mix tub and one small paper joint-tape roll. These are purchase targets rather than installed-use counts. USG J371 supports1-1/4-inch Type W for single-layer5/8 board to wood; the2-inch cover choice is a provisional stack-up allowance, not a manufacturer-approved access assembly. Support sections, cover seating/spacers and screw paths remain to verify. Compound/tape may be bought now but finishing remains deferred. Type X stock selection does not resolve the wall/cover assembly issue.",
+        "notes": "Provisional reserve for cover plus existing5/8-inch lining or equal stand-off before wood. It is not a selected screw map. Check whether5/8-inch seating strips/spacers are needed over the exposed stud/backer and avoid drawing unsupported cover inward. The2-inch screws are not the default for single-layer panels. Repeated-removal hardware can be revised later.",
         "task_ids": [
-          "cover"
+          "cover",
+          "procure-initial-stock"
         ],
         "model_ids": [
           "layout"
@@ -3113,18 +3244,19 @@
       {
         "id": "tape",
         "title": "Joint tape",
-        "phase": "later",
+        "phase": "now",
         "unit": "roll",
         "basis": "manual",
-        "required": null,
+        "required": 1,
         "on_hand": null,
         "ordered": null,
         "consumed": null,
-        "specification": "",
-        "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
-        "notes": "Deferred with finishing until the permanent access arrangement is selected; not part of the initial repair shopping scope. Stock and eventual required quantity remain unknown.",
+        "specification": "One small roll of paper drywall joint tape, unless already available; for later compound/tape finishing.",
+        "source": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Proposed procurement selections checked 2026-11-22: one 5/8-inch paper-faced Type X sheet, one nominal1x3x8-foot straight board, small boxes of1-1/4-inch Type W repair screws and2-inch Type W cover candidates, one3.5-quart all-purpose ready-mix tub and one small paper joint-tape roll. These are purchase targets rather than installed-use counts. USG J371 supports1-1/4-inch Type W for single-layer5/8 board to wood; the2-inch cover choice is a provisional stack-up allowance, not a manufacturer-approved access assembly. Support sections, cover seating/spacers and screw paths remain to verify. Compound/tape may be bought now but finishing remains deferred. Type X stock selection does not resolve the wall/cover assembly issue.",
+        "notes": "Purchase alongside compound if needed; do not tape removable seams or cover screw heads during the provisional repair.",
         "task_ids": [
-          "finish"
+          "finish",
+          "procure-initial-stock"
         ],
         "model_ids": [
           "layout"
@@ -3133,18 +3265,19 @@
       {
         "id": "compound",
         "title": "Joint compound",
-        "phase": "later",
+        "phase": "now",
         "unit": "container",
         "basis": "manual",
-        "required": null,
+        "required": 1,
         "on_hand": null,
         "ordered": null,
         "consumed": null,
-        "specification": "",
-        "source": "Owner staging decision, 2026-11-18: initial repair uses two drywall boards meeting around a preliminary access opening, with exposed screw heads so both boards can be detached and modified. A third temporary screwed-on drywall panel covers the opening and is removable for shutoff access. No finishing now; develop the permanent access solution after the wall is repaired. This is a plan, not reported installation, an opening-size selection, stock inventory or actual work time.",
-        "notes": "Deferred with finishing until the permanent access arrangement is selected; not part of the initial repair shopping scope. Stock and eventual required quantity remain unknown.",
+        "specification": "One resealable3.5-quart pail of all-purpose ready-mixed drywall joint compound; buy now, use after permanent access/finishing is selected.",
+        "source": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Proposed procurement selections checked 2026-11-22: one 5/8-inch paper-faced Type X sheet, one nominal1x3x8-foot straight board, small boxes of1-1/4-inch Type W repair screws and2-inch Type W cover candidates, one3.5-quart all-purpose ready-mix tub and one small paper joint-tape roll. These are purchase targets rather than installed-use counts. USG J371 supports1-1/4-inch Type W for single-layer5/8 board to wood; the2-inch cover choice is a provisional stack-up allowance, not a manufacturer-approved access assembly. Support sections, cover seating/spacers and screw paths remain to verify. Compound/tape may be bought now but finishing remains deferred. Type X stock selection does not resolve the wall/cover assembly issue.",
+        "notes": "Procurement moved earlier at owner request; finishing task stays later. Keep sealed in a dry conditioned space, protected from freezing; USG recommends55-95F storage. Actual usage/remaining quantity unknown.",
         "task_ids": [
-          "finish"
+          "finish",
+          "procure-initial-stock"
         ],
         "model_ids": [
           "layout"
@@ -4287,6 +4420,13 @@
         "uri": "repair-plan.md",
         "status": "proposed",
         "source": "Owner revision, 2026-11-21: reject the single panel/internal cutout and thin side rails given available tooling and handling concerns. Use two easily installed rectangular repair boards above/below an 8-inch-high full-width provisional opening; omit both side pieces entirely. Use straight shop-cut edges at the band. Temporary removable drywall cover attaches to the right stud and the backer behind existing drywall on the left, providing full provisional coverage. After selecting permanent access, cut back top and/or bottom as needed, add left/right backing and support for small side drywall pieces. No final access width, side-piece sizes, selected cover overlap/fasteners, physical installation or actual minutes reported."
+      },
+      {
+        "id": "repair-purchase-kit",
+        "title": "Next mockup, stock purchase and conditional store cuts",
+        "uri": "purchase-and-mockup.md",
+        "status": "proposed",
+        "source": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed."
       }
     ],
     "access": {
@@ -4616,6 +4756,27 @@
         "action": "restore-rectangular-panels-with-full-band-cover",
         "evidence": "Owner revision, 2026-11-21: reject the single panel/internal cutout and thin side rails given available tooling and handling concerns. Use two easily installed rectangular repair boards above/below an 8-inch-high full-width provisional opening; omit both side pieces entirely. Use straight shop-cut edges at the band. Temporary removable drywall cover attaches to the right stud and the backer behind existing drywall on the left, providing full provisional coverage. After selecting permanent access, cut back top and/or bottom as needed, add left/right backing and support for small side drywall pieces. No final access width, side-piece sizes, selected cover overlap/fasteners, physical installation or actual minutes reported.",
         "previous_sha256": "b6b37b429e2d109d4cc6ce9fbc97edeac730f57458249c7bf4a7bc859b27f6e1"
+      },
+      {
+        "revision": 43,
+        "at": "2026-11-22T11:35:58.228242+00:00",
+        "action": "prepare-mockup-and-independent-stock-purchase",
+        "evidence": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Proposed procurement selections checked 2026-11-22: one 5/8-inch paper-faced Type X sheet, one nominal1x3x8-foot straight board, small boxes of1-1/4-inch Type W repair screws and2-inch Type W cover candidates, one3.5-quart all-purpose ready-mix tub and one small paper joint-tape roll. These are purchase targets rather than installed-use counts. USG J371 supports1-1/4-inch Type W for single-layer5/8 board to wood; the2-inch cover choice is a provisional stack-up allowance, not a manufacturer-approved access assembly. Support sections, cover seating/spacers and screw paths remain to verify. Compound/tape may be bought now but finishing remains deferred. Type X stock selection does not resolve the wall/cover assembly issue.",
+        "previous_sha256": "965bf05cdf84021d67b5a0d8a4fcc76ce9b966cb590393bc9ea523fa8f6ba4d8"
+      },
+      {
+        "revision": 44,
+        "at": "2026-11-22T11:39:56.127607+00:00",
+        "action": "record-chester-stock-transport-plan",
+        "evidence": "Owner reply, 2026-11-22: planned store is Ace Hardware in Chester. Transporting a full 4 x 8 foot sheet may be challenging; owner will ask whether staff can make an initial rip. Cutting service, actual vehicle capacity and stock are not confirmed. No purchase or field work reported. Planning lookup, 2026-11-22: inferred Chester, NJ from prior ZIP 08854. Costello's official Chester page lists 91 West Main St, Chester, NJ 07930, 908-955-8600: https://www.costellosace.com/locations/chester/. Published local services do not establish drywall cutting or stock. No retailer contacted. A 24-inch rip alone remains 96 inches long; request a crosscut as well if vehicle length requires it. A 24 x 48 inch piece holds proposed 14 x 18, 14 x 16 and 14 x 12 stock blanks, but vehicle fit and transport of all retained material remain to arrange.",
+        "previous_sha256": "a8125c1de0a4acf89175fdda93fba5f7977de62168cb19b60d9f0463bde336ba"
+      },
+      {
+        "revision": 45,
+        "at": "2026-11-23T11:02:08.823652+00:00",
+        "action": "use-true-size-panel-and-backing-mockups",
+        "evidence": "Owner update, 2026-11-23: remove all previously requested 1-inch mockup tape margins because they did not help; use true part dimensions for every mockup piece, including backing, to check before final material cuts. No final cover dimensions, physical trial result, purchase or new actual duration reported.",
+        "previous_sha256": "6fa9a810229065b01c174be144c11ca87df51ddd524087358787a9af71a8fc0f"
       }
     ],
     "schedule": {
@@ -4678,9 +4839,9 @@
         },
         {
           "id": "confirm-widened-boundary",
-          "title": "Trial rectangular panels, full-width band and provisional cover supports",
-          "scope": "Within one provisional hour: retain the 16.25-inch bottom offset unless fit calls for change; trial two rectangular templates around an 8-inch-high full-width band. Check full valve operation, shared left backer/right stud cover landings, overlap, driver reach and upper pipe/header clearance. Mark straight shop-cut band-facing edges. No side pieces, internal cutout or handling brace. Record partial findings and cover dimensions before cutting actual cover.",
-          "deliverable": "Panel/band fit findings and measured or explicitly provisional cover landings/overlap; final side backing and infill remain deferred.",
+          "title": "Trial current templates and note home-trim or store-cut changes",
+          "scope": "About one hour including setup/cleanup: trial the current rectangular cardboard panels and full-band cover. Use true-size panel, cover-example and backing-face templates with zero added tape margins. Check real support landings, driver/valve access, actual wood thickness and any changed cuts before final material cuts. If confirmed before the trip, take exact panel sizes to the store; otherwise take oversized blank sizes. Do not delay stock purchase for an incomplete trial. Use template findings for modifications at home.",
+          "deliverable": "Marked templates and optional confirmed cut requests, or a clear note to use oversized stock.",
           "task_ids": [
             "survey"
           ],
@@ -4690,9 +4851,9 @@
           "resolves_issue_ids": [],
           "estimate_minutes": 60,
           "remaining_minutes": 60,
-          "planned_date": null,
+          "planned_date": "2026-11-23",
           "status": "proposed",
-          "source": "Owner post-rasp reference clarification, 2026-11-21: 19.5 inches is from current opening top to lowest handle tip when pointing down; 3.5-inch pivot-to-tip reach gives fixed pivot 16 inches below that top. Valve is 3 inches left of right-stud side face. Panel extends 1.5 inches over that face to its right edge against block wall. With provisional12.5x38 outline, using current opening top as panel-top reference gives stud side x=11, pivot x=8,y=22; distances from panel right/top are4.5 and16 inches. These derived coordinates inherit provisional outline/top-edge registration; no finished field fit is claimed. Proposed placement balances idealized 3.5-inch down-to-left radial reach within an8x8 square: (8-3.5)/2=2.25-inch bare-lever margin each side. Opening left=x_pivot-3.5-2.25=2.25; bottom=y_pivot-3.5-2.25=16.25. This is a design proposal, not a measured opening or demonstrated hand fit. Owner post-rasp reference clarification, 2026-11-21: 19.5 inches is from current opening top to lowest handle tip when pointing down; 3.5-inch pivot-to-tip reach gives fixed pivot 16 inches below that top. Valve is 3 inches left of right-stud side face. Panel extends 1.5 inches over that face to its right edge against block wall. With provisional12.5x38 outline, using current opening top as panel-top reference gives stud side x=11, pivot x=8,y=22; distances from panel right/top are4.5 and16 inches. These derived coordinates inherit provisional outline/top-edge registration; no finished field fit is claimed. Owner viewer/design request, 2026-11-21: depict the horizontal cavity pipe as an elbow turning left into the wall at the previously discussed height; shorten the left backer to preserve access and keep its fastening away from plumbing; add header backing above the pipe for panel top-corner fastening. No installed backers, new pipe survey, selected fasteners or actual work duration reported. Owner request, 2026-11-21: add backing pieces to the two L-shaped drywall panels to reduce corner cracking risk. Keep them away from the current notch corners because the opening may be enlarged later. No future opening dimensions, selected reinforcement material/attachment, field trial, purchase or elapsed effort reported. Owner design request, 2026-11-21: move from two L boards to one full repair panel. Trial a full cardboard template with the finished opening cut out. Proposed drywall sequence is mark the opening while flat, attach the intact panel, then cut an undersize opening and rasp to 8 x 8 inches. A small starter cut within waste may be needed before mounting; no starter location/depth chosen. Owner also proposes floor-cutting the opening and attaching the temporary removable drywall cover as handling reinforcement. Both installation sequences remain candidates; cover attachment and bracing effectiveness, intact-board valve clearance and tool paths are unverified. No installation, new field trial, purchase or actual minutes reported. Owner revision, 2026-11-21: reject the single panel/internal cutout and thin side rails given available tooling and handling concerns. Use two easily installed rectangular repair boards above/below an 8-inch-high full-width provisional opening; omit both side pieces entirely. Use straight shop-cut edges at the band. Temporary removable drywall cover attaches to the right stud and the backer behind existing drywall on the left, providing full provisional coverage. After selecting permanent access, cut back top and/or bottom as needed, add left/right backing and support for small side drywall pieces. No final access width, side-piece sizes, selected cover overlap/fasteners, physical installation or actual minutes reported."
+          "source": "Owner post-rasp reference clarification, 2026-11-21: 19.5 inches is from current opening top to lowest handle tip when pointing down; 3.5-inch pivot-to-tip reach gives fixed pivot 16 inches below that top. Valve is 3 inches left of right-stud side face. Panel extends 1.5 inches over that face to its right edge against block wall. With provisional12.5x38 outline, using current opening top as panel-top reference gives stud side x=11, pivot x=8,y=22; distances from panel right/top are4.5 and16 inches. These derived coordinates inherit provisional outline/top-edge registration; no finished field fit is claimed. Proposed placement balances idealized 3.5-inch down-to-left radial reach within an8x8 square: (8-3.5)/2=2.25-inch bare-lever margin each side. Opening left=x_pivot-3.5-2.25=2.25; bottom=y_pivot-3.5-2.25=16.25. This is a design proposal, not a measured opening or demonstrated hand fit. Owner post-rasp reference clarification, 2026-11-21: 19.5 inches is from current opening top to lowest handle tip when pointing down; 3.5-inch pivot-to-tip reach gives fixed pivot 16 inches below that top. Valve is 3 inches left of right-stud side face. Panel extends 1.5 inches over that face to its right edge against block wall. With provisional12.5x38 outline, using current opening top as panel-top reference gives stud side x=11, pivot x=8,y=22; distances from panel right/top are4.5 and16 inches. These derived coordinates inherit provisional outline/top-edge registration; no finished field fit is claimed. Owner viewer/design request, 2026-11-21: depict the horizontal cavity pipe as an elbow turning left into the wall at the previously discussed height; shorten the left backer to preserve access and keep its fastening away from plumbing; add header backing above the pipe for panel top-corner fastening. No installed backers, new pipe survey, selected fasteners or actual work duration reported. Owner request, 2026-11-21: add backing pieces to the two L-shaped drywall panels to reduce corner cracking risk. Keep them away from the current notch corners because the opening may be enlarged later. No future opening dimensions, selected reinforcement material/attachment, field trial, purchase or elapsed effort reported. Owner design request, 2026-11-21: move from two L boards to one full repair panel. Trial a full cardboard template with the finished opening cut out. Proposed drywall sequence is mark the opening while flat, attach the intact panel, then cut an undersize opening and rasp to 8 x 8 inches. A small starter cut within waste may be needed before mounting; no starter location/depth chosen. Owner also proposes floor-cutting the opening and attaching the temporary removable drywall cover as handling reinforcement. Both installation sequences remain candidates; cover attachment and bracing effectiveness, intact-board valve clearance and tool paths are unverified. No installation, new field trial, purchase or actual minutes reported. Owner revision, 2026-11-21: reject the single panel/internal cutout and thin side rails given available tooling and handling concerns. Use two easily installed rectangular repair boards above/below an 8-inch-high full-width provisional opening; omit both side pieces entirely. Use straight shop-cut edges at the band. Temporary removable drywall cover attaches to the right stud and the backer behind existing drywall on the left, providing full provisional coverage. After selecting permanent access, cut back top and/or bottom as needed, add left/right backing and support for small side drywall pieces. No final access width, side-piece sizes, selected cover overlap/fasteners, physical installation or actual minutes reported. Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Owner update, 2026-11-23: remove all previously requested 1-inch mockup tape margins because they did not help; use true part dimensions for every mockup piece, including backing, to check before final material cuts. No final cover dimensions, physical trial result, purchase or new actual duration reported."
         },
         {
           "id": "inventory-stock",
@@ -4775,6 +4936,22 @@
           "planned_date": null,
           "status": "deferred",
           "source": "Owner quick field measurements and clarification, 2026-11-15: dimensions describe the full hole to repair, not the retained access opening. Current width about 8.5 in, stud to cut drywall edge; straightened width expected about 9 in; current height 35 in. Superseded by confirm-patch-essentials; unmeasured essentials consolidated into one provisional hour. Original estimate retained; not marked complete and no actual time invented."
+        },
+        {
+          "id": "purchase-repair-stock",
+          "title": "Buy initial repair stock and later-use compound/tape",
+          "scope": "Provisional one-hour trip block on November23: check available stock briefly, confirm transport/cutting service, buy the listed stock/hardware and finish supplies. Exact store cuts are conditional on template confirmation; otherwise buy oversized blanks or transportable sheet stock and retain offcuts. Mockup completion is not a prerequisite. If travel/queue time exceeds the block, carry work forward and record actuals. Planned store: Ace Hardware in Chester. Confirm drywall stock and transport cuts; a rip alone still leaves an 8-foot length. Request a crosscut if needed and arrange transport for retained offcuts as well.",
+          "deliverable": "Materials on hand or specific unfilled items, with receipts, actual package counts and store cuts recorded after the trip.",
+          "task_ids": [
+            "procure-initial-stock"
+          ],
+          "depends_on": [],
+          "resolves_issue_ids": [],
+          "estimate_minutes": 60,
+          "remaining_minutes": 60,
+          "planned_date": "2026-11-23",
+          "status": "proposed",
+          "source": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed. Owner reply, 2026-11-22: planned store is Ace Hardware in Chester. Transporting a full 4 x 8 foot sheet may be challenging; owner will ask whether staff can make an initial rip. Cutting service, actual vehicle capacity and stock are not confirmed. No purchase or field work reported."
         }
       ],
       "time_log": [],
@@ -5320,6 +5497,27 @@
         "status": "proposed",
         "value": "Repair the provisional 12.5 x 38 inch footprint with two rectangular drywall boards above/below an 8-inch-high full-width access band. Omit side pieces now. A removable drywall cover spans the left shared backer and right stud for full provisional coverage. Keep screws exposed and defer finishing. Later select the permanent opening, trim top/bottom as needed and add left/right backing plus small side infill pieces.",
         "source": "Owner revision, 2026-11-21: reject the single panel/internal cutout and thin side rails given available tooling and handling concerns. Use two easily installed rectangular repair boards above/below an 8-inch-high full-width provisional opening; omit both side pieces entirely. Use straight shop-cut edges at the band. Temporary removable drywall cover attaches to the right stud and the backer behind existing drywall on the left, providing full provisional coverage. After selecting permanent access, cut back top and/or bottom as needed, add left/right backing and support for small side drywall pieces. No final access width, side-piece sizes, selected cover overlap/fasteners, physical installation or actual minutes reported."
+      },
+      {
+        "id": "purchase-before-final-fit",
+        "subject": "Stock purchase can precede final mockup and panel modifications",
+        "status": "proposed",
+        "value": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Planned store is now Ace Hardware in Chester; cutting service and transport capacity remain unconfirmed. Proposed procurement selections checked 2026-11-22: one 5/8-inch paper-faced Type X sheet, one nominal1x3x8-foot straight board, small boxes of1-1/4-inch Type W repair screws and2-inch Type W cover candidates, one3.5-quart all-purpose ready-mix tub and one small paper joint-tape roll. These are purchase targets rather than installed-use counts. USG J371 supports1-1/4-inch Type W for single-layer5/8 board to wood; the2-inch cover choice is a provisional stack-up allowance, not a manufacturer-approved access assembly. Support sections, cover seating/spacers and screw paths remain to verify. Compound/tape may be bought now but finishing remains deferred. Type X stock selection does not resolve the wall/cover assembly issue.",
+        "source": "Owner direction, 2026-11-22: prepare the next mockup and purchase drywall, blocking, hardware and joint compound tomorrow, Monday 2026-11-23. Mockup confirmation can support clean store cuts if available, but must not delay stock acquisition. Materials on hand are intended to support continued work; the mockup can guide panel modifications at home. No new field measurements, mockup result, purchase receipt, installed work or actual minutes reported. Store choice, cutting service and transport capacity not yet confirmed."
+      },
+      {
+        "id": "stock-transport",
+        "subject": "Chester Ace trip and transport cuts",
+        "status": "proposed",
+        "value": "Owner reply, 2026-11-22: planned store is Ace Hardware in Chester. Transporting a full 4 x 8 foot sheet may be challenging; owner will ask whether staff can make an initial rip. Cutting service, actual vehicle capacity and stock are not confirmed. No purchase or field work reported. Planning lookup, 2026-11-22: inferred Chester, NJ from prior ZIP 08854. Costello's official Chester page lists 91 West Main St, Chester, NJ 07930, 908-955-8600: https://www.costellosace.com/locations/chester/. Published local services do not establish drywall cutting or stock. No retailer contacted. A 24-inch rip alone remains 96 inches long; request a crosscut as well if vehicle length requires it. A 24 x 48 inch piece holds proposed 14 x 18, 14 x 16 and 14 x 12 stock blanks, but vehicle fit and transport of all retained material remain to arrange.",
+        "source": "Owner reply, 2026-11-22: planned store is Ace Hardware in Chester. Transporting a full 4 x 8 foot sheet may be challenging; owner will ask whether staff can make an initial rip. Cutting service, actual vehicle capacity and stock are not confirmed. No purchase or field work reported. Planning lookup, 2026-11-22: inferred Chester, NJ from prior ZIP 08854. Costello's official Chester page lists 91 West Main St, Chester, NJ 07930, 908-955-8600: https://www.costellosace.com/locations/chester/. Published local services do not establish drywall cutting or stock. No retailer contacted. A 24-inch rip alone remains 96 inches long; request a crosscut as well if vehicle length requires it. A 24 x 48 inch piece holds proposed 14 x 18, 14 x 16 and 14 x 12 stock blanks, but vehicle fit and transport of all retained material remain to arrange."
+      },
+      {
+        "id": "true-size-mockups",
+        "subject": "True-size panel and backing templates without tape margins",
+        "status": "proposed",
+        "value": "Cardboard faces match the saved proposed part dimensions. Include left-backer and header faces from backing_design. Verify actual material thickness separately; do not interpret a face template as confirmed pipe/fastener clearance.",
+        "source": "Owner update, 2026-11-23: remove all previously requested 1-inch mockup tape margins because they did not help; use true part dimensions for every mockup piece, including backing, to check before final material cuts. No final cover dimensions, physical trial result, purchase or new actual duration reported."
       }
     ],
     "repair_strategy": {
@@ -5357,14 +5555,15 @@
       "opening_height": 8,
       "opening_y": 16.25,
       "cover_overlap": 1,
-      "tape_overlap": 1,
-      "source": "Owner revision, 2026-11-21: reject the single panel/internal cutout and thin side rails given available tooling and handling concerns. Use two easily installed rectangular repair boards above/below an 8-inch-high full-width provisional opening; omit both side pieces entirely. Use straight shop-cut edges at the band. Temporary removable drywall cover attaches to the right stud and the backer behind existing drywall on the left, providing full provisional coverage. After selecting permanent access, cut back top and/or bottom as needed, add left/right backing and support for small side drywall pieces. No final access width, side-piece sizes, selected cover overlap/fasteners, physical installation or actual minutes reported. Retain 16.25-inch bottom offset and a 1-inch cover-overlap example for cardboard only, pending physical fit/attachment review. Tape margins are 1 inch left and exterior top/bottom; zero right and at access-facing edges.",
+      "tape_overlap": 0,
+      "source": "Owner update, 2026-11-23: remove all previously requested 1-inch mockup tape margins because they did not help; use true part dimensions for every mockup piece, including backing, to check before final material cuts. No final cover dimensions, physical trial result, purchase or new actual duration reported. Retain the 1-inch cover design-overlap example; this is not an added template margin and actual cover overlap remains unset.",
       "tape_margins": {
-        "left": 1,
+        "left": 0,
         "right": 0,
-        "top": 1,
-        "bottom": 1
-      }
+        "top": 0,
+        "bottom": 0
+      },
+      "include_backing": true
     },
     "inventory": [
       {
