@@ -6,6 +6,90 @@ suitability remain unverified.
 
 ## Executed
 
+November 26 repair-board order, revision 49:
+
+- Owner reports three Home Depot USG 141125 panels ordered, expected November 27.
+  Recorded ⅝-inch Type X, 23⅝-inch square stock and ordered count 3. The required
+  stock allowance is now three repair panels rather than one full sheet. Receipt,
+  on-hand/consumed counts and paid total remain unknown; availability stays pending.
+- Updated procurement notes, purchase CSV and provisional November 27 receipt
+  scope. Delivery timing does not establish morning availability or installation.
+  Measurements, repair geometry and actual-time records are unchanged. The
+  coverage-height/datum hold before final cuts remains open.
+- Regenerated baseline and viewer reports and both nine-drawing archives. Checked
+  revision/source and archived project agreement, ordered/pending quantities and
+  unchanged geometry/actuals. All 67 Python tests passed with the drawing runtime;
+  `git diff --check` passed. No new physical fit or delivery inspection is claimed.
+- Commit review reran all 67 Python tests, JavaScript model checks, the production
+  build and four Chromium checks successfully. Browser checks used the documented
+  `/tmp/workbench-playwright` cache and permission to bind the local server port.
+  Baseline, viewer and built report/archive hashes match revision 49. Existing
+  bundle-size advisory remains; staged whitespace checks passed.
+
+November 26 cut stacked backers and dry fit, revision 48:
+
+- Recorded 35-inch side and 11-inch header cuts with 3.5-inch faces and reported
+  1-inch section thickness. The follow-up confirms dry fit, not screw fastening,
+  and about 1.375 inches of header exposed BELOW the actual opening top. Both
+  fit ahead of piping without contact per owner. Exact purchased/remaining stock,
+  consumption and actual time remain unchanged; attachment paths remain open.
+- Added a stacked backing layout. Actual cut faces remain independent of future
+  coverage-height edits. The viewer rests the header on the side member and uses
+  reported exposure against the retained provisional 38-inch coverage top:
+  header y=36.625 and side-bottom y=1.625 are derived, not measured datums. The
+  full panel includes footer landing; no new hole height is inferred from wood.
+- Copper depth moves to a labeled illustrative position behind the backers,
+  with connected schematic valve body/stem. Its 0.25-inch drawing gap is an
+  assumption, not a measured clearance or screw-tip approval. Pipe profile and
+  absolute depth/elevation remain schematic. Earlier pipe-separated layouts stay
+  supported for historical records.
+- Added an open coverage-height/datum recheck before final board cuts. Viewer,
+  package README and panel drawings flag the hold; saved panel dimensions remain
+  proposed. Regenerated all reports, nine-drawing archive and purchase references.
+- Existing board thickness is rechecked at 5/8 inch. Shiny fibers are recorded as
+  an observation; Type X/product identity and wall/cover suitability remain
+  unresolved. USG explains glass reinforcement and the difficulty of visual type
+  identification; National Gypsum describes product back-stamp identification.
+  Neither the observation nor the software claims a rated assembly.
+- All 67 Python tests, 13 synthetic JS cases, Ruff, production build and four
+  Chromium checks passed. New cases cover reported cuts independent of wall
+  height, invalid stacked geometry, derived datum/contact and final-cut warning
+  persistence. Browser checks verify stacked placement, reported dimensions,
+  thickness, nine-drawing download hashes, mobile layout and candidate isolation.
+- Audited the nine actual-project DXFs for units/contours/CAD errors and all
+  source/report/archive hashes across baseline/viewer/build. Snapshot comparison
+  verified unchanged panel geometry, exact stock/order/consumption counts and
+  actuals. Existing bundle-size advisory remains. Fastening, final coverage and
+  board/cover assembly details remain field work.
+
+November 26 acquired supplies and independent backing preparation, revisions 46–47:
+
+- Recorded the owner's report that tape, compound, 1¼-inch drywall screws and
+  blocking are acquired. Specific availability records and BOM links confirm
+  presence without substituting package counts, wood linear feet, product type
+  or consumption. The availability-lot minimum is not a receipt quantity.
+- Repair-board sourcing moves online. Order placement, product, quantity and
+  delivery remain unconfirmed; drywall availability is pending. Partial
+  procurement is in progress, not complete. No new installation or actual time
+  is recorded; prior measurements and physical geometry remain unchanged.
+- Updated the dated proposal to prioritize a one-hour backing fit/attachment
+  scope, followed by optional carried procurement detail work. Original estimates
+  are retained without claiming accuracy or shopping duration. Backing can be
+  installed before board delivery where sound support, seating plane and every
+  screw path are verified. Open field issues remain open.
+- The field worksheet explains screw-fastened backing against the rear of sound
+  existing board, without a compound bed, then later panel attachment and finish.
+  General sequence was checked against Lowe's backing-strip repair instructions
+  and USG J371 screw/face-paper guidance. These do not certify site attachment.
+  Compound/tape finishing remains deferred as requested.
+- Regenerated the reports, unchanged nine-drawing geometry package and viewer
+  build. Record validation, five inventory tests, ten scheduling tests and build
+  passed. Snapshot audit verified four acquired categories, pending boards,
+  unchanged exact stock/order/consumption counts, geometry and actuals; current
+  source/report/archive hashes and backing-first 120-minute morning matched.
+  No engine or viewer interaction behavior changed; browser tests were not rerun.
+  Existing bundle-size advisory remains.
+
 November 23 true-size mockups and backing cuts, revision 45:
 
 - Removed every current mockup tape margin at the owner's request. Repair templates

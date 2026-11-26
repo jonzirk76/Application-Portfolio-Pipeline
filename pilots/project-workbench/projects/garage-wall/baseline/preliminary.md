@@ -1,6 +1,6 @@
 # Preliminary rectangular repair — Garage wall repair and valve access
 
-Revision 45 · source SHA-256 `867d86f85f326c0f017f7cb23ab1c01165fff1db8d11443f54e868e927537984`
+Revision 49 · source SHA-256 `e5b8a14fc013ba41fd0d1169c4b26ef4405947a5387a3948ec50cf2d05942453`
 
 Two rectangular repair boards above/below the full-width band; no side pieces now. Use straight shop-cut band-facing edges. Keep screws exposed and finishing deferred.
 

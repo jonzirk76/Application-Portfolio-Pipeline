@@ -105,6 +105,7 @@ export function setupCutView(report) {
     $('cut-source').textContent += ` · ${dimensions(m.patch_width.value, m.patch_height.value)} coverage / ${dimensions(m.opening_width.value, m.opening_height.value)} access target. Placement requires a field trial; final cover TBD.`;
   }
   if (report.project.repair_strategy?.defer_side_infill_dimensions) $('cut-source').textContent += ' · Two rectangular boards around an 8-inch-high full-width band. Side infill waits for permanent access design; actual cover overlap TBD.';
+  if (report.project.issues.some(issue => issue.id === 'coverage-height-recheck' && issue.status === 'open')) $('cut-source').textContent += ' · HOLD FINAL BOARD CUTS: recheck actual hole versus full-coverage height and the footer/bottom datum. Backing rows describe reported cut members.';
   cutsTable('drywall-cuts', cuts.drywall, 'drywall');
   cutsTable('cardboard-cuts', cuts.cardboard, 'cardboard');
   cutsTable('backing-cuts', cuts.backing ?? [], 'backing');

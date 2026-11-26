@@ -1,6 +1,6 @@
 # Garage repair in Three.js
 
-November 21 revision 42: **12½″ × 38″ coverage**, two rectangular boards and an
+November 26 revision 48: provisional **12½″ × 38″ coverage**, two rectangular boards and an
 **8″-high full-width band**. Lower/upper blanks are **12½″ × 16¼″ / 12½″ × 13¾″**.
 Side pieces are omitted now. Temporary cover attaches to the shared left backer
 and right stud, ending at the block wall; overlap and fasteners remain to select.
@@ -62,9 +62,14 @@ No side pieces, notches or internal cutout. Actual cover overlap/cut size remain
 unknown and has no drywall drawing. Future side sizes await permanent access design.
 
 Cardboard has **zero added tape margins**. Panel blanks are the true-size
-**12½″ × 16¼″ / 12½″ × 13¾″** faces. Backing templates are **2½″ × 35⅜″** left
-and **11″ × 2½″** header, derived from the saved backing study. The separate wood
-cut table retains the proposed **¾″ thickness**; cardboard checks only the face.
+**12½″ × 16¼″ / 12½″ × 13¾″** faces. Final board cuts are on hold pending actual
+hole/full-coverage height and footer/bottom registration. Backing templates are
+the reported **3½″ × 35″** side and **11″ × 3½″** header cuts. The header sits on
+the side member, exposing 1⅜″ below the opening top. Reported thickness is **1″**;
+cardboard checks only the face. They are dry-fitted, not screw-fastened.
+The 38″ coverage target is retained provisionally, deriving a 1⅝″ side-bottom
+offset rather than measuring one. Copper depth now illustrates the reported
+behind-backer/no-contact fit; its ¼″ drawing gap is not a measured clearance.
 The provisional cover example
 is **13½″ × 10″**, using 1″ left/top/bottom overlap and ending flush at the right repair
 edge. It receives no tape margin. This example does not select a drywall cover cut.
@@ -150,7 +155,7 @@ The model includes the following visible working assumptions:
 | Handle Z | Initially the reported stud/valve plane; adjustable reference, not surveyed handle depth |
 | Valve/copper profiles | Schematic diameters, body size and pipe depth/routing; 1/2 in nominal valve marking is not an OD survey |
 | Stud/footer | Confirmed 1½ in panel landing places stud side at x=11; landing is owner-reported. Reported support locations; 1.5 × 3.5 in stud section and 1.5 in footer height are illustrative |
-| Proposed top/left backing | Illustrative 0.75 × 2.5 in section; lengths/attachment and cutting detail unselected |
+| Reported top/left backing | Reported 1 × 3.5 in section; 35/11 in cuts, dry-fitted without pipe contact; fastening and bottom datum unverified |
 | Sink | Reported 2.25 in gap from the old pre-cutback hole; 10 × 25 × 9 in context proxy |
 | Right pipe | Assumed X=10 in, radius 1.55 in, 2 in coupling radius at valve height; nearest tangent constrained to reported z; fitting radius editable |
 | Corner masonry | Perpendicular context proxy; thickness and extents are not surveyed |

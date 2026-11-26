@@ -1,6 +1,13 @@
 # Cardboard study — upper/lower boards and temporary cover
 
-**Current November 23 revision 45:** all current mockups use true-size part faces
+**Current November 26 revision 48:** backers are now 35″ × 3½″ side and 11″ × 3½″
+header, reported 1″ thick and dry-fitted ahead of piping without contact. Header
+sits on the side member with 1⅜″ exposed below the opening top. Actual hole/coverage
+height needs rechecking before final board cuts; old backing sizes below are historical.
+Four repair-supply categories are acquired;
+online boards remain pending. Use the [current backing worksheet](field-worksheet.md)
+for work before board delivery. The backing dry fit is reported; fastening is not.
+All current mockups use true-size part faces
 with zero added tape margin, including left-backer and header templates. The
 margin instructions in the historical studies below are superseded. Use the [next mockup/purchase kit](purchase-and-mockup.md)
 and [dated morning plan](morning-2026-11-23.md). Purchasing stock need not await

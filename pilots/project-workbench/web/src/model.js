@@ -75,14 +75,16 @@ export function cavityAssembly(site, pivotX) {
   if (!d) return null;
   const top = site.topPipeY, r = d.pipe_radius;
   const centerY = top-r, bottomY = top-2*r;
-  const leftTop = bottomY-d.left_pipe_gap;
-  const headerBottom = top+d.header_pipe_gap;
+  const stacked = d.layout === 'stacked_field_fit';
+  const headerBottom = stacked ? site.height-d.header_panel_overlap : top+d.header_pipe_gap;
+  const leftHeight = stacked ? d.left_length : bottomY-d.left_pipe_gap;
+  const leftBottom = stacked ? headerBottom-leftHeight : 0;
   return {
     pipe: { top, centerY, bottomY, radius: r, bendRadius: d.elbow_radius,
       pivotX, leftX: -d.left_run_extension, z: d.pipe_center_z },
-    left: { x: -d.backer_width/2, y: 0, width: d.backer_width, height: leftTop,
+    left: { x: -d.backer_width/2, y: leftBottom, width: d.backer_width, height: leftHeight,
       depth: d.backer_thickness, z: -site.thickness-d.backer_thickness/2 },
-    header: { x: 0, y: headerBottom, width: site.studX, height: d.header_height,
+    header: { x: 0, y: headerBottom, width: stacked ? d.header_length : site.studX, height: d.header_height,
       depth: d.backer_thickness, z: -site.thickness-d.backer_thickness/2 },
     panelTopOverlap: site.height-headerBottom,
   };

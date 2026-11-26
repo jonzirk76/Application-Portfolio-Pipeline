@@ -165,6 +165,30 @@ test('two L panels preserve the 8-inch void, distinguish blank and net area, and
   assert.equal(registered.pivotX, 8.5);
 });
 
+test('reported stacked backers use cut lengths and header exposure with a derived bottom datum', () => {
+  const p = structuredClone(project);
+  p.measurements.patch_width.value = 12.5;
+  p.measurements.patch_height.value = 38;
+  p.repair_strategy = { layout: 'top_bottom_deferred_sides', right_stud_landing: { value: 1.5 },
+    backing_design: { layout: 'stacked_field_fit', pipe_top_gap: 1, pipe_radius: .3125,
+      elbow_radius: 1, pipe_center_z: -2.1875, left_run_extension: 4, left_pipe_gap: 1,
+      backer_width: 3.5, backer_thickness: 1, header_pipe_gap: .25, header_height: 3.5,
+      left_length: 35, header_length: 11, header_panel_overlap: 1.375 } };
+  const before = JSON.stringify(p);
+  const s = siteFromReport({ project: p });
+  const result = cavityAssembly(s, 8);
+  assert.deepEqual([result.left.width, result.left.height, result.left.depth], [3.5, 35, 1]);
+  assert.deepEqual([result.header.width, result.header.height, result.header.depth], [11, 3.5, 1]);
+  assert.equal(result.panelTopOverlap, 1.375);
+  assert.equal(result.header.y, result.left.y+result.left.height);
+  assert.equal(result.left.y, 1.625); // Derived from retained 38-inch coverage, not a field measurement.
+  assert.equal(JSON.stringify(p), before);
+  p.measurements.patch_height.value = 39;
+  const updated = cavityAssembly(siteFromReport({ project: p }), 8);
+  assert.equal(updated.left.height, 35);
+  assert.equal(updated.left.y, 2.625);
+});
+
 test('left-running elbow leaves a separate lower backer and upper corner header', () => {
   const p = structuredClone(project);
   p.measurements.patch_width.value = 12.5;

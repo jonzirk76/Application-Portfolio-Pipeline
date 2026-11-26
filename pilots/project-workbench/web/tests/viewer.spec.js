@@ -27,8 +27,11 @@ test('rectangular boards leave a full-width band and the cover reaches the right
   await expect(page.locator('#candidate-status')).toContainText('Hand/tool clearance and field fit remain unverified');
   await expect(canvas).toHaveAttribute('data-elbowed-pipe', 'true');
   await expect(canvas).toHaveAttribute('data-top-pipe-tangent-y', '37');
-  await expect(canvas).toHaveAttribute('data-left-backer-top', '35.375');
-  await expect(canvas).toHaveAttribute('data-header-bottom', '37.25');
+  await expect(canvas).toHaveAttribute('data-left-backer-top', '36.625');
+  await expect(canvas).toHaveAttribute('data-left-backer-length', '35');
+  await expect(canvas).toHaveAttribute('data-left-backer-bottom', '1.625');
+  await expect(canvas).toHaveAttribute('data-header-bottom', '36.625');
+  await expect(canvas).toHaveAttribute('data-header-top-overlap', '1.375');
   await expect(canvas).toHaveAttribute('data-panel-stiffeners', '0');
   await expect(page.locator('#pivot-x')).toHaveValue('8');
   await page.getByLabel('Show notes in 3D view').uncheck();
@@ -83,9 +86,11 @@ test('true-size panel and backing templates and nine-drawing package remain inde
   await expect(lower).toContainText('Drywall outline: 12.5″ × 16.25″');
   await expect(lower).toContainText('True-size face · no added tape margin');
   await expect(page.locator('#cardboard-cuts [data-part="repair-top"]')).toContainText('12.5″ × 13.75″');
-  await expect(page.locator('#cardboard-cuts [data-part="left-backer"]')).toContainText('2.5″ × 35.375″');
-  await expect(page.locator('#cardboard-cuts [data-part="top-header-backer"]')).toContainText('11″ × 2.5″');
-  await expect(page.locator('#backing-cuts [data-part="left-backer"]')).toContainText('Wood thickness: 0.75″');
+  await expect(page.locator('#cardboard-cuts [data-part="left-backer"]')).toContainText('3.5″ × 35″');
+  await expect(page.locator('#cardboard-cuts [data-part="top-header-backer"]')).toContainText('11″ × 3.5″');
+  await expect(page.locator('#backing-cuts [data-part="left-backer"]')).toContainText('Wood thickness: 1″');
+  await expect(page.locator('#backing-cuts [data-part="left-backer"]')).toContainText('Measured');
+  await expect(page.locator('#cut-source')).toContainText('HOLD FINAL BOARD CUTS');
   await expect(page.locator('#cardboard-cuts [data-part="temporary-cover"]')).toContainText('13.5″ × 10″');
   await expect(page.locator('#drywall-cuts [data-part="repair-top"]')).toContainText('12.5″ × 13.75″');
   await expect(page.locator('#drywall-cuts [data-part="temporary-cover"]')).toContainText('cover overlap');

@@ -20,6 +20,9 @@ async function start() {
   $('field-state').textContent = report.project.site_conditions?.find(c => c.id === 'post-cutback-survey' && c.status !== 'superseded')
     ? 'Initial cutback complete. New opening measurements await rasping; this view retains the earlier planning dimensions and reference edges.' : site.deferredSides ? 'Rasping complete. Two rectangular boards around an 8-inch-high full-width band; no side infill now. Temporary cover uses the left backer and right stud; permanent access remains undecided.' : site.smallAccess ? 'Rasping complete. Coverage target 12½″ × 38″; access target 8″ × 8″. Position and knuckle fit remain provisional; final cover TBD.' : '';
   $('gross-area').textContent = area(site.width * site.height / 144);
+  if (site.backingDesign?.layout === 'stacked_field_fit') {
+    $('field-state').textContent += ' Backers cut and dry-fitted: 35″ left / 11″ header, 3½″ faces. Header exposes 1⅜″. Coverage height and bottom registration need rechecking; no screw-fastening reported.';
+  }
   $('backing-run').textContent = `${inch(site.width + site.height)} reference`;
   $('pivot-x').value = state.pivotX;
   $('pivot-z').value = state.pivotZ;
@@ -42,6 +45,7 @@ async function start() {
   $('opening-height').value = state.opening.height;
   $('overlap').value = state.opening.overlap;
   if (site.panelRegistered) $('position-notes').textContent = 'Valve X follows the confirmed 3″ offset from stud side plus 1½″ panel landing. Pivot height follows the 19½″ down-tip reference minus 3½″ reach, using the current top as the provisional panel-top datum. Position remains editable for study. Pipe profiles, member depths and grip space remain schematic. Cover overlap is an unsaved example; final cover cuts and fasteners remain TBD.';
+  if (site.backingDesign?.layout === 'stacked_field_fit') $('position-notes').textContent += ' Stacked backers use the reported cuts and header exposure against the retained provisional coverage top. Their bottom datum is derived. Pipe depth is illustrative: no-contact is reported, but the actual air gap was not measured.';
   $('opening-width').max = site.studX;
   $('opening-x').max = site.studX;
   $('stud-landing').textContent = `${inch(site.studLanding)} ${site.studLandingStatus ?? 'unmodeled'}; ${inch(site.studX)} clear to stud side`;
@@ -248,8 +252,9 @@ async function start() {
           const mesh = box(b.width, b.height, b.depth, b.x+b.width/2, b.y+b.height/2, b.z, palette.backing, true);
           mesh.name = name;
         }
-        label('Left backer stops below pipe crossing', [0, cavity.left.height-1, -T], true);
-        label('Header above pipe · top corner support', [site.studX/2, cavity.header.y+cavity.header.height/2, -T], true);
+        const stacked = site.backingDesign.layout === 'stacked_field_fit';
+        label(stacked ? '35″ side backer · dry fit' : 'Left backer stops below pipe crossing', [0, cavity.left.y+cavity.left.height-1, -T], true);
+        label(stacked ? '11″ header on side backer · dry fit' : 'Header above pipe · top corner support', [site.studX/2, cavity.header.y+cavity.header.height/2, -T], true);
       } else {
         box(2.5, H, 0.75, 0, H / 2, -T - 0.375, palette.backing, true);
         if (site.topHeaderPlanned) {
@@ -299,9 +304,10 @@ async function start() {
       model.add(pipe);
       label('Elbow turns left into wall · profile/depth schematic', [p.pivotX-R-2, p.top-1, p.z], true);
     } else cylinder(0.3125, H + 1, [state.pivotX, H / 2, -1.55], palette.copper);
-    cylinder(0.57, 2.8, [state.pivotX, site.pivotY, -1.55], palette.brass);
-    const stem = cylinder(0.2, Math.abs(state.pivotZ + 1.55) || 0.05,
-      [state.pivotX, site.pivotY, (-1.55 + state.pivotZ) / 2], palette.brass);
+    const bodyZ = cavity ? cavity.pipe.z : -1.55;
+    cylinder(0.57, 2.8, [state.pivotX, site.pivotY, bodyZ], palette.brass);
+    const stem = cylinder(0.2, Math.abs(state.pivotZ - bodyZ) || 0.05,
+      [state.pivotX, site.pivotY, (bodyZ + state.pivotZ) / 2], palette.brass);
     stem.rotation.x = Math.PI / 2;
     handleGroup = new THREE.Group();
     handleGroup.position.set(state.pivotX, site.pivotY, state.pivotZ);
@@ -418,7 +424,9 @@ async function start() {
     canvas.dataset.topPipeTangentY = site.topPipeY == null ? '' : String(site.topPipeY);
     const cavity = cavityAssembly(site, state.pivotX);
     canvas.dataset.elbowedPipe = String(!!cavity);
-    canvas.dataset.leftBackerTop = cavity ? String(cavity.left.height) : '';
+    canvas.dataset.leftBackerTop = cavity ? String(cavity.left.y+cavity.left.height) : '';
+    canvas.dataset.leftBackerLength = cavity ? String(cavity.left.height) : '';
+    canvas.dataset.leftBackerBottom = cavity ? String(cavity.left.y) : '';
     canvas.dataset.headerBottom = cavity ? String(cavity.header.y) : '';
     canvas.dataset.headerTopOverlap = cavity ? String(cavity.panelTopOverlap) : '';
     const ribs = panelStiffeners(site, state.opening, state.stiffenerSetback);

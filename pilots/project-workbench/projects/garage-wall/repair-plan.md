@@ -1,12 +1,25 @@
 # Two rectangular repair panels and a full-band cover
 
-November 23, 2026 · revision 45 · provisional design, no drywall installation reported.
+November 26, 2026 · revision 49 · provisional design, no drywall installation reported.
 
-**Next:** [mockup and purchase kit](purchase-and-mockup.md),
-[store-cut card](store-cut-card.md) and [November 23 morning plan](morning-2026-11-23.md).
-Purchase stock at the planned Chester Ace trip even if the mockup is incomplete;
-use oversized blanks for home adjustments. Cutting service, stock and transport
-remain to confirm. The purchase update does not change the geometry below.
+**Progress:** tape, compound, 1¼″ drywall screws and blocking have been acquired.
+The blocking is now cut and dry-fitted: 35″ side and 11″ header, both reported
+1″ × 3½″ section. Header sits on the side piece, with about 1⅜″ exposed below
+the opening top. Both fit in front of piping without contact. No screw fastening
+or new actual time is reported. Three USG 141125 Type X repair panels (⅝″ × 23⅝″ × 23⅝″)
+are ordered from Home Depot, expected November 27; receipt/condition remain pending.
+
+**Hold final board cuts:** the owner questions the earlier hole height. Retain
+12½″ × 38″ as the provisional full-coverage outline, including footer landing;
+compare it against actual opening and bottom datums before trimming boards.
+
+**Next:** use the [backing-before-board worksheet](field-worksheet.md) and
+[November 27 work proposal](morning-2026-11-27.md). Backing can be installed
+independently where seating, support and fastener paths are field-verified; no
+compound bed between wood and drywall is required for this screw-fastened plan.
+The [purchase/mockup guide](purchase-and-mockup.md) retains original stock targets;
+the [store-cut card](store-cut-card.md) is optional guidance now that boards are
+ordered for delivery. Do not rebuy supplies merely because exact quantities are unknown.
 
 Use two **⅝″ rectangular drywall pieces** above and below an **8″-high full-width
 access band**. Leave both side pieces out completely. This supersedes the two-L,
@@ -59,16 +72,23 @@ The cover has an access/closure purpose; no installation-bracing role is require
 
 ## Backing and upper plumbing
 
-Retain the shortened left backer and separate above-pipe header. The riser turns
-through an elbow and continues left into the wall. The modeled pipe top tangent
-uses the earlier approximately 1″ top gap, provisionally registered to the current
-panel top; actual pipe diameter, bend radius, depth and continuation remain schematic.
+The owner has cut and dry-fitted a **35″ × 3½″ side member** and **11″ × 3½″
+header**, reporting **1″ thickness**. The header sits directly on the side piece.
+About **1⅜″ of its face is exposed below the opening top** for new-board attachment.
+This supersedes the 35⅜″ / 2½″-face / ¾″-thick pipe-separated backing study.
+Nominal-versus-actual thickness convention was not separately clarified; use the
+reported section for the study and check actual stock before fastening.
 
-Current support examples are ¾″ × 2½″ section, left strip 35⅜″ long stopping 1″
-below the pipe underside, and header spanning 11″ with its bottom ¼″ above the
-pipe top. The header overlaps the panel top by ¾″ and extends behind existing board.
-The right stud supports the right corner. These are study dimensions; stock,
-attachment, clearance and screw paths need field verification.
+Both members fit **in front of piping without contact**, as owner-reported.
+They are not screw-fastened. Verify support seating and full screw-tip paths;
+no-contact wood fit alone does not establish those paths.
+
+The viewer anchors the header 1⅜″ below the retained provisional 38″ coverage top.
+That derives header bottom y=36⅝″ and side bottom y=1⅝″; these coordinates are
+not measured bottom registration. They must not establish a new hole/panel height.
+The riser still elbows left. Its elevation/profile/depth remain schematic; copper
+center depth z=−2.1875″ now illustrates the reported behind-backer relationship.
+The resulting ¼″ drawing gap is an assumption, not measured pipe clearance.
 
 The prior two offset panel ribs are removed from the current design and package.
 Their historical BOM rows are zero required, with no purchase/consumption inferred.
@@ -94,15 +114,15 @@ initial repair. Review the final seams and finishing with that design.
 · [Layout](baseline/layout.svg) · [BOM](baseline/bom.csv) · [Inventory](baseline/inventory.md)
 
 The package contains **two rectangular drywall drawings**, **five cardboard
-studies** and **two proposed wood-backing drawings**. Cardboard includes both
+studies** and **two backing-part drawings**. Cardboard includes both
 repair panels, the example cover, the shared left backer and header. Actual drywall cover and future side pieces
 are unresolved and omitted. No notches, interior opening contours or rib drawings.
 All cardboard templates now have **zero tape margins**: lower **12½″ × 16¼″**,
-upper **12½″ × 13¾″**, cover example **13½″ × 10″**, left backer **2½″ × 35⅜″**
-and header **11″ × 2½″**. The cover retains its design-overlap example; removing
-tape margins does not select final cover overlap. Wood cuts remain provisional:
-check these true-size faces against plumbing/supports, plus actual ¾″ thickness,
-before final material cuts. DXF model space
+upper **12½″ × 13¾″**, cover example **13½″ × 10″**, left backer **3½″ × 35″**
+and header **11″ × 3½″**. The cover retains its design-overlap example; removing
+tape margins does not select final cover overlap. Wood rows now describe reported
+cut members; panels remain provisional and marked for height/datum recheck.
+Cardboard checks faces only, not thickness or screw paths. DXF model space
 is 1:1 inches; SVG page previews are not full-size templates.
 
 The viewer defaults to the two boards and clear band. **Show provisional cover
@@ -110,11 +130,11 @@ The viewer defaults to the two boards and clear band. **Show provisional cover
 boards** and **Show notes in 3D view** remain available. Internal-cutout, side-infill
 and rib controls are hidden for this phase. Candidate changes do not edit saved cuts.
 
-The November 23 provisional morning has **about one hour** for rectangular template,
-cover/support and valve-access trial, plus **about one hour** for purchasing repair
-stock and later-use compound/tape. The trip is independent of mockup completion;
-travel and queues may exceed its estimate. A full inventory audit and compatible
-vacuum-consumable checks remain separate undated work. Record partial findings and
-actual time, carrying unfinished work forward. Wall/garage-laundry assembly compatibility remains open. Existing dryness,
+The November 26 proposal includes **about one hour** for backing fit/attachment
+checks and work where verified. Unfinished procurement carries forward separately;
+the original November 23 trip is not treated as a completed two-hour session.
+Board/cover/grip trials, exact stock accounting and compatible vacuum-consumable
+checks remain unfinished. Record partial findings and actual time. Wall/garage-laundry
+assembly compatibility remains open. Existing dryness,
 no-leak and handle-reversal evidence is retained; no new work duration or completed
 physical access trial is inferred.

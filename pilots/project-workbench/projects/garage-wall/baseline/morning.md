@@ -26,8 +26,8 @@ Deliverable: Sourced wall/cover separation-detail decision or clearly scoped rem
 
 ## Other proposed work
 
-- Trial current templates and note home-trim or store-cut changes (`confirm-widened-boundary`): Dated 2026-11-23; request that morning to include it; Outside remaining morning budget; carry forward or split scope.
-- Buy initial repair stock and later-use compound/tape (`purchase-repair-stock`): Dated 2026-11-23; request that morning to include it; Outside remaining morning budget; carry forward or split scope.
+- Verify dry-fit backing attachment and reconcile coverage height (`confirm-widened-boundary`): Dated 2026-11-26; request that morning to include it; Outside remaining morning budget; carry forward or split scope.
+- Receive ordered repair panels and review remaining supplies (`purchase-repair-stock`): Dated 2026-11-27; request that morning to include it; Outside remaining morning budget; carry forward or split scope.
 
 Tasks still needing a future scoped work plan: cleanup-prep, wall, layout, materials, patch, cover, trial, finish, access-design.
 

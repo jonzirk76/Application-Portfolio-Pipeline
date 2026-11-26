@@ -3,7 +3,7 @@
 <desc id="desc">Wall elevation and access model. Unmeasured geometry is explicitly symbolic.</desc>
 <rect width="1100" height="800" fill="#f5f3ec"/>
 <text x="40" y="45" font-family="sans-serif" font-size="25" fill="#223b38">GARAGE WALL / REPAIR WORKSPACE</text>
-<text x="40" y="76" font-family="sans-serif" font-size="14" fill="#223b38">Revision 45 · source 867d86f85f326c0f · geometry in inches</text>
+<text x="40" y="76" font-family="sans-serif" font-size="14" fill="#223b38">Revision 49 · source e5b8a14fc013ba41 · geometry in inches</text>
 <text x="660" y="130" font-family="sans-serif" font-size="20" fill="#223b38">CURRENT INTENT</text>
 <text x="660" y="165" font-family="sans-serif" font-size="16" fill="#223b38">Patch the majority of the opening.</text>
 <text x="660" y="193" font-family="sans-serif" font-size="16" fill="#223b38">Retain a clear access rough opening.</text>

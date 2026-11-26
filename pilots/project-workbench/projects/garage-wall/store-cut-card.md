@@ -1,6 +1,12 @@
 # Store-cut request card — all dimensions in inches
 
-Updated November 23, 2026 · canonical revision 45 · source SHA-256 `867d86f85f326c0f017f7cb23ab1c01165fff1db8d11443f54e868e927537984`
+Updated November 26, 2026 · canonical revision 49 · source SHA-256 `e5b8a14fc013ba41fd0d1169c4b26ef4405947a5387a3948ec50cf2d05942453`
+
+**November 26:** three USG 141125 repair panels (⅝″ Type X, 23⅝″ square)
+are ordered from Home Depot, expected November 27; receipt remains pending.
+No store-cutting trip is currently planned. This card retains optional
+cut/transport guidance; it does not schedule another store trip. Tape, compound,
+1¼-inch screws and blocking are already acquired; exact quantities remain unknown.
 
 Material: **5/8-inch paper-faced Type X drywall**. Confirm whether this store cuts
 drywall and what accuracy it offers. Keep all remaining pieces and board identification.
@@ -48,7 +54,11 @@ cuts). Keep remaining material for side pieces, backing studies or mistakes.
 If cutting service is unavailable, buy suitable transportable stock anyway and
 make these straight cuts at home. Confirm transportation before loading a full sheet.
 
-Backing: one nominal 1 x 3 x 8-foot straight board, aiming for actual 3/4 x 2-1/2 section.
-For transport only, request one 48-inch length and keep the remainder. Current
-modeled final backer cuts 35-3/8 and 11 inches are **not** final store requests without
-the pipe/support fit check. No permanent side backing is dimensioned yet.
+Backing is already acquired, cut and dry-fitted: **35 x 3.5-inch side** and
+**11 x 3.5-inch header**, with reported 1-inch thickness. Header sits on the side
+member and exposes about 1-3/8 inches below the opening top. No pipe contact or
+screw fastening is reported. Do not request the old 35-3/8-inch / 2-1/2-inch cuts.
+
+**Hold final drywall cuts:** compare actual hole and full-coverage height against
+the footer/bottom datum first. The 38-inch coverage target remains provisional;
+backer length alone does not replace it. Dimensions above are retained study sizes.

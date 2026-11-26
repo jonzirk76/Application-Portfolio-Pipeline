@@ -25,6 +25,27 @@ trial is claimed.
 
 ## Inventory and shopping
 
+**November 26 order, revision 49:** three USG Sheetrock Brand 141125 repair panels
+(⅝″ Type X, 23⅝″ square) are ordered from Home Depot, expected **November 27**.
+Receipt and condition remain pending; paid total is unknown. This replaces the
+full-sheet purchase target. One panel per repair/cover part provides adjustment stock.
+See the [provisional arrival work card](projects/garage-wall/morning-2026-11-27.md).
+
+**November 26 dry fit, revision 48:** backing is cut at 35″ and 11″ with reported
+1″ × 3½″ section. The header sits on the side piece with 1⅜″ exposed below the
+opening top; both clear piping as dry-fitted, with no screw fastening reported.
+Actual hole/full-coverage height and bottom datums need reconciliation before
+final board cuts. The viewer illustrates the stacked arrangement; pipe depth/gap
+and derived bottom registration remain explicitly schematic.
+
+**November 26 update, revision 47:** the owner has acquired tape, compound,
+1¼″ drywall screws and blocking. The availability record confirms those categories
+without inventing exact package counts, wood dimensions or consumption. Boards
+were subsequently ordered; see the revision 49 order update above. The
+[current worksheet](projects/garage-wall/field-worksheet.md) scopes backing preparation
+and independent installation where fit/fastener paths are verified, without a
+compound bed. No installation or new actual duration is inferred.
+
 The [November 23 purchase/mockup kit](projects/garage-wall/purchase-and-mockup.md)
 provides a [stock list CSV](projects/garage-wall/repair-purchase-list.csv),
 [conditional store-cut card](projects/garage-wall/store-cut-card.md) and
@@ -51,10 +72,11 @@ are historical comparisons. Ownership has since changed; those totals are not
 paid amounts or a current shopping budget. Pricing/stock for ZIP 08854 remains
 unconfirmed locally. See the [pricing sources/rebuild notes](projects/garage-wall/pricing/README.md).
 
-The upper cavity pipe is now an elbow and leftward run in the viewer. Its earlier
-1″ top-gap reference is explicitly provisional on the new panel outline. The left
-backer stops below the crossing and an above-pipe header supports the top edge;
-BOM notes distinguish these example dimensions from stock cuts. Hide the repair
+The upper cavity pipe remains an elbow and leftward run in the viewer. Its earlier
+1″ top-gap reference is provisional on the coverage outline. The current stacked
+header/side members sit ahead of piping per owner dry fit, with schematic depth
+and unverified screw paths. This supersedes the old pipe-separated backing study.
+BOM notes distinguish reported member cuts from purchase stock. Hide the repair
 boards to inspect it, and use **Show notes in 3D view** for annotation visibility.
 
 Earlier panel-rib and handling-brace studies are superseded. The current rectangular
@@ -165,9 +187,12 @@ per plan**, including setup, notes and cleanup, and **about two hours each
 available morning**. This is a non-emergency project; the schedule is provisional
 and carries no promised finish date. See the [morning work card](projects/garage-wall/baseline/morning.md).
 
-The current proposal is one hour to trial the rectangular panels, full-width
-access band, cover supports and driver reach, then one hour for remaining stock
-and compatible vacuum supplies. Rasp acquisition is complete by demonstrated availability; no acquisition
+The [November 27 proposal](projects/garage-wall/morning-2026-11-27.md) scopes
+receipt checks after delivery plus backing/datum work within two provisional hours.
+The dated [November 26 proposal](projects/garage-wall/morning-2026-11-26.md) carried
+unfinished procurement forward and scopes backing checks/work to one hour while
+boards are pending. The original November 23 proposal remains a dated planning
+record. Rasp acquisition is complete by demonstrated availability; no acquisition
 or rasping minutes were supplied. The prior 20 demolition minutes remain undated
 reported effort, without a fabricated matching plan estimate. Undated unplanned
 work contributes to total actuals rather than an assumed morning's budget.

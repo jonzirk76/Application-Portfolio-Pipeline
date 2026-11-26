@@ -1,18 +1,36 @@
 # Next mockup and material purchase
 
-Updated November 23, 2026 · canonical revision 45 · source SHA-256 `867d86f85f326c0f017f7cb23ab1c01165fff1db8d11443f54e868e927537984`
+Updated November 26, 2026 · canonical revision 49 · source SHA-256 `e5b8a14fc013ba41fd0d1169c4b26ef4405947a5387a3948ec50cf2d05942453`
 
-**Buy stock for the November 23 trip even if the mockup is unfinished.** The physical model is
-far enough along to acquire useful material. The mockup now guides store cuts when
-convenient and later adjustments at home; it is not a prerequisite to purchasing.
-No purchase, final fit or new work duration is recorded yet.
+**November 26 progress:** tape, compound, 1¼-inch drywall screws and wood blocking
+have been acquired. Exact package counts remain unreported. Blocking is now cut/dry-fitted:
+35-inch side and 11-inch header, both reported 1 x 3.5 inches, fitting in front
+of piping without contact. Header sits on the side member with 1-3/8 inches
+exposed below the opening top; no screw fastening is reported. Hold final board
+cuts until actual hole/full-coverage height and footer/bottom datums are reconciled.
+Three USG 141125 panels (⅝″ Type X, 23⅝″ square) are now ordered from
+[Home Depot](https://www.homedepot.com/p/205721081), expected November 27. Receipt,
+condition and paid total remain unreported. The three-panel order supersedes
+the full-sheet stock target below. Do not rebuy the acquired categories by default.
 
-Planned store: **Ace Hardware in Chester**. Based on the earlier New Jersey ZIP,
-the likely branch is [Costello's Ace, 91 West Main St, Chester, NJ](https://www.costellosace.com/locations/chester/),
-**908-955-8600**. Its published local services do not confirm drywall stock or
-drywall cutting. Ask staff before loading; no retailer has been contacted.
+The stock targets and Chester transport guidance below are retained from the
+November 23 plan, not a new trip or additional purchase request. Store cutting
+and stock were never confirmed. Use the [current field worksheet](field-worksheet.md)
+and [November 27 proposal](morning-2026-11-27.md) to trial backing and install it
+independently where actual seating/support and screw paths are verified.
+No compound bed or adhesive is part of this screw-fastened attachment plan.
 
-## Take to the store
+## Current ordered stock
+
+Allow one of the three panels for each repair rectangle and one for the temporary
+cover. Current nominal repair cuts are 12½″ × 16¼″ and 12½″ × 13¾″; the
+13½″ × 10″ cover is still an example, not an issued final cut. Each panel also
+fits one of the earlier 14″ × 18″, 14″ × 16″ and 14″ × 12″ oversized blanks.
+Hold final cuts for the height/datum check. On arrival, check quantity, thickness,
+Type X identification and condition; store flat and dry and keep identification.
+No additional full sheet or store cutting is planned.
+
+## Original procurement targets and cut references
 
 [Purchase CSV](repair-purchase-list.csv) · [Store-cut card](store-cut-card.md)
 · [Current DXF/SVG package](baseline/cut-package.zip)
@@ -21,7 +39,7 @@ drywall cutting. Ask staff before loading; no retailer has been contacted.
 | Item | Purchase target | Selection |
 | --- | --- | --- |
 | Drywall stock | 1 sheet | 5/8-inch paper-faced Type X, normally 4 x 8 feet; identified matching 24 x 48-inch stock can hold the proposed oversized blanks |
-| Backing stock | 1 board | Nominal 1 x 3 x 8 feet, straight; aim for actual 3/4 x 2-1/2 inches |
+| Backing stock | Acquired; original target was 1 board | Current reported section 1 x 3.5 inches; 35/11-inch members already cut and dry-fitted |
 | Repair-panel screws | 1 small box | 1-1/4-inch coarse-thread Type W bugle-head drywall screws |
 | Surface-cover screw candidates | 1 small box | 2-inch coarse-thread Type W drywall screws |
 | Joint compound for later | 1 pail | 3.5-quart resealable all-purpose ready-mixed drywall compound |
@@ -29,8 +47,8 @@ drywall cutting. Ask staff before loading; no retailer has been contacted.
 
 These are stock/package allowances, not a measured installed fastener schedule or
 a declaration that existing stock is absent. Check what is immediately available;
-a full garage audit need not precede the trip. Quantities on hand, orders and
-consumption remain unknown until reported. No prices/local availability are assumed;
+a full garage audit need not precede the trip. Availability of the four acquired categories is confirmed. Exact on-hand counts and consumption remain unknown until reported; the
+three-panel order is now confirmed separately. No prices/local availability are assumed;
 the older demolition price workbook remains a separate historical comparison.
 
 One 4 x 8-foot sheet is ample for the current rectangles, a cover and adjustment stock.
@@ -53,8 +71,8 @@ for raw backing stock. General saw inventory is unaudited. If none is available,
 arrange lumber cuts or add a basic wood handsaw/miter-box setup; no powered cutter
 is needed for these simple stock preparations. For transport, an 8-foot backing
 board can be divided into one 48-inch piece plus its remaining offcut; keep both.
-Actual backing finish cuts should follow the pipe/support check, not the schematic
-model alone.
+The current backing is already cut at 35 and 11 inches. Do not recut it to old
+model examples; verify actual section, support and screw paths before fastening.
 
 ## Short mockup confirmation
 
@@ -66,8 +84,8 @@ with zero added tape margins. Wood/cardboard face sizes are separate from stock 
 | Lower repair panel | 12.5 x 16.25 in | Matches proposed drywall |
 | Upper repair panel | 12.5 x 13.75 in | Matches proposed drywall |
 | Cover example | 13.5 x 10 in | Retains design overlap; actual cover cut TBD |
-| Shared left backer | 2.5 x 35.375 in | Proposed wood face, 0.75 in thick |
-| Top header backer | 11 x 2.5 in | Proposed wood face, 0.75 in thick |
+| Shared left backer | 3.5 x 35 in | Reported cut/dry fit; 1 in section thickness reported |
+| Top header backer | 11 x 3.5 in | Reported cut/dry fit; 1 in section thickness reported |
 
 1. Cut each true-size template on its part outline; do not add tape margins.
    The cover's design-overlap example remains distinct from template allowances.
@@ -118,8 +136,9 @@ The November 23 proposal contains two approximately 60-minute blocks: template/f
 and a separate stock-purchase trip. The purchase block has no dependency on mockup
 completion. Store travel/queues can exceed the estimate; record actuals and carry
 unfinished work forward. Receipts, exact packages, quantities, board identification
-and actual store cuts should be reported after the trip. Nothing is marked acquired
-or complete because it appears on this list.
+and actual store cuts should be reported after the trip. Acquisition status now follows the November 26 owner report; planned quantities
+are not receipt counts or reported consumption. The dated November 23 work card
+is retained as a historical proposal, not recorded actual work.
 
 ## Sources checked November 22
 
@@ -130,4 +149,4 @@ or complete because it appears on this list.
 
 Stock quantities, oversized dimensions, purchase timing and cover screw candidates
 are planning judgments. Store availability, prices, cutting service and final fit
-are unverified. No retailer contact/order or physical work performed by the assistant.
+are unverified. No retailer contact/order or physical work performed by the assistant. The owner's four acquired categories are recorded separately from this assistant activity.
