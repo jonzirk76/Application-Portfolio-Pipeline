@@ -49,7 +49,12 @@ def backing_cut_rows(p):
         if value is None:
             missing.append(key)
     sizes = [(None, None), (None, None)]
-    if not missing:
+    stacked = design and design.get("layout") == "stacked_field_fit"
+    if stacked:
+        missing = []  # Reported cuts are independent of the uncertain wall envelope.
+        sizes = [(design["backer_width"], design["left_length"]),
+                 (design["header_length"], design["header_height"])]
+    elif not missing:
         sizes = [(design["backer_width"], H-design["pipe_top_gap"]
                   -2*design["pipe_radius"]-design["left_pipe_gap"]),
                  (W-landing, design["header_height"])]
@@ -65,8 +70,9 @@ def backing_cut_rows(p):
             thickness=design["backer_thickness"] if design else None,
             margins=dict.fromkeys(("left", "right", "top", "bottom"), 0),
             missing=missing, study_inputs=["backing_design"],
-            status="invalid" if invalid else "unknown" if missing else "proposed",
-            notes="Full-size face template / proposed wood cut. Verify actual section, pipe clearance and support fit before final wood cuts. Cardboard does not reproduce wood thickness.",
+            status="invalid" if invalid else "unknown" if missing else design.get("cut_status", "proposed"),
+            notes=("Owner-reported cut member; dry-fit/no pipe contact reported. Not screw-fastened; attachment and screw-tip paths remain unverified. Cardboard reproduces the face only."
+                   if stacked else "Full-size face template / proposed wood cut. Verify actual section, pipe clearance and support fit before final wood cuts. Cardboard does not reproduce wood thickness."),
         ))
     return rows
 

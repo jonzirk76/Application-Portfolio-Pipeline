@@ -65,6 +65,47 @@ def true_size_case():
 
 
 class CutTests(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec('ezdxf'), 'Optional CAD runtime')
+    def test_reported_member_package_keeps_board_height_warning(self):
+        from workbench.cut_package import build_package
+
+        p = true_size_case()
+        p['repair_strategy']['backing_design'].update(
+            layout='stacked_field_fit', left_length=35, header_length=11,
+            header_panel_overlap=1.375, backer_width=3.5, header_height=3.5,
+            backer_thickness=1, cut_status='measured')
+        p['issues'].append(dict(id='coverage-height-recheck', title='Synthetic datum check',
+                                status='open', blocks=['layout'], evidence='Synthetic field doubt', resolution=''))
+        archive, manifest = build_package(validate(p))
+        self.assertEqual(len(manifest['drawings']), 9)
+        with zipfile.ZipFile(io.BytesIO(archive)) as package:
+            self.assertIn('HOLD FINAL BOARD CUTS', package.read('README.md').decode())
+            self.assertIn('HOLD FINAL BOARD CUTS', package.read('drawings/drywall-repair-top.svg').decode())
+            cuts = json.loads(package.read('cut-lists.json'))
+            self.assertTrue(all(r['status'] == 'measured' for r in cuts['backing']))
+            self.assertEqual((cuts['backing'][0]['width'], cuts['backing'][0]['height']), (3.5, 35))
+
+    def test_reported_stacked_member_cuts_do_not_change_with_wall_height(self):
+        p = true_size_case()
+        d = p['repair_strategy']['backing_design']
+        d.update(layout='stacked_field_fit', left_length=35, header_length=11,
+                 header_panel_overlap=1.375, backer_width=3.5, header_height=3.5,
+                 backer_thickness=1, cut_status='measured')
+        before = copy.deepcopy(p)
+        cuts = cut_lists(validate(p))
+        self.assertEqual([(r['width'], r['height'], r['thickness']) for r in cuts['backing']],
+                         [(3.5, 35, 1), (11, 3.5, 1)])
+        self.assertTrue(all(r['status'] == 'measured' for r in cuts['backing']))
+        self.assertEqual(p, before)
+        p['measurements']['patch_height']['value'] = 39
+        self.assertEqual(cut_lists(validate(p))['backing'], cuts['backing'])
+        for key, value in [('left_length', 0), ('header_length', -1),
+                           ('header_panel_overlap', 3.5), ('left_length', 38)]:
+            bad = copy.deepcopy(before)
+            bad['repair_strategy']['backing_design'][key] = value
+            with self.assertRaises(ValueError):
+                validate(bad)
+
     def test_true_size_templates_include_saved_backing_and_track_design_changes(self):
         p = true_size_case()
         before = copy.deepcopy(p)

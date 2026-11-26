@@ -23,6 +23,8 @@ def build_package(p):
     finally:
         sys.path.remove(str(drafting_root))
     cuts = cut_lists(p)
+    height_recheck = any(i['id'] == 'coverage-height-recheck' and i['status'] == 'open'
+                         for i in p['issues'])
     files, drawings, omitted = {}, [], []
     with tempfile.TemporaryDirectory() as temp:
         write_report(p, temp, Path('project.json'))
@@ -91,7 +93,7 @@ def build_package(p):
                 sheet.text(x, y+h+2, f"PLYWOOD CANDIDATE / {row['thickness']:g} IN THICK / ATTACHMENT TBD", 0.55)
             if stage == 'backing' or row.get('represents') == 'wood':
                 thickness = row.get('reference_thickness', row['thickness'])
-                sheet.text(x, y+h+2, f"WOOD FACE / {thickness:g} IN STOCK THICKNESS / FIELD FIT BEFORE FINAL CUT", 0.45)
+                sheet.text(x, y+h+2, f"WOOD FACE / {thickness:g} IN REPORTED OR PROPOSED STOCK / ATTACHMENT CHECK SEPARATE", 0.45)
             if row.get('notch'):
                 notch = row['notch']
                 sheet.text(x, y+h+3, f"L PANEL / {notch['corner'].upper()} DRYWALL NOTCH "
@@ -101,6 +103,8 @@ def build_package(p):
                 sheet.dimension((x+a[0], y+a[1]), (x+b[0], y+b[1]), (x, y+h+4))
                 sheet.dimension((x+b[0], y+b[1]), (x+c[0], y+c[1]), (x+w+3, y), True)
             sheet.text(2, 5, 'DXF MODEL SPACE 1:1 INCHES / SVG IS A DIMENSIONED PREVIEW', 0.5)
+            if height_recheck and row['id'] in ('repair-bottom', 'repair-top', 'temporary-cover'):
+                sheet.text(2, 4, 'HOLD FINAL BOARD CUTS / RECHECK COVERAGE HEIGHT AND FOOTER DATUM', 0.45)
             # ezdxf 1.4.5 discovers some CLASS records from a hash-randomized set.
             # Populate and order them before writing so fresh processes agree.
             # This normalizes cut packages without changing enclosure defaults.
@@ -147,6 +151,12 @@ def build_package(p):
            if any(c['id'] == 'post-cutback-survey' and c.get('status') != 'superseded'
                   for c in p.get('site_conditions', [])) else "")
         + "Equipment inventory and its BOM assessments accompany this revision.\n\n"
+        + ("HOLD FINAL BOARD CUTS: the owner questions the earlier hole height. "
+           "The retained full-coverage envelope includes the footer landing; reconcile "
+           "actual opening and coverage datums before final drywall cuts. Backing rows "
+           "record the actual cut member faces; their dry fit does not prove fastening.\n\n"
+           if height_recheck else "")
+        +
         "DXF model space uses inches at 1:1. SVGs are dimensioned review previews; "
         "their page scaling is not a full-size cutting template.\n\n"
         "Cardboard sheets use the per-edge tape margins in cut-lists.json/CSV. "
@@ -162,8 +172,9 @@ def build_package(p):
         "listed in manifest.json; no missing dimension is substituted into a drywall drawing.\n\n"
         + sequence_note
         + "Backing sheets and their cardboard templates, when present, derive from the "
-        "saved backing study. They are proposed true-size faces for field checking before "
-        "final wood cuts, not stock purchase lengths or confirmed fit. Cardboard does not "
+        "saved backing study. Lists distinguish reported cut dimensions from proposed faces; "
+        "measured dimensions and a reported dry fit do not confirm attachment or screw paths. "
+        "These are part faces, not stock purchase lengths. Cardboard does not "
         "reproduce the wood thickness.\n\n"
         + "Stiffener sheets, when present, are candidate plywood rib cuts with attachment and "
         "material selection unresolved. Their setbacks reserve only the labeled vertical buffer; "

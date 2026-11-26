@@ -190,13 +190,25 @@ def validate(p):
             number(backing["pipe_center_z"], "pipe_center_z", minimum=-math.inf)
             if backing["elbow_radius"] <= backing["pipe_radius"]:
                 raise ValueError("Elbow bend radius must exceed tube radius")
-            if backing["header_pipe_gap"] >= backing["pipe_top_gap"]:
+            stacked = backing.get("layout") == "stacked_field_fit"
+            if backing.get("layout", "pipe_separated") not in {"pipe_separated", "stacked_field_fit"}:
+                raise ValueError("Unsupported backing layout")
+            if stacked:
+                for key in ("left_length", "header_length", "header_panel_overlap"):
+                    number(backing[key], key, positive=True)
+                if backing["header_panel_overlap"] >= backing["header_height"]:
+                    raise ValueError("Stacked header must extend behind existing drywall")
+                if backing.get("cut_status", "proposed") not in {"proposed", "measured"}:
+                    raise ValueError("Backing cut status must be measured or proposed")
+            elif backing["header_pipe_gap"] >= backing["pipe_top_gap"]:
                 raise ValueError("Header must overlap the panel top to support its fastening")
-            if backing["header_height"] <= backing["pipe_top_gap"]-backing["header_pipe_gap"]:
+            if not stacked and backing["header_height"] <= backing["pipe_top_gap"]-backing["header_pipe_gap"]:
                 raise ValueError("Header study must extend behind existing drywall above the panel")
             height = p["measurements"]["patch_height"]["value"]
-            if height is None or height <= (backing["pipe_top_gap"] + 2*backing["pipe_radius"]
-                                           + backing["left_pipe_gap"]):
+            if stacked and (height is None or height < backing["left_length"]+backing["header_panel_overlap"]):
+                raise ValueError("Stacked backer needs a valid bottom datum within the repair envelope")
+            if not stacked and (height is None or height <= (backing["pipe_top_gap"] + 2*backing["pipe_radius"]
+                                           + backing["left_pipe_gap"])):
                 raise ValueError("Shortened left backing must have positive length below the pipe")
         cutting = strategy.get("access_cutting")
         if cutting is not None:
