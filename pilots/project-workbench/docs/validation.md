@@ -6,6 +6,53 @@ suitability remain unverified.
 
 ## Executed
 
+November 26 engineering package review extension:
+
+- Added `review-package`, `propose-review-change`, `apply-review-change` and
+  `review-demo`. Rules separately evaluate package hashes/references, revision
+  currency, supported CSV dimensions, actual rectangular drywall DXF contours
+  and existing field issues/access uncertainty. CAD audit fixes are not silently
+  accepted. Unsupported parts are explicit; absent CAD support returns unknown.
+- The frozen personal residential source is revision 49 at commit `62a72ec`.
+  Its byte hash is
+  `bf2081dd9cd68a3942cdaaf6a7cdbfbd01502179b88ae0860747af10647d7b0c`.
+  The live project remains byte-identical. Demonstration mutations change a
+  proposed height 38 → 39 → 38.5 inches, producing top-board heights 13.75 →
+  14.75 → 14.25 inches. No new measurement, field work or owner approval is
+  inferred from the scripted demonstration reviewer.
+- Clean/corrected cases have 7 passes, 0 failures, 8 unknowns and 10 checks not
+  applicable. CSV and DXF cases each have one semantic failure despite valid
+  artifact hashes. Stale and hash-error cases each have one failure; five
+  dependent checks abstain, giving 13 unknowns. Existing field holds remain.
+- All **86 Python tests** passed with the drawing runtime, including **19 new
+  review tests**. Coverage includes rehashed semantic defects, stale inputs,
+  duplicate/missing references, non-finite values, tolerance boundaries,
+  translated versus invalid contours, unsafe ZIPs, separate-process determinism,
+  stale/tampered requests, explicit acceptance, CLI exit/collision behavior,
+  pre-save/post-save failures and bundle hashes. Ruff passed.
+- JavaScript model checks and the production build passed. The existing large
+  bundle advisory remains. **Six Chromium checks** passed after extending the
+  tab keyboard expectation for the new third tab and distinguishing drywall
+  from cardboard part IDs. New browser cases exercise saved-package evidence,
+  the synthetic discrepancy, canonical 3D part bounds, corrected project/report/
+  archive identity, retained field unknowns, downloads and mobile overflow.
+- The standard-library Python run also passed: 86 cases with 31 optional CAD
+  cases skipped. Preparation clears old review artifacts before generation;
+  a completed review with findings remains displayable instead of blocking the
+  browser build. Invalid inputs/runtime failures still fail preparation.
+- A clean source-directory reproduction passed at
+  `/tmp/stir-fry-repro-4nyxfw6a/pilots/project-workbench`, using the existing
+  pinned CAD environment and copied workbench plus sibling `enclosure`, `engine`
+  and `scripts` source. It generated all cases and a corrected package without
+  prior build files/history. This verifies source/output reproduction; no fresh
+  dependency installation is claimed.
+- [Owner walkthrough and commands](review-workflow.md) are ready. Owner feedback,
+  external operator evaluation and measured time savings remain open. The
+  browser is read-only; CLI edits retain single-writer and partial-operation
+  recovery limitations. Full package regeneration is implemented. Selective
+  generation, general PDF/DXF ingestion, BCF interchange and evaluated agent
+  tools remain future scope. No new native Autodesk/Bonsai validation was run.
+
 November 26 repair-board order, revision 49:
 
 - Owner reports three Home Depot USG 141125 panels ordered, expected November 27.

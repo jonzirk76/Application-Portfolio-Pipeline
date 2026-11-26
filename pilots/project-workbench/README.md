@@ -85,6 +85,25 @@ zero required; future permanent-access backing is a separate unsized later line.
 
 ## Run
 
+The [engineering package review workflow](docs/review-workflow.md) adds issued
+package checks, part/source navigation, explicit CLI correction proposals and
+regeneration with revalidation. It includes an isolated demonstration derived
+from frozen garage revision 49. All demonstration changes and decisions are
+synthetic; the live field record is preserved.
+
+Generate the headless demonstration from this pilot directory using the drawing
+runtime:
+
+```bash
+../fluidstack-change-auditor/.venv/bin/python -m workbench --project tests/fixtures/review/residential-r49.json review-demo --out build/review-demo
+```
+
+For the browser, run `npm run prepare:review` in `web` before `npm run dev`, then
+open `http://127.0.0.1:5174/?review=demo&case=csv&tab=review`. The new **Package
+review** tab also checks the default saved project package. See the linked
+workflow for supported geometry, correction commands, evidence export and
+review instructions.
+
 Core commands require Python 3.10+ and the standard library, with no install.
 From the repository root:
 

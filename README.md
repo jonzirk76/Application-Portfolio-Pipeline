@@ -8,6 +8,7 @@ Pilot: **OpenBIM Engineering Change Auditor**, an independent portfolio project 
 - [Portfolio profile](docs/portfolio-profile.md): positioning, role alignment, demonstration, evidence, and experiment metrics.
 - [Installation commands](docs/setup.md): Ubuntu setup, Python and browser dependencies, Bonsai installation, and validation.
 - [Commit policy](docs/commit-policy.md): concise subsystem subjects and dependency-ordered changes for agent navigation.
+- [Engineering review workplan](docs/stir-fry-workplan.md): Exodigo and Structured AI research, capability audit, roadmap and implemented residential package review sprint. See the [review workflow](pilots/project-workbench/docs/review-workflow.md) for commands and owner review steps.
 - [ANS extension plan](docs/ans-extension-plan.md): enclosure footings, base plates, and HSS posts; inspected public IFC sources and proposed drawing/revision workflow.
 - [ANS implementation and evidence](pilots/fluidstack-change-auditor/docs/enclosure.md): model/drawing coordination, editable DXFs, schedules, walkthrough, and remaining review gates.
 
