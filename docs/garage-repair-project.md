@@ -10,7 +10,25 @@ with [one garage project record](../pilots/project-workbench/projects/garage-wal
 Repair stages do not each require a product. Keep program intent here and field
 state, functions, evidence and validation under the pilot.
 
-## Current rectangular repair — November 23, revision 45
+## Current rectangular repair — November 26, revision 49
+
+Both backing members are now cut and dry-fitted, reported 1″ × 3½″ section:
+35″ side and 11″ header. The header sits on the side piece, with about 1⅜″ exposed
+below the opening top. Both fit in front of piping without contact; no screw
+fastening is reported. Actual hole/full-coverage height and footer/bottom datums
+need reconciliation before final board cuts. The provisional 38″ coverage height
+is retained; the model's side-bottom offset and pipe gap are not measurements.
+The owner reconfirms ⅝″ drywall and observes shiny fibers. Product type and
+assembly compatibility remain unconfirmed; fibers do not identify a rated system.
+
+The owner now reports tape, joint compound, 1¼″ drywall screws and blocking
+acquired. Exact stock quantities remain unknown. Three USG 141125 repair panels
+(⅝″ Type X, 23⅝″ square) are ordered from Home Depot, expected November 27.
+Receipt, condition and paid total remain unreported. The current
+one-hour field scope checks backing fit and screw paths, allowing independent
+backing installation where verified before boards arrive. No joint-compound bed
+is needed for the screw-fastened backing arrangement. No new installed work or
+actual duration is reported. See the [field worksheet](../pilots/project-workbench/projects/garage-wall/field-worksheet.md).
 
 The [current repair plan](../pilots/project-workbench/projects/garage-wall/repair-plan.md)
 retains a full-width provisional access band. Use the owner-reported 12½″ × 38″
@@ -23,15 +41,17 @@ A separate provisional drywall cover attaches to the shared left backer and righ
 stud, ending at the block wall. Left/top/bottom overlap and actual cover cuts remain
 unset; the cardboard/browser 1″ example gives 13½″ × 10″. Current repair board area
 is 2.6042 ft². Stock acquisition is planned separately from final cuts and may
-proceed before mockup completion; no purchase is reported. Revision 45 removes
+proceed before mockup completion; four acquired categories are now reported, with
+exact on-hand counts still unresolved and three repair panels now ordered. Revision 45 removes
 all mockup tape margins and includes full-size left-backer/header faces before
 final wood cuts. The package contains two drywall rectangles, five cardboard
 studies and two proposed backing drawings, with actual cover and future side
 pieces omitted while unresolved. Cardboard does not reproduce material thickness.
 
 Permanent access may trim top/bottom, add left/right backing and support small
-side pieces. Its opening and infill sizes remain TBD. The next hour trials current
-rectangles, cover landings and valve access. Rasping is complete; no installation
+side pieces. Its opening and infill sizes remain TBD. The current hour focuses on
+backing fit; rectangle, cover-landing and valve-access trials remain unfinished.
+Rasping is complete; no installation
 or new physical trial is claimed.
 
 ## Earlier panel stiffener study — November 21 (superseded)
