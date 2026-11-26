@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "prepare:data": "node scripts/prepare-data.mjs",
+    "prepare:review": "node scripts/prepare-data.mjs --review-demo",
     "predev": "npm run prepare:data",
     "dev": "vite --host 127.0.0.1",
     "prebuild": "npm run prepare:data",

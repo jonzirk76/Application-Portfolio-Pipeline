@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { siteFromReport, initialScenario, tipAt, candidateStudy, radialReachFits, pipeDepth, cavityAssembly, panelStiffeners } from './model.js';
 import { setupCutView } from './cuts-view.js';
+import { setupReviewView } from './review-view.js';
 import './style.css';
 
 const $ = id => document.getElementById(id);
@@ -9,13 +10,23 @@ const inch = n => `${Number(n.toFixed(3))}″`;
 const area = n => n == null ? 'TBD' : `${n.toFixed(3)} ft²`;
 
 async function start() {
-  const response = await fetch('./data/report.json');
+  const params = new URLSearchParams(location.search);
+  const demo = params.get('review') === 'demo';
+  const selectedCase = params.get('case') ?? 'csv';
+  if (demo && !['clean', 'stale', 'csv', 'dxf', 'integrity', 'corrected'].includes(selectedCase)) throw new Error('Unknown review case');
+  const dataBase = demo ? `./data/review-demo/${selectedCase}/` : './data/';
+  for (const link of document.querySelectorAll('a[href^="./data/"]')) link.setAttribute('href', link.getAttribute('href').replace('./data/', dataBase));
+  const response = await fetch(`${dataBase}report.json`, { cache: 'no-store' });
   if (!response.ok) throw new Error('The field record could not be loaded. Run npm run prepare:data.');
   const report = await response.json();
-  setupCutView(report);
+  setupCutView(report, dataBase);
   const site = siteFromReport(report);
   const state = initialScenario(site);
   $('source').textContent = `Field record r${site.revision} · ${site.sourceHash.slice(0, 10)}`;
+  if (demo) {
+    $('source').textContent = `SYNTHETIC review demo · r${site.revision} · ${site.sourceHash.slice(0, 10)}`;
+    document.querySelector('h1').textContent = 'Garage package review';
+  }
   $('repair-size').textContent = `${inch(site.width)} × ${inch(site.height)}`;
   $('field-state').textContent = report.project.site_conditions?.find(c => c.id === 'post-cutback-survey' && c.status !== 'superseded')
     ? 'Initial cutback complete. New opening measurements await rasping; this view retains the earlier planning dimensions and reference edges.' : site.deferredSides ? 'Rasping complete. Two rectangular boards around an 8-inch-high full-width band; no side infill now. Temporary cover uses the left backer and right stud; permanent access remains undecided.' : site.smallAccess ? 'Rasping complete. Coverage target 12½″ × 38″; access target 8″ × 8″. Position and knuckle fit remain provisional; final cover TBD.' : '';
@@ -516,6 +527,20 @@ async function start() {
   }
   build();
   setView('perspective');
+  let reviewHighlight;
+  setupReviewView(report, dataBase, partId => {
+    const piece = report.geometry.pieces.find(p => p.id === partId);
+    if (reviewHighlight) { scene.remove(reviewHighlight); reviewHighlight.dispose(); }
+    const bounds = new THREE.Box3(
+      new THREE.Vector3(piece.x, piece.y, -site.thickness - .03),
+      new THREE.Vector3(piece.x + piece.width, piece.y + piece.height, .08));
+    reviewHighlight = new THREE.Box3Helper(bounds, '#df482c');
+    reviewHighlight.name = `Saved canonical part: ${partId}`;
+    scene.add(reviewHighlight);
+    canvas.dataset.reviewPart = partId;
+    canvas.dataset.reviewBounds = JSON.stringify({ x: piece.x, y: piece.y, width: piece.width, height: piece.height });
+    setView('front');
+  });
   $('loading').hidden = true;
   frame();
 }

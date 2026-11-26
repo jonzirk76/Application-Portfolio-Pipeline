@@ -73,8 +73,8 @@ function bomTable(id, rows) {
   table($(id), ['Material', 'Unit', 'Required', 'Available', 'Ordered', 'Used', 'To buy'], rendered);
 }
 
-export function setupCutView(report) {
-  const tabs = [$('tab-model'), $('tab-cuts')];
+export function setupCutView(report, dataBase = './data/') {
+  const tabs = [...document.querySelectorAll('.page-tabs [role="tab"]')];
   function select(tab, focus = false) {
     for (const button of tabs) {
       const active = button === tab;
@@ -89,7 +89,7 @@ export function setupCutView(report) {
     tab.addEventListener('keydown', event => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
-      const index = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (i + 1) % tabs.length;
+      const index = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (i + (event.key === 'ArrowLeft' ? -1 : 1) + tabs.length) % tabs.length;
       select(tabs[index], true);
     });
   });
@@ -115,14 +115,14 @@ export function setupCutView(report) {
   $('stiffener-section').hidden = !(cuts.stiffeners?.length);
   bomTable('bom-now', report.bom.filter(row => row.phase === 'now'));
   bomTable('bom-later', report.bom.filter(row => row.phase === 'later'));
-  fetch('./data/cut-package.json', { cache: 'no-store' }).then(response => {
+  fetch(`${dataBase}cut-package.json`, { cache: 'no-store' }).then(response => {
     if (!response.ok) throw new Error('Drawing package unavailable.');
     return response.json();
   }).then(metadata => {
     if (metadata.source_sha256 !== report.source_sha256 || metadata.revision !== report.revision) {
       throw new Error('Drawing package is awaiting an update for this revision.');
     }
-    $('package-download').href = `./data/cut-package.zip?v=${metadata.archive_sha256}`;
+    $('package-download').href = `${dataBase}cut-package.zip?v=${metadata.archive_sha256}`;
     $('package-download').hidden = false;
     const cardboard = metadata.drawings.filter(row => row.stage === 'cardboard').length;
     const drywall = metadata.drawings.filter(row => row.stage === 'drywall').length;

@@ -14,6 +14,7 @@
   <nav class="page-tabs" role="tablist" aria-label="Project views">
     <button id="tab-model" role="tab" aria-selected="true" aria-controls="panel-model" tabindex="0">Model</button>
     <button id="tab-cuts" role="tab" aria-selected="false" aria-controls="panel-cuts" tabindex="-1">Cut lists &amp; BOM</button>
+    <button id="tab-review" role="tab" aria-selected="false" aria-controls="panel-review" tabindex="-1">Package review</button>
   </nav>
   <main id="panel-model" role="tabpanel" aria-labelledby="tab-model">
     <section class="workspace" aria-label="Interactive repair model">
@@ -102,6 +103,18 @@
         <p class="hint">Three cut pieces do not mean three purchased sheets. Initial blanks exclude later side infill, kerf and cutting waste. Edge runs are reference lengths; support details, stock cuts and purchases remain to confirm.</p>
       </section>
     </details>
+  </section>
+  <section id="panel-review" class="cut-page" role="tabpanel" aria-labelledby="tab-review" hidden>
+    <div class="cut-heading"><div><span class="eyebrow">ISSUED ARTIFACTS / SOURCE EVIDENCE</span><h2>Engineering package review</h2><p id="review-source" class="hint" role="status">Loading review…</p></div>
+      <div class="download-tools"><a id="review-report-download" download>Review JSON ↓</a><a id="review-bundle-download" hidden download>Evidence bundle ZIP ↓</a></div>
+    </div>
+    <p class="cut-intro">Check the issued package against the saved project. Integrity, revision currency, cut dimensions and unresolved field evidence are separate results. Software consistency checks do not approve construction.</p>
+    <p id="review-demo-link"><a href="?review=demo&amp;case=csv">Open isolated review demonstration ↗</a></p>
+    <label id="review-case-label" hidden>Demonstration case <select id="review-case"></select></label>
+    <p id="review-summary"></p>
+    <div id="review-findings" class="table-scroll"></div>
+    <section id="review-evidence" class="cut-section" aria-label="Selected finding evidence" hidden></section>
+    <section class="cut-section"><h3>Correction record</h3><p class="hint">Measurement proposals and acceptance use the local CLI. Browser controls do not write to the source project.</p><pre id="review-correction">No correction applied to this project.</pre></section>
   </section>
   <footer class="page-footer"><span>Dry cavity · no leaks reported · existing handle reversed · stud retained</span><a href="./data/preliminary.md" target="_blank" rel="noopener">Source takeoff ↗</a></footer>
   <script type="module" src="/src/main.js"></script>

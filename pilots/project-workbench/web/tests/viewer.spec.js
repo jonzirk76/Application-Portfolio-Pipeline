@@ -124,6 +124,8 @@ test('true-size panel and backing templates and nine-drawing package remain inde
   await page.keyboard.press('Home');
   await expect(page.getByRole('tab', { name: 'Model', exact: true })).toHaveAttribute('aria-selected', 'true');
   await page.keyboard.press('End');
+  await expect(page.getByRole('tab', { name: 'Package review', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('ArrowLeft');
   await expect(page.getByRole('tab', { name: 'Cut lists & BOM' })).toHaveAttribute('aria-selected', 'true');
   await page.screenshot({ path: 'test-results/garage-rectangular-cuts.png', fullPage: true });
   expect(errors).toEqual([]);
