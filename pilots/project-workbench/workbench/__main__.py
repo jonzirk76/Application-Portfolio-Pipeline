@@ -24,6 +24,9 @@ def parser():
     )
     p.add_argument("--project", type=Path, default=Path("projects/garage-wall/project.json"))
     commands = p.add_subparsers(dest="command", required=True)
+    from .review_cli import add_commands
+
+    add_commands(commands)
     commands.add_parser(
         "check", help="Validate references, dimensions, task dependencies and access"
     )
@@ -126,6 +129,10 @@ def main(argv=None):
     try:
         old = load(args.project)
         project = copy.deepcopy(old)
+        if args.command in {"review-package", "propose-review-change", "apply-review-change", "review-demo"}:
+            from .review_cli import run
+
+            return run(args, project)
         if args.command == "check":
             g = geometry(project)
             access = access_check(project)
